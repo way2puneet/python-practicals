@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5: Dictionaries | Python Practicals</title>
+<meta name="description" content="Chapter 5 programs of Programming with Python: Dictionaries.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 5 of 11</div>
+<h1>Dictionaries</h1>
+<p class="lead">Key-value storage with dictionaries: creating, accessing, adding, updating, removing, traversing, dictionary methods and nested dictionaries.</p>
+<p class="stats"><b>18</b> programs &middot; <b>18</b> run in your browser</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p5-1"><span class="n">5.1</span> show the rules for keys and values</a></li><li><a href="#p5-2"><span class="n">5.2</span> create an empty dictionary</a></li><li><a href="#p5-3"><span class="n">5.3</span> create dictionaries with elements</a></li><li><a href="#p5-4"><span class="n">5.4</span> access values using keys</a></li><li><a href="#p5-5"><span class="n">5.5</span> access values using the get() method</a></li><li><a href="#p5-6"><span class="n">5.6</span> test key membership in a dictionary</a></li><li><a href="#p5-7"><span class="n">5.7</span> update a value and add a new key–value pair</a></li><li><a href="#p5-8"><span class="n">5.8</span> update and combine dictionaries</a></li><li><a href="#p5-9"><span class="n">5.9</span> remove items from a dictionary</a></li><li><a href="#p5-10"><span class="n">5.10</span> iterate over the keys of a dictionary</a></li><li><a href="#p5-11"><span class="n">5.11</span> iterate over the values of a dictionary</a></li><li><a href="#p5-12"><span class="n">5.12</span> iterate over the items of a dictionary</a></li><li><a href="#p5-13"><span class="n">5.13</span> calculate the total marks and the top subject from a dictionary</a></li><li><a href="#p5-14"><span class="n">5.14</span> use the keys(), values() and items() methods</a></li><li><a href="#p5-15"><span class="n">5.15</span> use the copy() and setdefault() methods</a></li><li><a href="#p5-16"><span class="n">5.16</span> use built-in functions with dictionaries</a></li><li><a href="#p5-17"><span class="n">5.17</span> create, access and modify a nested dictionary</a></li><li><a href="#p5-18"><span class="n">5.18</span> traverse a nested dictionary</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5.</p>
+</section>
+<article class="prog" id="p5-1">
+<div class="kicker">Program 5.1 <span class="muted">· 1 of 18 in this chapter</span></div>
+<h2>Program to show the rules for keys and values.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_1.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"roll"</span><span class="p">:</span> <span class="mi">101</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">],</span> <span class="s2">"roll"</span><span class="p">:</span> <span class="mi">105</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">)</span>
+<span class="n">location</span> <span class="o">=</span> <span class="p">{(</span><span class="mf">30.9</span><span class="p">,</span> <span class="mf">75.8</span><span class="p">):</span> <span class="s2">"Ludhiana"</span><span class="p">}</span>      <span class="c1"># tuple as a key</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">location</span><span class="p">[(</span><span class="mf">30.9</span><span class="p">,</span> <span class="mf">75.8</span><span class="p">)])</span>
+<span class="n">grades</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">}</span>                  <span class="c1"># same value under two keys</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grades</span><span class="p">)</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="p">{[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]:</span> <span class="s2">"list key"</span><span class="p">}</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{&#x27;roll&#x27;: 105, &#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;marks&#x27;: [78, 85]}
+Ludhiana
+{1: &#x27;A&#x27;, 2: &#x27;A&#x27;}
+TypeError: unhashable type: &#x27;list&#x27;</pre><p class="vary"><b>Python version note:</b> This is the Python 3.13 message. Python 3.14 explains the same error in more words: TypeError: cannot use &#x27;list&#x27; as a dict key (unhashable type: &#x27;list&#x27;).</p>
+<h3>How it works</h3><p>The key &quot;roll&quot; is written twice, so the dictionary keeps only one &quot;roll&quot; key with the later value 105. A list is used as a value without any problem. A tuple is used as a key because it is immutable. The value &quot;A&quot; appears under two keys. The last statement uses a list as a key, which is not allowed, so Python reports a TypeError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_1.py&quot;, &quot;argv&quot;: [&quot;program_5_1.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-1">program_5_1.py</label>
+<textarea id="ed-p5-1" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">student = {&quot;roll&quot;: 101, &quot;name&quot;: &quot;Aman&quot;, &quot;marks&quot;: [78, 85], &quot;roll&quot;: 105}
+print(student)
+location = {(30.9, 75.8): &quot;Ludhiana&quot;}      # tuple as a key
+print(location[(30.9, 75.8)])
+grades = {1: &quot;A&quot;, 2: &quot;A&quot;}                  # same value under two keys
+print(grades)
+bad = {[1, 2]: &quot;list key&quot;}</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-2">
+<div class="kicker">Program 5.2 <span class="muted">· 2 of 18 in this chapter</span></div>
+<h2>Program to create an empty dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_2.py"><pre class="code"><code><span class="n">empty_dict</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">another_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">empty_dict</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">another_dict</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">empty_dict</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">empty_dict</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{}
+{}
+&lt;class &#x27;dict&#x27;&gt; 0</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_2.py&quot;, &quot;argv&quot;: [&quot;program_5_2.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-2">program_5_2.py</label>
+<textarea id="ed-p5-2" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">empty_dict = {}
+another_dict = dict()
+print(empty_dict)
+print(another_dict)
+print(type(empty_dict), len(empty_dict))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-3">
+<div class="kicker">Program 5.3 <span class="muted">· 3 of 18 in this chapter</span></div>
+<h2>Program to create dictionaries with elements.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_3.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"course"</span><span class="p">:</span> <span class="s2">"BCA"</span><span class="p">}</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">pen</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">notebook</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">bag</span><span class="o">=</span><span class="mi">650</span><span class="p">)</span>
+<span class="n">capitals</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="s2">"Punjab"</span><span class="p">,</span> <span class="s2">"Chandigarh"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Kerala"</span><span class="p">,</span> <span class="s2">"Thiruvananthapuram"</span><span class="p">)])</span>
+<span class="n">attendance</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">([</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">103</span><span class="p">],</span> <span class="s2">"Absent"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">capitals</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">attendance</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;age&#x27;: 20, &#x27;course&#x27;: &#x27;BCA&#x27;}
+{&#x27;pen&#x27;: 10, &#x27;notebook&#x27;: 45, &#x27;bag&#x27;: 650}
+{&#x27;Punjab&#x27;: &#x27;Chandigarh&#x27;, &#x27;Kerala&#x27;: &#x27;Thiruvananthapuram&#x27;}
+{101: &#x27;Absent&#x27;, 102: &#x27;Absent&#x27;, 103: &#x27;Absent&#x27;}</pre>
+<h3>How it works</h3><p>student is written directly with braces. In prices, the keyword argument names become the keys. capitals is built from a list of pairs. fromkeys() creates three keys, the roll numbers, each with the starting value &quot;Absent&quot;.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_3.py&quot;, &quot;argv&quot;: [&quot;program_5_3.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-3">program_5_3.py</label>
+<textarea id="ed-p5-3" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">student = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;course&quot;: &quot;BCA&quot;}
+prices = dict(pen=10, notebook=45, bag=650)
+capitals = dict([(&quot;Punjab&quot;, &quot;Chandigarh&quot;), (&quot;Kerala&quot;, &quot;Thiruvananthapuram&quot;)])
+attendance = dict.fromkeys([101, 102, 103], &quot;Absent&quot;)
+print(student)
+print(prices)
+print(capitals)
+print(attendance)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-4">
+<div class="kicker">Program 5.4 <span class="muted">· 4 of 18 in this chapter</span></div>
+<h2>Program to access values using keys.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_4.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_4.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"course"</span><span class="p">:</span> <span class="s2">"BCA"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">"course"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman
+BCA
+KeyError: &#x27;marks&#x27;</pre>
+<h3>How it works</h3><p>The keys &quot;name&quot; and &quot;course&quot; exist, so their values are displayed. The key &quot;marks&quot; is not present in the dictionary, so the last statement stops the program with a KeyError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_4.py&quot;, &quot;argv&quot;: [&quot;program_5_4.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-4">program_5_4.py</label>
+<textarea id="ed-p5-4" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">student = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;course&quot;: &quot;BCA&quot;}
+print(student[&quot;name&quot;])
+print(student[&quot;course&quot;])
+print(student[&quot;marks&quot;])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-5">
+<div class="kicker">Program 5.5 <span class="muted">· 5 of 18 in this chapter</span></div>
+<h2>Program to access values using the get() method.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_5.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_5.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"marks"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"marks"</span><span class="p">,</span> <span class="s2">"Not available"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman
+None
+Not available</pre>
+<h3>How it works</h3><p>Using student.get(&quot;marks&quot;) is safer than using student[&quot;marks&quot;], which would give an error if the &quot;marks&quot; key does not exist in the dictionary.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_5.py&quot;, &quot;argv&quot;: [&quot;program_5_5.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-5">program_5_5.py</label>
+<textarea id="ed-p5-5" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">student = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20}
+print(student.get(&quot;name&quot;))
+print(student.get(&quot;marks&quot;))
+print(student.get(&quot;marks&quot;, &quot;Not available&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-6">
+<div class="kicker">Program 5.6 <span class="muted">· 6 of 18 in this chapter</span></div>
+<h2>Program to test key membership in a dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_6.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_6.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"name"</span> <span class="ow">in</span> <span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"marks"</span> <span class="ow">in</span> <span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"marks"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Aman"</span> <span class="ow">in</span> <span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Aman"</span> <span class="ow">in</span> <span class="n">student</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+<span class="k">if</span> <span class="s2">"age"</span> <span class="ow">in</span> <span class="n">student</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Age is"</span><span class="p">,</span> <span class="n">student</span><span class="p">[</span><span class="s2">"age"</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+False
+True
+False
+True
+Age is 20</pre>
+<h3>How it works</h3><p>&quot;Aman&quot; is a value and not a key, so &quot;Aman&quot; in student gives False, while &quot;Aman&quot; in student.values() gives True. The last part shows the common practice of checking a key with in before accessing its value.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_6.py&quot;, &quot;argv&quot;: [&quot;program_5_6.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-6">program_5_6.py</label>
+<textarea id="ed-p5-6" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">student = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20}
+print(&quot;name&quot; in student)
+print(&quot;marks&quot; in student)
+print(&quot;marks&quot; not in student)
+print(&quot;Aman&quot; in student)
+print(&quot;Aman&quot; in student.values())
+
+if &quot;age&quot; in student:
+    print(&quot;Age is&quot;, student[&quot;age&quot;])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-7">
+<div class="kicker">Program 5.7 <span class="muted">· 7 of 18 in this chapter</span></div>
+<h2>Program to update a value and add a new key–value pair.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_7.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_7.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">75</span><span class="p">}</span>
+<span class="n">student</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">85</span>          <span class="c1"># key exists, so the value is updated</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">)</span>
+<span class="n">student</span><span class="p">[</span><span class="s2">"course"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"BCA"</span>      <span class="c1"># key does not exist, so it is added</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;marks&#x27;: 85}
+{&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;marks&#x27;: 85, &#x27;course&#x27;: &#x27;BCA&#x27;}</pre>
+<h3>How it works</h3><p>Here, the key &quot;marks&quot; already existed, so its value changed from 75 to 85. The key &quot;course&quot; did not exist, so a new pair was added at the end.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_7.py&quot;, &quot;argv&quot;: [&quot;program_5_7.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-7">program_5_7.py</label>
+<textarea id="ed-p5-7" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">student = {&quot;name&quot;: &quot;Aman&quot;, &quot;marks&quot;: 75}
+student[&quot;marks&quot;] = 85          # key exists, so the value is updated
+print(student)
+student[&quot;course&quot;] = &quot;BCA&quot;      # key does not exist, so it is added
+print(student)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-8">
+<div class="kicker">Program 5.8 <span class="muted">· 8 of 18 in this chapter</span></div>
+<h2>Program to update and combine dictionaries.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_8.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_8.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+<span class="n">student</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"age"</span><span class="p">:</span> <span class="mi">21</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Patiala"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">)</span>
+
+<span class="n">dict1</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+<span class="n">dict2</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"course"</span><span class="p">:</span> <span class="s2">"BCA"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">85</span><span class="p">}</span>
+<span class="n">dict1</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">dict2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dict1</span><span class="p">)</span>
+
+<span class="n">prices</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pen"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"pencil"</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+<span class="n">new_prices</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pencil"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"eraser"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
+<span class="n">combined</span> <span class="o">=</span> <span class="n">prices</span> <span class="o">|</span> <span class="n">new_prices</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">combined</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;age&#x27;: 21, &#x27;city&#x27;: &#x27;Patiala&#x27;}
+{&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;age&#x27;: 20, &#x27;course&#x27;: &#x27;BCA&#x27;, &#x27;marks&#x27;: 85}
+{&#x27;pen&#x27;: 10, &#x27;pencil&#x27;: 6, &#x27;eraser&#x27;: 4}
+{&#x27;pen&#x27;: 10, &#x27;pencil&#x27;: 5}</pre>
+<h3>How it works</h3><p>In the first call, the existing key &quot;age&quot; is updated to 21 and the new key &quot;city&quot; is added. In the second case, all key–value pairs from dict2 are added to dict1. With the | operator, the key &quot;pencil&quot; is present in both dictionaries, and the value from the second dictionary (6) replaces the old value; the original dictionary prices remains unchanged. In both methods, if the two dictionaries have the same key, the value from the second dictionary is kept.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_8.py&quot;, &quot;argv&quot;: [&quot;program_5_8.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-8">program_5_8.py</label>
+<textarea id="ed-p5-8" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">student = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20}
+student.update({&quot;age&quot;: 21, &quot;city&quot;: &quot;Patiala&quot;})
+print(student)
+
+dict1 = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20}
+dict2 = {&quot;course&quot;: &quot;BCA&quot;, &quot;marks&quot;: 85}
+dict1.update(dict2)
+print(dict1)
+
+prices = {&quot;pen&quot;: 10, &quot;pencil&quot;: 5}
+new_prices = {&quot;pencil&quot;: 6, &quot;eraser&quot;: 4}
+combined = prices | new_prices
+print(combined)
+print(prices)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-9">
+<div class="kicker">Program 5.9 <span class="muted">· 9 of 18 in this chapter</span></div>
+<h2>Program to remove items from a dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_9.py"><pre class="code"><code><span class="n">employee</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">501</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"salary"</span><span class="p">:</span> <span class="mi">90000</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Mohali"</span><span class="p">}</span>
+
+<span class="n">age</span> <span class="o">=</span> <span class="n">employee</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"age"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Removed age:"</span><span class="p">,</span> <span class="n">age</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">employee</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"bonus"</span><span class="p">,</span> <span class="s2">"No bonus key"</span><span class="p">))</span>
+
+<span class="n">last</span> <span class="o">=</span> <span class="n">employee</span><span class="o">.</span><span class="n">popitem</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Removed item:"</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>
+
+<span class="k">del</span> <span class="n">employee</span><span class="p">[</span><span class="s2">"salary"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">employee</span><span class="p">)</span>
+
+<span class="n">employee</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">employee</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Removed age: 20
+No bonus key
+Removed item: (&#x27;city&#x27;, &#x27;Mohali&#x27;)
+{&#x27;id&#x27;: 501, &#x27;name&#x27;: &#x27;Aman&#x27;}
+{}</pre>
+<h3>How it works</h3><p>• pop(&quot;age&quot;) finds the key &quot;age&quot;, removes it together with its value 20, and returns 20.</p><p>• pop(&quot;bonus&quot;, &quot;No bonus key&quot;) does not find the key, so it returns the default value</p><p>instead of raising an error.</p><p>• popitem() removes the last inserted pair, (&quot;city&quot;, &quot;Mohali&quot;).</p><p>• del employee[&quot;salary&quot;] removes both the key &quot;salary&quot; and its value 90000.</p><p>• clear() removes all remaining items, leaving an empty dictionary.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_9.py&quot;, &quot;argv&quot;: [&quot;program_5_9.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-9">program_5_9.py</label>
+<textarea id="ed-p5-9" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">employee = {&quot;id&quot;: 501, &quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;salary&quot;: 90000, &quot;city&quot;: &quot;Mohali&quot;}
+
+age = employee.pop(&quot;age&quot;)
+print(&quot;Removed age:&quot;, age)
+print(employee.pop(&quot;bonus&quot;, &quot;No bonus key&quot;))
+
+last = employee.popitem()
+print(&quot;Removed item:&quot;, last)
+
+del employee[&quot;salary&quot;]
+print(employee)
+
+employee.clear()
+print(employee)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-10">
+<div class="kicker">Program 5.10 <span class="muted">· 10 of 18 in this chapter</span></div>
+<h2>Program to iterate over the keys of a dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_10.py"><pre class="code"><code><span class="n">my_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Ludhiana"</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">my_dict</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">my_dict</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">my_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">my_dict</span><span class="p">[</span><span class="n">key</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">name Aman
+age 20
+city Ludhiana
+
+name Aman
+age 20
+city Ludhiana</pre>
+<h3>How it works</h3><p>In the first for loop, Python implicitly (automatically) iterates over the dictionary&#x27;s keys. On each loop cycle:</p><p>• One key is taken from the dictionary my_dict.</p><p>• That key is stored in the variable key.</p><p>• Then my_dict[key] is used to get the corresponding value.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_10.py&quot;, &quot;argv&quot;: [&quot;program_5_10.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-10">program_5_10.py</label>
+<textarea id="ed-p5-10" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">my_dict = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;city&quot;: &quot;Ludhiana&quot;}
+
+for key in my_dict:
+    print(key, my_dict[key])
+
+print()
+for key in my_dict.keys():
+    print(key, my_dict[key])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-11">
+<div class="kicker">Program 5.11 <span class="muted">· 11 of 18 in this chapter</span></div>
+<h2>Program to iterate over the values of a dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_11.py"><pre class="code"><code><span class="n">my_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Ludhiana"</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">my_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman
+20
+Ludhiana</pre>
+<h3>How it works</h3><p>In this loop, Python explicitly iterates over the dictionary&#x27;s values using the values() method. my_dict.values() returns a view object containing all the values in the dictionary, and the loop runs over that view. On each loop cycle, one value is taken from this view, stored in the variable value, and displayed directly by the print() function. No keys are involved in this loop.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_11.py&quot;, &quot;argv&quot;: [&quot;program_5_11.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-11">program_5_11.py</label>
+<textarea id="ed-p5-11" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">my_dict = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;city&quot;: &quot;Ludhiana&quot;}
+for value in my_dict.values():
+    print(value)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-12">
+<div class="kicker">Program 5.12 <span class="muted">· 12 of 18 in this chapter</span></div>
+<h2>Program to iterate over the items of a dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_12.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_12.py"><pre class="code"><code><span class="n">my_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Ludhiana"</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">my_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">name : Aman
+age : 20
+city : Ludhiana</pre>
+<h3>How it works</h3><p>my_dict.items() returns a view object that contains pairs of keys and values from the dictionary, such as (&quot;name&quot;, &quot;Aman&quot;), and the loop runs over that view. On each loop cycle:</p><p>• One key–value pair (tuple) is taken.</p><p>• The first part goes into key.</p><p>• The second part goes into value.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_12.py&quot;, &quot;argv&quot;: [&quot;program_5_12.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-12">program_5_12.py</label>
+<textarea id="ed-p5-12" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">my_dict = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;city&quot;: &quot;Ludhiana&quot;}
+for key, value in my_dict.items():
+    print(key, &quot;:&quot;, value)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-13">
+<div class="kicker">Program 5.13 <span class="muted">· 13 of 18 in this chapter</span></div>
+<h2>Program to calculate the total marks and the top subject from a dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_13.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_13.py"><pre class="code"><code><span class="n">marks</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Maths"</span><span class="p">:</span> <span class="mi">78</span><span class="p">,</span> <span class="s2">"Python"</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="s2">"DBMS"</span><span class="p">:</span> <span class="mi">85</span><span class="p">}</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">top_subject</span> <span class="o">=</span> <span class="s2">""</span>
+<span class="n">top_marks</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">marks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">score</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">top_marks</span><span class="p">:</span>
+        <span class="n">top_marks</span> <span class="o">=</span> <span class="n">score</span>
+        <span class="n">top_subject</span> <span class="o">=</span> <span class="n">subject</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total:"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Top subject:"</span><span class="p">,</span> <span class="n">top_subject</span><span class="p">,</span> <span class="s2">"with"</span><span class="p">,</span> <span class="n">top_marks</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Total: 255
+Top subject: Python with 92</pre>
+<h3>How it works</h3><p>During traversal, each score is added to total. Whenever a score is higher than the highest score found so far, the subject and score are remembered. After the loop, Python, with 92 marks, is the top subject.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_13.py&quot;, &quot;argv&quot;: [&quot;program_5_13.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-13">program_5_13.py</label>
+<textarea id="ed-p5-13" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">marks = {&quot;Maths&quot;: 78, &quot;Python&quot;: 92, &quot;DBMS&quot;: 85}
+total = 0
+top_subject = &quot;&quot;
+top_marks = 0
+for subject, score in marks.items():
+    total = total + score
+    if score &gt; top_marks:
+        top_marks = score
+        top_subject = subject
+print(&quot;Total:&quot;, total)
+print(&quot;Top subject:&quot;, top_subject, &quot;with&quot;, top_marks)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-14">
+<div class="kicker">Program 5.14 <span class="muted">· 14 of 18 in this chapter</span></div>
+<h2>Program to use the keys(), values() and items() methods.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_14.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"course"</span><span class="p">:</span> <span class="s2">"BCA"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<span class="n">keys_view</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+<span class="n">student</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Ludhiana"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">keys_view</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">dict_keys([&#x27;name&#x27;, &#x27;age&#x27;, &#x27;course&#x27;])
+dict_values([&#x27;Aman&#x27;, 20, &#x27;BCA&#x27;])
+dict_items([(&#x27;name&#x27;, &#x27;Aman&#x27;), (&#x27;age&#x27;, 20), (&#x27;course&#x27;, &#x27;BCA&#x27;)])
+dict_keys([&#x27;name&#x27;, &#x27;age&#x27;, &#x27;course&#x27;, &#x27;city&#x27;])
+[&#x27;Aman&#x27;, 20, &#x27;BCA&#x27;, &#x27;Ludhiana&#x27;]</pre>
+<h3>How it works</h3><p>The view keys_view was obtained before the key &quot;city&quot; was added, but it still shows the new key, because a view always reflects the current state of the dictionary. list() converts the values view into an ordinary list.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_14.py&quot;, &quot;argv&quot;: [&quot;program_5_14.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-14">program_5_14.py</label>
+<textarea id="ed-p5-14" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">student = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;course&quot;: &quot;BCA&quot;}
+print(student.keys())
+print(student.values())
+print(student.items())
+keys_view = student.keys()
+student[&quot;city&quot;] = &quot;Ludhiana&quot;
+print(keys_view)
+print(list(student.values()))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-15">
+<div class="kicker">Program 5.15 <span class="muted">· 15 of 18 in this chapter</span></div>
+<h2>Program to use the copy() and setdefault() methods.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_15.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_15.py"><pre class="code"><code><span class="n">original</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+<span class="n">duplicate</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">duplicate</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">original</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">duplicate</span><span class="p">)</span>
+
+<span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Riya"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"Unknown"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"course"</span><span class="p">,</span> <span class="s2">"BCA"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;age&#x27;: 20}
+{&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;age&#x27;: 25}
+Riya
+BCA
+{&#x27;name&#x27;: &#x27;Riya&#x27;, &#x27;course&#x27;: &#x27;BCA&#x27;}</pre>
+<h3>How it works</h3><p>Changing duplicate does not change original, because copy() created a separate</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_15.py&quot;, &quot;argv&quot;: [&quot;program_5_15.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-15">program_5_15.py</label>
+<textarea id="ed-p5-15" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">original = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20}
+duplicate = original.copy()
+duplicate[&quot;age&quot;] = 25
+print(original)
+print(duplicate)
+
+student = {&quot;name&quot;: &quot;Riya&quot;}
+print(student.setdefault(&quot;name&quot;, &quot;Unknown&quot;))
+print(student.setdefault(&quot;course&quot;, &quot;BCA&quot;))
+print(student)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-16">
+<div class="kicker">Program 5.16 <span class="muted">· 16 of 18 in this chapter</span></div>
+<h2>Program to use built-in functions with dictionaries.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_16.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_16.py"><pre class="code"><code><span class="n">prices</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pen"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"bag"</span><span class="p">:</span> <span class="mi">650</span><span class="p">,</span> <span class="s2">"notebook"</span><span class="p">:</span> <span class="mi">45</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">prices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">prices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">prices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">prices</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">prices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">prices</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">prices</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+
+<span class="n">rolls</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">:</span> <span class="s2">"Karan"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"Riya"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">rolls</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">rolls</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">any</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"zero"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"one"</span><span class="p">}),</span> <span class="nb">all</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"zero"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"one"</span><span class="p">}))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">3
+&lt;class &#x27;dict&#x27;&gt;
+[&#x27;bag&#x27;, &#x27;notebook&#x27;, &#x27;pen&#x27;]
+pen bag
+705
+650
+[1, 2, 3]
+6
+True False</pre>
+<h3>How it works</h3><p>sorted(prices) returns the keys in alphabetical order. max() and min() compare the keys, so &quot;pen&quot; is the largest and &quot;bag&quot; the smallest key alphabetically. To work with the values, the values() method is passed instead: the total of the prices is 705 and the highest price is 650. In rolls, the keys are numbers, so sum(rolls) adds the keys 3, 1 and 2. In the last dictionary, one key (1) is true and one key (0) is false, so any() gives True and all() gives False.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_16.py&quot;, &quot;argv&quot;: [&quot;program_5_16.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-16">program_5_16.py</label>
+<textarea id="ed-p5-16" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">prices = {&quot;pen&quot;: 10, &quot;bag&quot;: 650, &quot;notebook&quot;: 45}
+print(len(prices))
+print(type(prices))
+print(sorted(prices))
+print(max(prices), min(prices))
+print(sum(prices.values()))
+print(max(prices.values()))
+
+rolls = {3: &quot;Karan&quot;, 1: &quot;Aman&quot;, 2: &quot;Riya&quot;}
+print(sorted(rolls))
+print(sum(rolls))
+print(any({0: &quot;zero&quot;, 1: &quot;one&quot;}), all({0: &quot;zero&quot;, 1: &quot;one&quot;}))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-17">
+<div class="kicker">Program 5.17 <span class="muted">· 17 of 18 in this chapter</span></div>
+<h2>Program to create, access and modify a nested dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_17.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_17.py"><pre class="code"><code><span class="n">students</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"student1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">85</span><span class="p">},</span>
+    <span class="s2">"student2"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">21</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">90</span><span class="p">},</span>
+    <span class="s2">"student3"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Karan"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">19</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">88</span><span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"student1"</span><span class="p">][</span><span class="s2">"name"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"student2"</span><span class="p">][</span><span class="s2">"age"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"student3"</span><span class="p">])</span>
+
+<span class="n">students</span><span class="p">[</span><span class="s2">"student1"</span><span class="p">][</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">89</span>                       <span class="c1"># modify an inner value</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"student4"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Simran"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">94</span><span class="p">}</span>   <span class="c1"># add a record</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"student1"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">students</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"student9"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"No such student"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman
+21
+{&#x27;name&#x27;: &#x27;Karan&#x27;, &#x27;age&#x27;: 19, &#x27;marks&#x27;: 88}
+{&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;age&#x27;: 20, &#x27;marks&#x27;: 89}
+4
+No such student</pre>
+<h3>How it works</h3><p>Two keys in square brackets reach a value of an inner dictionary. One key alone, as in students[&quot;student3&quot;], gives the complete inner dictionary. The marks of &quot;student1&quot; are changed through two keys, and a fourth student&#x27;s dictionary is added as a new value of the main dictionary. In the last statement, get() is used at both levels: &quot;student9&quot; does not exist, so the first get() returns an empty dictionary and the second get() returns the default message, without any KeyError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_17.py&quot;, &quot;argv&quot;: [&quot;program_5_17.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-17">program_5_17.py</label>
+<textarea id="ed-p5-17" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">students = {
+    &quot;student1&quot;: {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;marks&quot;: 85},
+    &quot;student2&quot;: {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 21, &quot;marks&quot;: 90},
+    &quot;student3&quot;: {&quot;name&quot;: &quot;Karan&quot;, &quot;age&quot;: 19, &quot;marks&quot;: 88}
+}
+print(students[&quot;student1&quot;][&quot;name&quot;])
+print(students[&quot;student2&quot;][&quot;age&quot;])
+print(students[&quot;student3&quot;])
+
+students[&quot;student1&quot;][&quot;marks&quot;] = 89                       # modify an inner value
+students[&quot;student4&quot;] = {&quot;name&quot;: &quot;Simran&quot;, &quot;age&quot;: 20, &quot;marks&quot;: 94}   # add a record
+print(students[&quot;student1&quot;])
+print(len(students))
+print(students.get(&quot;student9&quot;, {}).get(&quot;name&quot;, &quot;No such student&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p5-18">
+<div class="kicker">Program 5.18 <span class="muted">· 18 of 18 in this chapter</span></div>
+<h2>Program to traverse a nested dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_5_18.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_5_18.py"><pre class="code"><code><span class="n">students</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"student1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">85</span><span class="p">},</span>
+    <span class="s2">"student2"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">90</span><span class="p">}</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">student_id</span><span class="p">,</span> <span class="n">details</span> <span class="ow">in</span> <span class="n">students</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">student_id</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">details</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">student1
+name : Aman
+marks : 85
+
+student2
+name : Riya
+marks : 90</pre>
+<h3>How it works</h3><p>• &quot;student1&quot; and &quot;student2&quot; are keys of the main dictionary students. Each key contains</p><p>another dictionary with student details like name and marks.</p><p>• The outer loop for student_id, details in students.items(): goes through the main</p><p>dictionary. student_id stores &quot;student1&quot; and &quot;student2&quot; one by one, and details stores</p><p>the inner dictionary of each student.</p><p>• The inner loop for key, value in details.items(): goes through the inner dictionary</p><p>(student details). key stores &quot;name&quot; and &quot;marks&quot;, and value stores the corresponding</p><p>values like &quot;Aman&quot; or 85.</p><p>• print(key, &quot;:&quot;, value) prints each detail of the student.</p><p>• print() prints a blank line to make the output easier to read.</p><p>FLASHBACK</p><p>• A dictionary stores data as key–value pairs written inside curly braces, with a colon</p><p>between each key and its value.</p><p>• Keys must be unique and immutable; values can be of any type and can be repeated.</p><p>• A repeated key keeps only the latest value.</p><p>• Dictionaries are mutable, grow and shrink dynamically, and keep insertion order from</p><p>Python 3.7 onwards.</p><p>• An empty dictionary is created with {} or dict(); dict() and dict.fromkeys() can also</p><p>create populated dictionaries.</p><p>• d[key] returns a value but raises a KeyError for a missing key; d.get(key, default)</p><p>returns a default instead.</p><p>• The in operator checks the keys of a dictionary; value in d.values() checks the values.</p><p>• d[key] = value updates an existing key or adds a new one; update() and the | operator</p><p>combine dictionaries.</p><p>• pop(), popitem(), del and clear() remove items.</p><p>• A for loop over a dictionary visits its keys; values() gives the values and items() gives</p><p>key–value pairs.</p><p>• keys(), values() and items() return view objects that reflect later changes.</p><p>• copy() makes a shallow copy and setdefault() returns a value or inserts a default.</p><p>• Built-in functions such as len(), sorted(), max(), min() and sum() work on the keys of a</p><p>dictionary.</p><p>• A nested dictionary has dictionaries as values; its inner values are accessed with two</p><p>keys and traversed with two loops.</p><p>GLOSSARY</p><p>• Dictionary: A built-in Python data structure used to store data in the form of key–value</p><p>pairs.</p><p>• Key: A unique, immutable identifier used to access a value in a dictionary.</p><p>• Value: The data associated with a key in a dictionary.</p><p>• Key–Value Pair: A combination of a key and its corresponding value, separated by a</p><p>colon.</p><p>• Hashable: A property of an immutable object that allows it to be used as a dictionary</p><p>key.</p><p>• Mutable (Dictionary): Dictionaries can be changed after creation by adding, updating,</p><p>or removing items.</p><p>• Insertion Order: The order in which items were added to a dictionary, preserved from</p><p>Python 3.7 onwards.</p><p>• Empty Dictionary: A dictionary with no key–value pairs, written as {} or created with</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_5_18.py&quot;, &quot;argv&quot;: [&quot;program_5_18.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p5-18">program_5_18.py</label>
+<textarea id="ed-p5-18" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">students = {
+    &quot;student1&quot;: {&quot;name&quot;: &quot;Aman&quot;, &quot;marks&quot;: 85},
+    &quot;student2&quot;: {&quot;name&quot;: &quot;Riya&quot;, &quot;marks&quot;: 90}
+}
+for student_id, details in students.items():
+    print(student_id)
+    for key, value in details.items():
+        print(key, &quot;:&quot;, value)
+    print()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Reading a missing key with [].</b> student[&#x27;marks&#x27;] raises KeyError if the key is absent. Use student.get(&#x27;marks&#x27;) or test with &#x27;marks&#x27; in student.</li><li><b>Using a list as a key.</b> Keys must be immutable, so {[1, 2]: &#x27;A&#x27;} raises TypeError: unhashable type: &#x27;list&#x27;. Use a tuple.</li><li><b>Expecting duplicate keys to be kept.</b> Assigning the same key twice keeps only the last value.</li><li><b>Changing a dictionary while looping over it.</b> Adding or deleting keys inside for k in d raises RuntimeError. Loop over list(d) instead.</li><li><b>Using in to look for a value.</b> &#x27;Aman&#x27; in student checks the keys, not the values. Use &#x27;Aman&#x27; in student.values().</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. What is a dictionary?</summary><p>A mutable collection of key-value pairs in which each key is unique and immutable.</p></details><details class="qa"><summary>Q2. What is the difference between get() and []?</summary><p>get() returns None (or a default) for a missing key; [] raises KeyError.</p></details><details class="qa"><summary>Q3. What does items() return?</summary><p>A view of (key, value) pairs, commonly unpacked in a for loop.</p></details><details class="qa"><summary>Q4. How do you merge two dictionaries?</summary><p>d1.update(d2), or d1 | d2 to create a new dictionary.</p></details><details class="qa"><summary>Q5. What does setdefault() do?</summary><p>Returns the value of a key; if the key is missing, inserts it with the given default and returns that.</p></details><details class="qa"><summary>Q6. Do dictionaries keep insertion order?</summary><p>Yes, since Python 3.7 dictionaries remember the order in which keys were inserted.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch04.html">&larr; Chapter 4: Lists, Tuples and Sets</a><a class="pn nx" href="ch06.html">Chapter 6: Control Structures and Comprehensions &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

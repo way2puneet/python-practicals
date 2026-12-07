@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: File Handling and Data Serialization | Python Practicals</title>
+<meta name="description" content="Chapter 9 programs of Programming with Python: File Handling and Data Serialization.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 9 of 11</div>
+<h1>File Handling and Data Serialization</h1>
+<p class="lead">Text and binary files, open() and file modes, the with statement, reading and writing methods, tell() and seek(), CSV and JSON files, and pickling.</p>
+<p class="stats"><b>24</b> programs &middot; <b>24</b> run in your browser</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p9-1"><span class="n">9.1</span> create, open and close a file and examine the file object</a></li><li><a href="#p9-2"><span class="n">9.2</span> show the behaviour of the r, a and x modes</a></li><li><a href="#p9-3"><span class="n">9.3</span> read and write a file using the with statement</a></li><li><a href="#p9-4"><span class="n">9.4</span> read a file using the read() method</a></li><li><a href="#p9-5"><span class="n">9.5</span> read a file using the readline() method</a></li><li><a href="#p9-6"><span class="n">9.6</span> read a file using the readlines() method</a></li><li><a href="#p9-7"><span class="n">9.7</span> traverse a file and count its lines, words and characters</a></li><li><a href="#p9-8"><span class="n">9.8</span> write data to a file using the write() method</a></li><li><a href="#p9-9"><span class="n">9.9</span> write multiple lines using the writelines() method</a></li><li><a href="#p9-10"><span class="n">9.10</span> write and read a binary file</a></li><li><a href="#p9-11"><span class="n">9.11</span> copy a binary file in blocks</a></li><li><a href="#p9-12"><span class="n">9.12</span> use tell() and seek() to move to the beginning of a file</a></li><li><a href="#p9-13"><span class="n">9.13</span> move the file pointer relative to the current position and the end of the file</a></li><li><a href="#p9-14"><span class="n">9.14</span> show the effect of the flush() method</a></li><li><a href="#p9-15"><span class="n">9.15</span> use truncate(), readable() and writable()</a></li><li><a href="#p9-16"><span class="n">9.16</span> write a CSV file using csv.writer()</a></li><li><a href="#p9-17"><span class="n">9.17</span> read a CSV file using csv.reader()</a></li><li><a href="#p9-18"><span class="n">9.18</span> read a CSV file using DictReader</a></li><li><a href="#p9-19"><span class="n">9.19</span> write a CSV file using DictWriter</a></li><li><a href="#p9-20"><span class="n">9.20</span> convert between Python objects and JSON strings</a></li><li><a href="#p9-21"><span class="n">9.21</span> save and load data using a JSON file</a></li><li><a href="#p9-22"><span class="n">9.22</span> pickle and unpickle a Python object</a></li><li><a href="#p9-23"><span class="n">9.23</span> add records to a pickle file and read all of them</a></li><li><a href="#p9-24"><span class="n">9.24</span> use pickle.dumps() and pickle.loads()</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5. Run the programs in order: several programs read files created by earlier ones. Files a program needs are shown as extra tabs.</p>
+</section>
+<article class="prog" id="p9-1">
+<div class="kicker">Program 9.1 <span class="muted">· 1 of 24 in this chapter</span></div>
+<h2>Program to create, open and close a file and examine the file object.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_1.py"><pre class="code"><code><span class="n">file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name:"</span><span class="p">,</span> <span class="n">file</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mode:"</span><span class="p">,</span> <span class="n">file</span><span class="o">.</span><span class="n">mode</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Encoding:"</span><span class="p">,</span> <span class="n">file</span><span class="o">.</span><span class="n">encoding</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Closed?"</span><span class="p">,</span> <span class="n">file</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+<span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Aman</span><span class="se">\n</span><span class="s2">Riya</span><span class="se">\n</span><span class="s2">Karan</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Closed?"</span><span class="p">,</span> <span class="n">file</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Name: students.txt
+Mode: w
+Encoding: utf-8
+Closed? False
+Closed? True</pre><p class="outnote">Contents of students.txt after execution:</p><pre class="term">Aman
+Riya
+Karan</pre>
+<h3>How it works</h3><p>The &quot;w&quot; mode creates the file students.txt in the current working directory, because it does not exist yet; if it existed, its old content would be erased. The attributes of the file object show its name, mode and encoding. write() stores three lines, and close() saves them and closes the file, so the closed attribute changes from False to True.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_1.py&quot;, &quot;argv&quot;: [&quot;program_9_1.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-1">program_9_1.py</label>
+<textarea id="ed-p9-1" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">file = open(&quot;students.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;)
+print(&quot;Name:&quot;, file.name)
+print(&quot;Mode:&quot;, file.mode)
+print(&quot;Encoding:&quot;, file.encoding)
+print(&quot;Closed?&quot;, file.closed)
+file.write(&quot;Aman\nRiya\nKaran\n&quot;)
+file.close()
+print(&quot;Closed?&quot;, file.closed)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-2">
+<div class="kicker">Program 9.2 <span class="muted">· 2 of 24 in this chapter</span></div>
+<h2>Program to show the behaviour of the r, a and x modes.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_2.py"><pre class="code"><code><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"log.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"First entry</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"log.txt"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Second entry</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"log.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"log.txt"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">FileExistsError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"x mode: log.txt already exists"</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"missing.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"r mode: missing.txt not found"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">First entry
+Second entry
+
+x mode: log.txt already exists
+r mode: missing.txt not found</pre>
+<h3>How it works</h3><p>The &quot;w&quot; mode creates the file with one line, and the &quot;a&quot; mode adds a second line without erasing the first. Reading the file shows both lines; the blank line appears because the text read ends with \n and print() adds another newline. The &quot;x&quot; mode refuses to open the existing file, and the &quot;r&quot; mode cannot open a file that does not exist. The try and except statements are used here only to catch these errors and display a message instead of stopping the program.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_2.py&quot;, &quot;argv&quot;: [&quot;program_9_2.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-2">program_9_2.py</label>
+<textarea id="ed-p9-2" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22">f = open(&quot;log.txt&quot;, &quot;w&quot;)
+f.write(&quot;First entry\n&quot;)
+f.close()
+
+f = open(&quot;log.txt&quot;, &quot;a&quot;)
+f.write(&quot;Second entry\n&quot;)
+f.close()
+
+f = open(&quot;log.txt&quot;, &quot;r&quot;)
+print(f.read())
+f.close()
+
+try:
+    f = open(&quot;log.txt&quot;, &quot;x&quot;)
+except FileExistsError:
+    print(&quot;x mode: log.txt already exists&quot;)
+
+try:
+    f = open(&quot;missing.txt&quot;, &quot;r&quot;)
+except FileNotFoundError:
+    print(&quot;r mode: missing.txt not found&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-3">
+<div class="kicker">Program 9.3 <span class="muted">· 3 of 24 in this chapter</span></div>
+<h2>Program to read and write a file using the with statement.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_3.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"cities.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Ludhiana</span><span class="se">\n</span><span class="s2">Patiala</span><span class="se">\n</span><span class="s2">Amritsar</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Inside with block, closed?"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After with block, closed?"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"cities.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Inside with block, closed? False
+After with block, closed? True
+Ludhiana
+Patiala
+Amritsar</pre>
+<h3>How it works</h3><p>Inside the first with block, the file is open. As soon as the block ends, Python closes it automatically, which is why f.closed is True on the next line, although close() was never called. The second with block opens the file again for reading and displays its contents. Because of these advantages, the with statement is the recommended way of working with files, and it is used in the remaining programs of this chapter.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_3.py&quot;, &quot;argv&quot;: [&quot;program_9_3.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-3">program_9_3.py</label>
+<textarea id="ed-p9-3" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">with open(&quot;cities.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Ludhiana\nPatiala\nAmritsar\n&quot;)
+    print(&quot;Inside with block, closed?&quot;, f.closed)
+print(&quot;After with block, closed?&quot;, f.closed)
+
+with open(&quot;cities.txt&quot;, &quot;r&quot;) as f:
+    print(f.read())</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-4">
+<div class="kicker">Program 9.4 <span class="muted">· 4 of 24 in this chapter</span></div>
+<h2>Program to read a file using the read() method.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_4.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">notes.txt</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_4.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notes.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">content</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of characters:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">content</span><span class="p">))</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notes.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span></code></pre></div><div class="pane" data-k="1" hidden data-name="notes.txt"><pre class="code"><code>Python is easy to learn.
+Files store data permanently.
+Practice makes perfect.</code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Python is easy to learn.
+Files store data permanently.
+Practice makes perfect.
+
+Number of characters: 79
+Python
+ is</pre>
+<h3>How it works</h3><p>read() returns the whole file as one string of 79 characters, including the three newline characters. In the second with block, read(6) reads the first six characters, &quot;Python&quot;, and read(3) continues from where reading stopped and reads the next three characters, &quot; is&quot;. The blank line in the output comes from the newline at the end of the file.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_4.py&quot;, &quot;argv&quot;: [&quot;program_9_4.py&quot;], &quot;files&quot;: {&quot;notes.txt&quot;: {&quot;t&quot;: &quot;Python is easy to learn.\nFiles store data permanently.\nPractice makes perfect.\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-4">program_9_4.py</label>
+<textarea id="ed-p9-4" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">with open(&quot;notes.txt&quot;, &quot;r&quot;) as f:
+    content = f.read()
+print(content)
+print(&quot;Number of characters:&quot;, len(content))
+
+with open(&quot;notes.txt&quot;, &quot;r&quot;) as f:
+    print(f.read(6))
+    print(f.read(3))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-5">
+<div class="kicker">Program 9.5 <span class="muted">· 5 of 24 in this chapter</span></div>
+<h2>Program to read a file using the readline() method.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_5.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">notes.txt</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_5.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notes.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">line1</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+    <span class="n">line2</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line1</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line2</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">line1</span><span class="p">))</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notes.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">line</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+    <span class="k">while</span> <span class="n">line</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span></code></pre></div><div class="pane" data-k="1" hidden data-name="notes.txt"><pre class="code"><code>Python is easy to learn.
+Files store data permanently.
+Practice makes perfect.</code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Python is easy to learn.
+Files store data permanently.
+&#x27;Python is easy to learn.\n&#x27;
+Python is easy to learn.
+Files store data permanently.
+Practice makes perfect.</pre>
+<h3>How it works</h3><p>Each call to readline() reads the next line. The repr() function shows that the line read includes the newline character \n at its end; therefore end=&quot;&quot; is used in print() to avoid printing an extra blank line. In the second part, a while loop keeps calling readline() until it returns an empty string, which marks the end of the file. strip() removes the newline from each line.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_5.py&quot;, &quot;argv&quot;: [&quot;program_9_5.py&quot;], &quot;files&quot;: {&quot;notes.txt&quot;: {&quot;t&quot;: &quot;Python is easy to learn.\nFiles store data permanently.\nPractice makes perfect.\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-5">program_9_5.py</label>
+<textarea id="ed-p9-5" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">with open(&quot;notes.txt&quot;, &quot;r&quot;) as f:
+    line1 = f.readline()
+    line2 = f.readline()
+    print(line1, end=&quot;&quot;)
+    print(line2, end=&quot;&quot;)
+    print(repr(line1))
+with open(&quot;notes.txt&quot;, &quot;r&quot;) as f:
+    line = f.readline()
+    while line != &quot;&quot;:
+        print(line.strip())
+        line = f.readline()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-6">
+<div class="kicker">Program 9.6 <span class="muted">· 6 of 24 in this chapter</span></div>
+<h2>Program to read a file using the readlines() method.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_6.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">notes.txt</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_6.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notes.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of lines:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last line:"</span><span class="p">,</span> <span class="n">lines</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span></code></pre></div><div class="pane" data-k="1" hidden data-name="notes.txt"><pre class="code"><code>Python is easy to learn.
+Files store data permanently.
+Practice makes perfect.</code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;Python is easy to learn.\n&#x27;, &#x27;Files store data permanently.\n&#x27;, &#x27;Practice makes perfect.\n&#x27;]
+Number of lines: 3
+Last line: Practice makes perfect.</pre>
+<h3>How it works</h3><p>Here, each line becomes an item in the list. Since the result is a list, its length gives the number of lines, and any line can be accessed by its index.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_6.py&quot;, &quot;argv&quot;: [&quot;program_9_6.py&quot;], &quot;files&quot;: {&quot;notes.txt&quot;: {&quot;t&quot;: &quot;Python is easy to learn.\nFiles store data permanently.\nPractice makes perfect.\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-6">program_9_6.py</label>
+<textarea id="ed-p9-6" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">with open(&quot;notes.txt&quot;, &quot;r&quot;) as f:
+    lines = f.readlines()
+print(lines)
+print(&quot;Number of lines:&quot;, len(lines))
+print(&quot;Last line:&quot;, lines[-1].strip())</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-7">
+<div class="kicker">Program 9.7 <span class="muted">· 7 of 24 in this chapter</span></div>
+<h2>Program to traverse a file and count its lines, words and characters.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_7.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">notes.txt</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_7.py"><pre class="code"><code><span class="n">lines</span> <span class="o">=</span> <span class="n">words</span> <span class="o">=</span> <span class="n">chars</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notes.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="n">lines</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="n">words</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+        <span class="n">chars</span> <span class="o">=</span> <span class="n">chars</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lines:"</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="s2">"Words:"</span><span class="p">,</span> <span class="n">words</span><span class="p">,</span> <span class="s2">"Characters:"</span><span class="p">,</span> <span class="n">chars</span><span class="p">)</span></code></pre></div><div class="pane" data-k="1" hidden data-name="notes.txt"><pre class="code"><code>Python is easy to learn.
+Files store data permanently.
+Practice makes perfect.</code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1 Python is easy to learn.
+2 Files store data permanently.
+3 Practice makes perfect.
+Lines: 3 Words: 12 Characters: 79</pre>
+<h3>How it works</h3><p>The for loop reads one line of the file in each iteration. For each line, the line counter is increased, split() breaks the line into words, and len(line) counts its characters, including the newline. The file has 3 lines, 12 words and 79 characters.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_7.py&quot;, &quot;argv&quot;: [&quot;program_9_7.py&quot;], &quot;files&quot;: {&quot;notes.txt&quot;: {&quot;t&quot;: &quot;Python is easy to learn.\nFiles store data permanently.\nPractice makes perfect.\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-7">program_9_7.py</label>
+<textarea id="ed-p9-7" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">lines = words = chars = 0
+with open(&quot;notes.txt&quot;, &quot;r&quot;) as f:
+    for line in f:
+        lines = lines + 1
+        words = words + len(line.split())
+        chars = chars + len(line)
+        print(lines, line, end=&quot;&quot;)
+print(&quot;Lines:&quot;, lines, &quot;Words:&quot;, words, &quot;Characters:&quot;, chars)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-8">
+<div class="kicker">Program 9.8 <span class="muted">· 8 of 24 in this chapter</span></div>
+<h2>Program to write data to a file using the write() method.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_8.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_8.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"marks.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Name,Marks</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Characters written:"</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Aman,"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="mi">85</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Riya,</span><span class="si">{</span><span class="mi">92</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"marks.txt"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Karan,78</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"marks.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Characters written: 11
+Name,Marks
+Aman,85
+Riya,92
+Karan,78</pre>
+<h3>How it works</h3><p>In &quot;w&quot; mode, the file is created (or emptied) and three lines are written; each string ends with \n so that the next line starts on a new line. write() returns 11, the number of characters in &quot;Name,Marks\n&quot;. The numbers are converted to strings before writing. The file is then opened in &quot;a&quot; mode, which adds a fourth line without erasing the existing lines, as the final reading shows. To check the file where the content is written, look in the current working directory.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_8.py&quot;, &quot;argv&quot;: [&quot;program_9_8.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-8">program_9_8.py</label>
+<textarea id="ed-p9-8" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">with open(&quot;marks.txt&quot;, &quot;w&quot;) as f:
+    count = f.write(&quot;Name,Marks\n&quot;)
+    print(&quot;Characters written:&quot;, count)
+    f.write(&quot;Aman,&quot; + str(85) + &quot;\n&quot;)
+    f.write(f&quot;Riya,{92}\n&quot;)
+
+with open(&quot;marks.txt&quot;, &quot;a&quot;) as f:
+    f.write(&quot;Karan,78\n&quot;)
+
+with open(&quot;marks.txt&quot;, &quot;r&quot;) as f:
+    print(f.read(), end=&quot;&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-9">
+<div class="kicker">Program 9.9 <span class="muted">· 9 of 24 in this chapter</span></div>
+<h2>Program to write multiple lines using the writelines() method.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_9.py"><pre class="code"><code><span class="n">subjects</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Python</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"DBMS</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Networks</span><span class="se">\n</span><span class="s2">"</span><span class="p">]</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"subjects.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">subjects</span><span class="p">)</span>
+
+<span class="n">days</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">]</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"days.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">days</span><span class="p">)</span>                           <span class="c1"># no newlines added</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"days_lines.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">day</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">days</span><span class="p">)</span>     <span class="c1"># newline added to each</span>
+
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"subjects.txt"</span><span class="p">,</span> <span class="s2">"days.txt"</span><span class="p">,</span> <span class="s2">"days_lines.txt"</span><span class="p">]:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">subjects.txt -&gt; &#x27;Python\nDBMS\nNetworks\n&#x27;
+days.txt -&gt; &#x27;MonTueWed&#x27;
+days_lines.txt -&gt; &#x27;Mon\nTue\nWed\n&#x27;</pre>
+<h3>How it works</h3><p>The strings in subjects already end with \n, so each subject is stored on its own line. The strings in days have no newline, so writelines() writes them joined together as &quot;MonTueWed&quot;. In the third file, a generator expression adds \n to each day before writing. repr() shows the exact contents of each file, including the newline characters.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_9.py&quot;, &quot;argv&quot;: [&quot;program_9_9.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-9">program_9_9.py</label>
+<textarea id="ed-p9-9" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">subjects = [&quot;Python\n&quot;, &quot;DBMS\n&quot;, &quot;Networks\n&quot;]
+with open(&quot;subjects.txt&quot;, &quot;w&quot;) as f:
+    f.writelines(subjects)
+
+days = [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;]
+with open(&quot;days.txt&quot;, &quot;w&quot;) as f:
+    f.writelines(days)                           # no newlines added
+with open(&quot;days_lines.txt&quot;, &quot;w&quot;) as f:
+    f.writelines(day + &quot;\n&quot; for day in days)     # newline added to each
+
+for name in [&quot;subjects.txt&quot;, &quot;days.txt&quot;, &quot;days_lines.txt&quot;]:
+    with open(name) as f:
+        print(name, &quot;-&gt;&quot;, repr(f.read()))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-10">
+<div class="kicker">Program 9.10 <span class="muted">· 10 of 24 in this chapter</span></div>
+<h2>Program to write and read a binary file.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_10.py"><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"Rupee symbol: ₹"</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Characters:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="s2">"Bytes:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"message.bin"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">bytes</span><span class="p">([</span><span class="mi">65</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">67</span><span class="p">]))</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"message.bin"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">content</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">content</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">content</span><span class="p">[:</span><span class="o">-</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">b&#x27;Rupee symbol: \xe2\x82\xb9&#x27;
+Characters: 15 Bytes: 17
+b&#x27;Rupee symbol: \xe2\x82\xb9ABC&#x27;
+[65, 66, 67]
+Rupee symbol: ₹</pre>
+<h3>How it works</h3><p>encode(&quot;utf-8&quot;) converts the string into bytes. The rupee symbol needs three bytes in UTF-8, shown as \xe2\x82\xb9, so 15 characters become 17 bytes. The file is opened in &quot;wb&quot; mode, and two bytes objects are written: the encoded text and the bytes with the values 65, 66 and 67, which are the codes of A, B and C. Reading in &quot;rb&quot; mode returns all the bytes unchanged. list() shows the last three bytes as numbers, and decode() converts the remaining bytes back into the original string.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_10.py&quot;, &quot;argv&quot;: [&quot;program_9_10.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-10">program_9_10.py</label>
+<textarea id="ed-p9-10" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">text = &quot;Rupee symbol: ₹&quot;
+data = text.encode(&quot;utf-8&quot;)
+print(data)
+print(&quot;Characters:&quot;, len(text), &quot;Bytes:&quot;, len(data))
+
+with open(&quot;message.bin&quot;, &quot;wb&quot;) as f:
+    f.write(data)
+    f.write(bytes([65, 66, 67]))
+
+with open(&quot;message.bin&quot;, &quot;rb&quot;) as f:
+    content = f.read()
+print(content)
+print(list(content[-3:]))
+print(content[:-3].decode(&quot;utf-8&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-11">
+<div class="kicker">Program 9.11 <span class="muted">· 11 of 24 in this chapter</span></div>
+<h2>Program to copy a binary file in blocks.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_11.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"photo.jpg"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>              <span class="c1"># create a sample binary file</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">))</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">copied</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"photo.jpg"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">source</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"photo_copy.jpg"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">target</span><span class="p">:</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">block</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+        <span class="n">copied</span> <span class="o">=</span> <span class="n">copied</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bytes copied:"</span><span class="p">,</span> <span class="n">copied</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"photo.jpg"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">a</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"photo_copy.jpg"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">b</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Files identical:"</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">read</span><span class="p">()</span> <span class="o">==</span> <span class="n">b</span><span class="o">.</span><span class="n">read</span><span class="p">())</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Bytes copied: 10240
+Files identical: True</pre>
+<h3>How it works</h3><p>The first with block creates a sample binary file of 10240 bytes to stand for a photograph. The second with statement opens two files at once: the source in &quot;rb&quot; mode and the target in &quot;wb&quot; mode. The loop reads up to 4096 bytes at a time and writes each block to the target; read() returns an empty bytes object at the end of the file, which is treated as false and stops the loop. Finally, the two files are compared and found identical.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_11.py&quot;, &quot;argv&quot;: [&quot;program_9_11.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-11">program_9_11.py</label>
+<textarea id="ed-p9-11" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">with open(&quot;photo.jpg&quot;, &quot;wb&quot;) as f:              # create a sample binary file
+    f.write(bytes(range(256)) * 40)
+copied = 0
+with open(&quot;photo.jpg&quot;, &quot;rb&quot;) as source, open(&quot;photo_copy.jpg&quot;, &quot;wb&quot;) as target:
+    while True:
+        block = source.read(4096)
+        if not block:
+            break
+        target.write(block)
+        copied = copied + len(block)
+
+print(&quot;Bytes copied:&quot;, copied)
+with open(&quot;photo.jpg&quot;, &quot;rb&quot;) as a, open(&quot;photo_copy.jpg&quot;, &quot;rb&quot;) as b:
+    print(&quot;Files identical:&quot;, a.read() == b.read())</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-12">
+<div class="kicker">Program 9.12 <span class="muted">· 12 of 24 in this chapter</span></div>
+<h2>Program to use tell() and seek() to move to the beginning of a file.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_12.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">lang.txt</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_12.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"lang.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Position at start:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Position after reading 6 characters:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">())</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After seek(0):"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Position at end:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">())</span></code></pre></div><div class="pane" data-k="1" hidden data-name="lang.txt"><pre class="code"><code>Python Programming</code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Position at start: 0
+Python
+Position after reading 6 characters: 6
+After seek(0): Python
+ Programming
+
+Position at end: 19</pre>
+<h3>How it works</h3><p>The pointer starts at position 0. After reading six characters, it is at position 6. seek(0) moves it back to the beginning, so &quot;Python&quot; is read again. read() then reads the rest of the file, &quot; Programming&quot; with its newline, and the pointer reaches position 19, the end of the file.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_12.py&quot;, &quot;argv&quot;: [&quot;program_9_12.py&quot;], &quot;files&quot;: {&quot;lang.txt&quot;: {&quot;t&quot;: &quot;Python Programming\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-12">program_9_12.py</label>
+<textarea id="ed-p9-12" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">with open(&quot;lang.txt&quot;, &quot;r&quot;) as f:
+    print(&quot;Position at start:&quot;, f.tell())
+    print(f.read(6))
+    print(&quot;Position after reading 6 characters:&quot;, f.tell())
+    f.seek(0)
+    print(&quot;After seek(0):&quot;, f.read(6))
+    print(f.read())
+    print(&quot;Position at end:&quot;, f.tell())</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-13">
+<div class="kicker">Program 9.13 <span class="muted">· 13 of 24 in this chapter</span></div>
+<h2>Program to move the file pointer relative to the current position and the end of the file.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_13.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">lang.txt</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_13.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"lang.txt"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                 <span class="c1"># move 2 bytes forward from current position</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">(),</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>               <span class="c1"># move 12 bytes back from the end</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">(),</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">11</span><span class="p">))</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>                    <span class="c1"># position 7 from the beginning</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span></code></pre></div><div class="pane" data-k="1" hidden data-name="lang.txt"><pre class="code"><code>Python Programming</code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">b&#x27;Pytho&#x27;
+7 b&#x27;Prog&#x27;
+7 b&#x27;Programming&#x27;
+Program</pre>
+<h3>How it works</h3><p>The file is opened in binary mode, so movements relative to the current position and the end are allowed, and the data is read as bytes, shown with the b prefix. After reading five bytes, seek(2, 1) moves two bytes forward from position 5 to position 7, where &quot;Prog&quot; begins. The file is 19 bytes long, so seek(-12, 2) moves to position 19 − 12 = 7 again and reads &quot;Programming&quot;. seek(7) moves to position 7 from the beginning, and decode() converts the bytes into a string.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_13.py&quot;, &quot;argv&quot;: [&quot;program_9_13.py&quot;], &quot;files&quot;: {&quot;lang.txt&quot;: {&quot;t&quot;: &quot;Python Programming\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-13">program_9_13.py</label>
+<textarea id="ed-p9-13" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">with open(&quot;lang.txt&quot;, &quot;rb&quot;) as f:
+    print(f.read(5))
+    f.seek(2, 1)                 # move 2 bytes forward from current position
+    print(f.tell(), f.read(4))
+    f.seek(-12, 2)               # move 12 bytes back from the end
+    print(f.tell(), f.read(11))
+    f.seek(7)                    # position 7 from the beginning
+    print(f.read(7).decode())</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-14">
+<div class="kicker">Program 9.14 <span class="muted">· 14 of 24 in this chapter</span></div>
+<h2>Program to show the effect of the flush() method.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_14.py"><pre class="code"><code><span class="n">writer</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"status.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="n">writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Backup started</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"status.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Before flush:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">read</span><span class="p">()))</span>
+
+<span class="n">writer</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"status.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After flush:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">read</span><span class="p">()))</span>
+
+<span class="n">writer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Before flush: &#x27;&#x27;
+After flush: &#x27;Backup started\n&#x27;</pre>
+<h3>How it works</h3><p>After write(), the text is only in the buffer, so a second file object reading the same file finds it empty. After flush(), the text has been written to the file and can be read, although writer is still open. Closing a file also flushes its buffer automatically.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_14.py&quot;, &quot;argv&quot;: [&quot;program_9_14.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-14">program_9_14.py</label>
+<textarea id="ed-p9-14" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">writer = open(&quot;status.txt&quot;, &quot;w&quot;)
+writer.write(&quot;Backup started\n&quot;)
+
+with open(&quot;status.txt&quot;, &quot;r&quot;) as reader:
+    print(&quot;Before flush:&quot;, repr(reader.read()))
+
+writer.flush()
+with open(&quot;status.txt&quot;, &quot;r&quot;) as reader:
+    print(&quot;After flush:&quot;, repr(reader.read()))
+
+writer.close()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-15">
+<div class="kicker">Program 9.15 <span class="muted">· 15 of 24 in this chapter</span></div>
+<h2>Program to use truncate(), readable() and writable().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_15.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_15.py"><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"draft.txt"</span><span class="p">,</span> <span class="s2">"w+"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Programming in Python"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Readable:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">readable</span><span class="p">(),</span> <span class="s2">"Writable:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">writable</span><span class="p">())</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">truncate</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"draft.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Readable:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">readable</span><span class="p">(),</span> <span class="s2">"Writable:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">writable</span><span class="p">())</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Readable: True Writable: True
+Programming
+Readable: True Writable: False</pre>
+<h3>How it works</h3><p>In &quot;w+&quot; mode, the file can be both read and written. truncate(11) keeps only the first 11 bytes, &quot;Programming&quot;, and removes the rest. After seek(0), the shortened content is read back. When the file is opened in &quot;r&quot; mode, writable() returns False.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_15.py&quot;, &quot;argv&quot;: [&quot;program_9_15.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-15">program_9_15.py</label>
+<textarea id="ed-p9-15" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">with open(&quot;draft.txt&quot;, &quot;w+&quot;) as f:
+    f.write(&quot;Programming in Python&quot;)
+    print(&quot;Readable:&quot;, f.readable(), &quot;Writable:&quot;, f.writable())
+    f.truncate(11)
+    f.seek(0)
+    print(f.read())
+
+with open(&quot;draft.txt&quot;, &quot;r&quot;) as f:
+    print(&quot;Readable:&quot;, f.readable(), &quot;Writable:&quot;, f.writable())</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-16">
+<div class="kicker">Program 9.16 <span class="muted">· 16 of 24 in this chapter</span></div>
+<h2>Program to write a CSV file using csv.writer().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_16.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_16.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"Ludhiana, Punjab"</span><span class="p">,</span> <span class="mi">85</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">102</span><span class="p">,</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"Patiala"</span><span class="p">,</span> <span class="mi">92</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">103</span><span class="p">,</span> <span class="s2">"Karan"</span><span class="p">,</span> <span class="s2">"Amritsar"</span><span class="p">,</span> <span class="mi">78</span><span class="p">],</span>
+<span class="p">]</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"Roll"</span><span class="p">,</span> <span class="s2">"Name"</span><span class="p">,</span> <span class="s2">"City"</span><span class="p">,</span> <span class="s2">"Marks"</span><span class="p">])</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.csv"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Roll,Name,City,Marks
+101,Aman,&quot;Ludhiana, Punjab&quot;,85
+102,Riya,Patiala,92
+103,Karan,Amritsar,78</pre>
+<h3>How it works</h3><p>writerow() writes the heading row, and writerows() writes the three data rows. The numbers are converted to text automatically. The city &quot;Ludhiana, Punjab&quot; contains a comma, so the csv module encloses it in double quotes; otherwise, it would be read later as two separate values.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_16.py&quot;, &quot;argv&quot;: [&quot;program_9_16.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-16">program_9_16.py</label>
+<textarea id="ed-p9-16" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">import csv
+
+rows = [
+    [101, &quot;Aman&quot;, &quot;Ludhiana, Punjab&quot;, 85],
+    [102, &quot;Riya&quot;, &quot;Patiala&quot;, 92],
+    [103, &quot;Karan&quot;, &quot;Amritsar&quot;, 78],
+]
+with open(&quot;students.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
+    writer = csv.writer(f)
+    writer.writerow([&quot;Roll&quot;, &quot;Name&quot;, &quot;City&quot;, &quot;Marks&quot;])
+    writer.writerows(rows)
+
+with open(&quot;students.csv&quot;, &quot;r&quot;) as f:
+    print(f.read(), end=&quot;&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-17">
+<div class="kicker">Program 9.17 <span class="muted">· 17 of 24 in this chapter</span></div>
+<h2>Program to read a CSV file using csv.reader().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_17.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">students.csv</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_17.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.csv"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Columns:"</span><span class="p">,</span> <span class="n">header</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average marks:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="n">count</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span></code></pre></div><div class="pane" data-k="1" hidden data-name="students.csv"><pre class="code"><code>Roll,Name,City,Marks
+101,Aman,"Ludhiana, Punjab",85
+102,Riya,Patiala,92
+103,Karan,Amritsar,78</code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Columns: [&#x27;Roll&#x27;, &#x27;Name&#x27;, &#x27;City&#x27;, &#x27;Marks&#x27;]
+[&#x27;101&#x27;, &#x27;Aman&#x27;, &#x27;Ludhiana, Punjab&#x27;, &#x27;85&#x27;]
+[&#x27;102&#x27;, &#x27;Riya&#x27;, &#x27;Patiala&#x27;, &#x27;92&#x27;]
+[&#x27;103&#x27;, &#x27;Karan&#x27;, &#x27;Amritsar&#x27;, &#x27;78&#x27;]
+Average marks: 85.0</pre>
+<h3>How it works</h3><p>next(reader) reads the heading row, so the loop processes only the data rows. Each row is a list of strings; the quoted value &quot;Ludhiana, Punjab&quot; is correctly read as one field. The marks in column 3 are converted with int() before they are added, and the average of 85, 92 and 78 is 85.0.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_17.py&quot;, &quot;argv&quot;: [&quot;program_9_17.py&quot;], &quot;files&quot;: {&quot;students.csv&quot;: {&quot;t&quot;: &quot;Roll,Name,City,Marks\r\n101,Aman,\&quot;Ludhiana, Punjab\&quot;,85\r\n102,Riya,Patiala,92\r\n103,Karan,Amritsar,78\r\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-17">program_9_17.py</label>
+<textarea id="ed-p9-17" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">import csv
+
+with open(&quot;students.csv&quot;, &quot;r&quot;, newline=&quot;&quot;) as f:
+    reader = csv.reader(f)
+    header = next(reader)
+    print(&quot;Columns:&quot;, header)
+    total = 0
+    count = 0
+    for row in reader:
+        print(row)
+        total = total + int(row[3])
+        count = count + 1
+print(&quot;Average marks:&quot;, round(total / count, 2))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-18">
+<div class="kicker">Program 9.18 <span class="muted">· 18 of 24 in this chapter</span></div>
+<h2>Program to read a CSV file using DictReader.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_18.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">students.csv</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_18.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.csv"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">fieldnames</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"Marks"</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">80</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"Name"</span><span class="p">],</span> <span class="s2">"from"</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"City"</span><span class="p">],</span> <span class="s2">"scored"</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"Marks"</span><span class="p">])</span></code></pre></div><div class="pane" data-k="1" hidden data-name="students.csv"><pre class="code"><code>Roll,Name,City,Marks
+101,Aman,"Ludhiana, Punjab",85
+102,Riya,Patiala,92
+103,Karan,Amritsar,78</code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;Roll&#x27;, &#x27;Name&#x27;, &#x27;City&#x27;, &#x27;Marks&#x27;]
+Aman from Ludhiana, Punjab scored 85
+Riya from Patiala scored 92</pre>
+<h3>How it works</h3><p>DictReader uses the first line as the list of keys, which is available in the attribute fieldnames. Each data row becomes a dictionary, so the program refers to the fields by their column names. Only the students with 80 or more marks are displayed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_18.py&quot;, &quot;argv&quot;: [&quot;program_9_18.py&quot;], &quot;files&quot;: {&quot;students.csv&quot;: {&quot;t&quot;: &quot;Roll,Name,City,Marks\r\n101,Aman,\&quot;Ludhiana, Punjab\&quot;,85\r\n102,Riya,Patiala,92\r\n103,Karan,Amritsar,78\r\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-18">program_9_18.py</label>
+<textarea id="ed-p9-18" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">import csv
+
+with open(&quot;students.csv&quot;, &quot;r&quot;, newline=&quot;&quot;) as f:
+    reader = csv.DictReader(f)
+    print(reader.fieldnames)
+    for row in reader:
+        if int(row[&quot;Marks&quot;]) &gt;= 80:
+            print(row[&quot;Name&quot;], &quot;from&quot;, row[&quot;City&quot;], &quot;scored&quot;, row[&quot;Marks&quot;])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-19">
+<div class="kicker">Program 9.19 <span class="muted">· 19 of 24 in this chapter</span></div>
+<h2>Program to write a CSV file using DictWriter.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_19.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_19.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="n">products</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"Item"</span><span class="p">:</span> <span class="s2">"Pen"</span><span class="p">,</span> <span class="s2">"Price"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"Qty"</span><span class="p">:</span> <span class="mi">50</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Item"</span><span class="p">:</span> <span class="s2">"Notebook"</span><span class="p">,</span> <span class="s2">"Price"</span><span class="p">:</span> <span class="mi">45</span><span class="p">,</span> <span class="s2">"Qty"</span><span class="p">:</span> <span class="mi">20</span><span class="p">},</span>
+<span class="p">]</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"stock.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="p">[</span><span class="s2">"Item"</span><span class="p">,</span> <span class="s2">"Qty"</span><span class="p">,</span> <span class="s2">"Price"</span><span class="p">])</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">products</span><span class="p">)</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">({</span><span class="s2">"Item"</span><span class="p">:</span> <span class="s2">"Bag"</span><span class="p">,</span> <span class="s2">"Price"</span><span class="p">:</span> <span class="mi">650</span><span class="p">,</span> <span class="s2">"Qty"</span><span class="p">:</span> <span class="mi">5</span><span class="p">})</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"stock.csv"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Item,Qty,Price
+Pen,50,10
+Notebook,20,45
+Bag,5,650</pre>
+<h3>How it works</h3><p>The order of the columns in the file is decided by fieldnames (Item, Qty, Price), not by the order of the keys in the dictionaries. writeheader() writes the heading row, and each dictionary is written as one row with its values placed under the matching columns.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_19.py&quot;, &quot;argv&quot;: [&quot;program_9_19.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-19">program_9_19.py</label>
+<textarea id="ed-p9-19" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">import csv
+
+products = [
+    {&quot;Item&quot;: &quot;Pen&quot;, &quot;Price&quot;: 10, &quot;Qty&quot;: 50},
+    {&quot;Item&quot;: &quot;Notebook&quot;, &quot;Price&quot;: 45, &quot;Qty&quot;: 20},
+]
+with open(&quot;stock.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
+    writer = csv.DictWriter(f, fieldnames=[&quot;Item&quot;, &quot;Qty&quot;, &quot;Price&quot;])
+    writer.writeheader()
+    writer.writerows(products)
+    writer.writerow({&quot;Item&quot;: &quot;Bag&quot;, &quot;Price&quot;: 650, &quot;Qty&quot;: 5})
+
+with open(&quot;stock.csv&quot;, &quot;r&quot;) as f:
+    print(f.read(), end=&quot;&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-20">
+<div class="kicker">Program 9.20 <span class="muted">· 20 of 24 in this chapter</span></div>
+<h2>Program to convert between Python objects and JSON strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_20.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_20.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">92</span><span class="p">],</span> <span class="s2">"hosteller"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s2">"email"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+<span class="n">text</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">student</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="n">received</span> <span class="o">=</span> <span class="s1">'{"city": "Mohali", "pin": 160055, "active": true}'</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">received</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">data</span><span class="p">[</span><span class="s2">"pin"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;marks&quot;: [85, 92], &quot;hosteller&quot;: false, &quot;email&quot;: null}
+&lt;class &#x27;str&#x27;&gt;
+{
+  &quot;name&quot;: &quot;Aman&quot;,
+  &quot;age&quot;: 20,
+  &quot;marks&quot;: [
+    85,
+    92
+  ],
+  &quot;hosteller&quot;: false,
+  &quot;email&quot;: null
+}
+{&#x27;city&#x27;: &#x27;Mohali&#x27;, &#x27;pin&#x27;: 160055, &#x27;active&#x27;: True}
+&lt;class &#x27;dict&#x27;&gt; 160056</pre>
+<h3>How it works</h3><p>json.dumps() converts the dictionary into a string in JSON form: False becomes false, None becomes null, and all strings use double quotes. With indent=2, the same data is arranged on separate lines with two spaces of indentation. json.loads() converts the JSON string received from outside into a Python dictionary; true becomes True, and the number is an integer that can be used in calculations.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_20.py&quot;, &quot;argv&quot;: [&quot;program_9_20.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-20">program_9_20.py</label>
+<textarea id="ed-p9-20" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">import json
+student = {&quot;name&quot;: &quot;Aman&quot;, &quot;age&quot;: 20, &quot;marks&quot;: [85, 92], &quot;hosteller&quot;: False,
+&quot;email&quot;: None}
+text = json.dumps(student)
+print(text)
+print(type(text))
+print(json.dumps(student, indent=2))
+
+received = &#x27;{&quot;city&quot;: &quot;Mohali&quot;, &quot;pin&quot;: 160055, &quot;active&quot;: true}&#x27;
+data = json.loads(received)
+print(data)
+print(type(data), data[&quot;pin&quot;] + 1)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-21">
+<div class="kicker">Program 9.21 <span class="muted">· 21 of 24 in this chapter</span></div>
+<h2>Program to save and load data using a JSON file.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_21.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_21.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"college"</span><span class="p">:</span> <span class="s2">"Government College, Ludhiana"</span><span class="p">,</span>
+    <span class="s2">"courses"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"BCA"</span><span class="p">,</span> <span class="s2">"BBA"</span><span class="p">,</span> <span class="s2">"B.Com"</span><span class="p">],</span>
+    <span class="s2">"fee"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"BCA"</span><span class="p">:</span> <span class="mi">45000</span><span class="p">,</span> <span class="s2">"BBA"</span><span class="p">:</span> <span class="mi">40000</span><span class="p">},</span>
+    <span class="s2">"session"</span><span class="p">:</span> <span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">2026</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"config.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"config.json"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"config.json"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">loaded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">loaded</span><span class="p">[</span><span class="s2">"fee"</span><span class="p">][</span><span class="s2">"BCA"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">loaded</span><span class="p">[</span><span class="s2">"courses"</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">loaded</span><span class="p">[</span><span class="s2">"session"</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{
+    &quot;college&quot;: &quot;Government College, Ludhiana&quot;,
+    &quot;courses&quot;: [
+        &quot;BCA&quot;,
+        &quot;BBA&quot;,
+        &quot;B.Com&quot;
+    ],
+    &quot;fee&quot;: {
+        &quot;BCA&quot;: 45000,
+        &quot;BBA&quot;: 40000
+    },
+    &quot;session&quot;: [
+        2025,
+        2026
+    ]
+}
+45000
+BCA [2025, 2026]</pre>
+<h3>How it works</h3><p>json.dump() writes the nested dictionary to config.json with an indentation of four spaces, and the first reading displays the readable file. json.load() reads the file back into a Python dictionary, whose nested values are accessed in the usual way. The tuple (2025, 2026) has become a list, because JSON has arrays but no separate tuple type.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_21.py&quot;, &quot;argv&quot;: [&quot;program_9_21.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-21">program_9_21.py</label>
+<textarea id="ed-p9-21" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="21">import json
+
+config = {
+    &quot;college&quot;: &quot;Government College, Ludhiana&quot;,
+    &quot;courses&quot;: [&quot;BCA&quot;, &quot;BBA&quot;, &quot;B.Com&quot;],
+    &quot;fee&quot;: {&quot;BCA&quot;: 45000, &quot;BBA&quot;: 40000},
+    &quot;session&quot;: (2025, 2026)
+}
+
+with open(&quot;config.json&quot;, &quot;w&quot;) as f:
+    json.dump(config, f, indent=4)
+
+with open(&quot;config.json&quot;, &quot;r&quot;) as f:
+    print(f.read())
+
+with open(&quot;config.json&quot;, &quot;r&quot;) as f:
+    loaded = json.load(f)
+
+print(loaded[&quot;fee&quot;][&quot;BCA&quot;])
+print(loaded[&quot;courses&quot;][0], loaded[&quot;session&quot;])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-22">
+<div class="kicker">Program 9.22 <span class="muted">· 22 of 24 in this chapter</span></div>
+<h2>Program to pickle and unpickle a Python object.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_22.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_22.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+
+
+<span class="n">records</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mi">101</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="p">(</span><span class="mi">85</span><span class="p">,</span> <span class="mi">90</span><span class="p">)},</span>
+    <span class="mi">102</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="p">(</span><span class="mi">92</span><span class="p">,</span> <span class="mi">88</span><span class="p">)},</span>
+<span class="p">}</span>
+
+
+<span class="n">subjects</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"DBMS"</span><span class="p">}</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"records.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+    <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">subjects</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"records.pkl"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">loaded_records</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">loaded_subjects</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">loaded_records</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">loaded_records</span><span class="p">[</span><span class="mi">102</span><span class="p">][</span><span class="s2">"marks"</span><span class="p">],</span> <span class="nb">type</span><span class="p">(</span><span class="n">loaded_records</span><span class="p">[</span><span class="mi">102</span><span class="p">][</span><span class="s2">"marks"</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">loaded_subjects</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">loaded_subjects</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">loaded_records</span> <span class="o">==</span> <span class="n">records</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{101: {&#x27;name&#x27;: &#x27;Aman&#x27;, &#x27;marks&#x27;: (85, 90)}, 102: {&#x27;name&#x27;: &#x27;Riya&#x27;, &#x27;marks&#x27;: (92, 88)}}
+(92, 88) &lt;class &#x27;tuple&#x27;&gt;
+[&#x27;DBMS&#x27;, &#x27;Python&#x27;] &lt;class &#x27;set&#x27;&gt;
+True</pre>
+<h3>How it works</h3><p>Two objects, a nested dictionary and a set, are pickled one after another into the same file opened in &quot;wb&quot; mode. They are unpickled in the same order with two calls to pickle.load(). The reconstructed objects are equal to the originals, and the integer keys, the tuples and the set keep their exact types, which would not be possible with JSON.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_22.py&quot;, &quot;argv&quot;: [&quot;program_9_22.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-22">program_9_22.py</label>
+<textarea id="ed-p9-22" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22">import pickle
+
+
+records = {
+    101: {&quot;name&quot;: &quot;Aman&quot;, &quot;marks&quot;: (85, 90)},
+    102: {&quot;name&quot;: &quot;Riya&quot;, &quot;marks&quot;: (92, 88)},
+}
+
+
+subjects = {&quot;Python&quot;, &quot;DBMS&quot;}
+
+with open(&quot;records.pkl&quot;, &quot;wb&quot;) as f:
+    pickle.dump(records, f)
+    pickle.dump(subjects, f)
+
+
+with open(&quot;records.pkl&quot;, &quot;rb&quot;) as f:
+    loaded_records = pickle.load(f)
+    loaded_subjects = pickle.load(f)
+
+
+print(loaded_records)
+print(loaded_records[102][&quot;marks&quot;], type(loaded_records[102][&quot;marks&quot;]))
+print(sorted(loaded_subjects), type(loaded_subjects))
+print(loaded_records == records)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-23">
+<div class="kicker">Program 9.23 <span class="muted">· 23 of 24 in this chapter</span></div>
+<h2>Program to add records to a pickle file and read all of them.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_23.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_23.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"employees.dat"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">({</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"salary"</span><span class="p">:</span> <span class="mi">42000</span><span class="p">},</span> <span class="n">f</span><span class="p">)</span>
+    <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">({</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"salary"</span><span class="p">:</span> <span class="mi">51000</span><span class="p">},</span> <span class="n">f</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"employees.dat"</span><span class="p">,</span> <span class="s2">"ab"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>          <span class="c1"># append one more record</span>
+    <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">({</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Karan"</span><span class="p">,</span> <span class="s2">"salary"</span><span class="p">:</span> <span class="mi">38000</span><span class="p">},</span> <span class="n">f</span><span class="p">)</span>
+
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"employees.dat"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">emp</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">EOFError</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">emp</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">emp</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">emp</span><span class="p">[</span><span class="s2">"salary"</span><span class="p">])</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">emp</span><span class="p">[</span><span class="s2">"salary"</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total salary:"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1 Aman 42000
+2 Riya 51000
+3 Karan 38000
+Total salary: 131000</pre>
+<h3>How it works</h3><p>Two employee records are pickled in &quot;wb&quot; mode, and a third is added later in &quot;ab&quot; (append binary) mode without disturbing the first two. The reading loop calls pickle.load() repeatedly; each call returns the next record. After the third record, pickle.load() raises EOFError, which is caught by except and used to leave the loop. The total salary of the three employees is ₹1,31,000.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_23.py&quot;, &quot;argv&quot;: [&quot;program_9_23.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-23">program_9_23.py</label>
+<textarea id="ed-p9-23" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22">import pickle
+
+with open(&quot;employees.dat&quot;, &quot;wb&quot;) as f:
+    pickle.dump({&quot;id&quot;: 1, &quot;name&quot;: &quot;Aman&quot;, &quot;salary&quot;: 42000}, f)
+    pickle.dump({&quot;id&quot;: 2, &quot;name&quot;: &quot;Riya&quot;, &quot;salary&quot;: 51000}, f)
+
+with open(&quot;employees.dat&quot;, &quot;ab&quot;) as f:          # append one more record
+    pickle.dump({&quot;id&quot;: 3, &quot;name&quot;: &quot;Karan&quot;, &quot;salary&quot;: 38000}, f)
+
+total = 0
+
+with open(&quot;employees.dat&quot;, &quot;rb&quot;) as f:
+    while True:
+        try:
+            emp = pickle.load(f)
+        except EOFError:
+            break
+        print(emp[&quot;id&quot;], emp[&quot;name&quot;], emp[&quot;salary&quot;])
+        total = total + emp[&quot;salary&quot;]
+
+print(&quot;Total salary:&quot;, total)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p9-24">
+<div class="kicker">Program 9.24 <span class="muted">· 24 of 24 in this chapter</span></div>
+<h2>Program to use pickle.dumps() and pickle.loads().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Works with files</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_9_24.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_9_24.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Python"</span><span class="p">,</span> <span class="mf">3.14</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}]</span>
+<span class="n">byte_data</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">byte_data</span><span class="p">))</span>
+<span class="n">restored</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">byte_data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">restored</span> <span class="o">==</span> <span class="n">data</span><span class="p">,</span> <span class="n">restored</span> <span class="ow">is</span> <span class="n">data</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">&lt;class &#x27;bytes&#x27;&gt;
+[&#x27;Python&#x27;, 3.14, (1, 2), {&#x27;a&#x27;: 1}]
+True False</pre>
+<h3>How it works</h3><p>pickle.dumps() returns the pickled form of the list as a bytes object, without writing it to a file; such bytes can be stored or sent over a network. pickle.loads() rebuilds the list from the bytes. The restored list is equal to the original list but is a separate object, as the is operator shows.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_9_24.py&quot;, &quot;argv&quot;: [&quot;program_9_24.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p9-24">program_9_24.py</label>
+<textarea id="ed-p9-24" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">import pickle
+
+data = [&quot;Python&quot;, 3.14, (1, 2), {&quot;a&quot;: 1}]
+byte_data = pickle.dumps(data)
+
+print(type(byte_data))
+restored = pickle.loads(byte_data)
+print(restored)
+print(restored == data, restored is data)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Opening an existing file in &#x27;w&#x27; mode by mistake.</b> &#x27;w&#x27; erases the old content. Use &#x27;a&#x27; to add to the end.</li><li><b>Forgetting to close the file.</b> Use with open(...) as f: so the file is closed automatically, even if an error occurs.</li><li><b>Forgetting the newline in write().</b> write() does not add \n. Write f.write(&#x27;Aman\n&#x27;).</li><li><b>Missing newline=&#x27;&#x27; with the csv module.</b> On Windows, open CSV files with newline=&#x27;&#x27; or blank rows appear between records.</li><li><b>Opening pickle files in text mode.</b> pickle needs binary mode: &#x27;wb&#x27; for dump() and &#x27;rb&#x27; for load().</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. What is the difference between a text file and a binary file?</summary><p>A text file stores human-readable characters in lines; a binary file stores raw bytes.</p></details><details class="qa"><summary>Q2. Differentiate read(), readline() and readlines().</summary><p>read() returns the whole file as one string, readline() returns one line, readlines() returns a list of all lines.</p></details><details class="qa"><summary>Q3. What do tell() and seek() do?</summary><p>tell() returns the current position in bytes; seek() moves the position.</p></details><details class="qa"><summary>Q4. What is the difference between json.dump() and json.dumps()?</summary><p>dump() writes JSON to a file; dumps() returns a JSON string.</p></details><details class="qa"><summary>Q5. What is pickling?</summary><p>Converting a Python object into a byte stream (serialization) with pickle.dump(); unpickling restores it with pickle.load().</p></details><details class="qa"><summary>Q6. What does the &#x27;x&#x27; mode do?</summary><p>It creates a new file and raises FileExistsError if the file already exists.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch08.html">&larr; Chapter 8: Modules, Packages and pip</a><a class="pn nx" href="ch10.html">Chapter 10: Regular Expressions &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup | Python Practicals</title>
+<meta name="description" content="How to install Python and run the programs of the book.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Before you start</div>
+<h1>Setup</h1>
+<p class="lead">Everything you need to run the programs of this book on your own computer. You can also run most programs directly on this website without installing anything.</p>
+</section>
+<section class="prose">
+<h2>1. Install Python</h2>
+<ol>
+<li>Open <b>python.org/downloads</b> and download the latest Python 3 version for your computer (the book uses Python 3.13/3.14).</li>
+<li>On Windows, tick <b>Add python.exe to PATH</b> on the first screen of the installer, then click <b>Install Now</b>.</li>
+<li>Open Command Prompt (Windows) or Terminal (macOS/Linux) and type <code>python --version</code>. On macOS and Linux the command may be <code>python3</code>.</li>
+</ol>
+<pre class="term">C:\&gt; python --version
+Python 3.14.0</pre>
+
+<h2>2. Make a folder for your programs</h2>
+<p>The book uses the folder <code>C:\PythonPrograms</code>. Create it once and save every program there.</p>
+<pre class="term">C:\&gt; mkdir C:\PythonPrograms
+C:\&gt; cd C:\PythonPrograms</pre>
+
+<h2>3. Save and run a program</h2>
+<ol>
+<li>On a program card, press <b>Download</b>, or press <b>Copy</b> and paste the code into IDLE or VS Code.</li>
+<li>Save the file in <code>C:\PythonPrograms</code> with the name shown on the code tab, for example <code>program_4_12.py</code>.</li>
+<li>Run it with <code>python program_4_12.py</code>, or press <b>F5</b> in IDLE.</li>
+<li>For programs that use <code>input()</code>, type the test data shown under the output.</li>
+</ol>
+
+<h2 id="ch8">4. Chapter 8: your own modules and packages</h2>
+<p>A module must be in the same folder as the program that imports it. Create these files next to your programs; each program card shows them as extra tabs.</p>
+<pre class="term">C:\PythonPrograms
+├── greetings.py          (Program 8.5)
+├── college_utils.py      (Programs 8.7 and 8.8)
+└── college\              (Program 8.16)
+    ├── __init__.py
+    ├── admission.py
+    ├── fees.py
+    └── exams\
+        ├── __init__.py
+        └── results.py</pre>
+<p>Program 8.15 must be saved as <code>fees.py</code> and run with arguments: <code>python fees.py Aman 45000</code>. Programs 8.6, 8.12, 8.14 and 8.15 print values that depend on your computer.</p>
+<p>pip is used from the terminal, not inside Python: <code>python -m pip install requests</code>.</p>
+
+<h2 id="ch9">5. Chapter 9: data files</h2>
+<p>Run the Chapter 9 programs in order, in the same folder, because some programs read files created by earlier programs. Two files are typed by hand first:</p>
+<p><b>notes.txt</b> (used from Program 9.4)</p>
+<pre class="term">Python is easy to learn.
+Files store data permanently.
+Practice makes perfect.</pre>
+<p><b>lang.txt</b> (used from Program 9.12) &mdash; one line followed by Enter. On Windows a line ends with \r\n, so the file is 20 bytes instead of 19 and the positions printed near the end differ slightly from the book.</p>
+<pre class="term">Python Programming</pre>
+
+<h2 id="ch11">6. Chapter 11: threads and processes</h2>
+<p>These programs need a real Python installation, so they run on your computer only. Run them from Command Prompt or Terminal (not IDLE) so that output printed by other processes appears. Keep the <code>if __name__ == "__main__":</code> line: on Windows every new process imports the program again.</p>
+
+<h2>7. Running programs on this website</h2>
+<p>Press <b>Run it yourself</b> under any program. The first run downloads Python for the browser (about 12 MB, using Pyodide), so it takes a few seconds; later runs are instant. Each run starts in a fresh folder that already contains the files that program needs. Nothing is sent to a server.</p>
+
+<h2>8. Troubleshooting</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><code>'python' is not recognized as an internal or external command</code></td><td>Python is not on PATH. Run the installer again, choose <b>Modify</b>, and tick <b>Add Python to environment variables</b>, or use the <code>py</code> command.</td></tr>
+<tr><td><code>can't open file 'program_4_12.py': No such file or directory</code></td><td>The terminal is in a different folder. Type <code>cd C:\PythonPrograms</code> first.</td></tr>
+<tr><td><code>IndentationError</code> or <code>SyntaxError</code> after copying</td><td>Use the <b>Copy</b> or <b>Download</b> button instead of retyping, and indent with four spaces.</td></tr>
+<tr><td><code>ModuleNotFoundError: No module named 'greetings'</code></td><td>Save the module file in the same folder as the program (see Chapter 8 above).</td></tr>
+<tr><td><code>FileNotFoundError</code> in Chapter 9</td><td>Create <code>notes.txt</code>/<code>lang.txt</code>, or first run the earlier program that creates the file.</td></tr>
+<tr><td><code>UnicodeEncodeError</code> when printing &#8377;</td><td>Use Windows Terminal, or type <code>set PYTHONUTF8=1</code> before running the program.</td></tr>
+<tr><td>The Run button keeps showing "Loading Python"</td><td>Check your internet connection and reload the page. The first load needs to download about 12 MB.</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: Regular Expressions | Python Practicals</title>
+<meta name="description" content="Chapter 10 programs of Programming with Python: Regular Expressions.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 10 of 11</div>
+<h1>Regular Expressions</h1>
+<p class="lead">Pattern matching with the re module: metacharacters, character classes, anchors, quantifiers, alternation, match/search/findall/finditer/fullmatch, groups, greedy versus non-greedy matching, sub() and split(), compiled patterns and flags.</p>
+<p class="stats"><b>15</b> programs &middot; <b>15</b> run in your browser</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p10-1"><span class="n">10.1</span> show why raw strings are used for patterns</a></li><li><a href="#p10-2"><span class="n">10.2</span> perform simple pattern matching with the re module</a></li><li><a href="#p10-3"><span class="n">10.3</span> use literal characters, metacharacters and character classes</a></li><li><a href="#p10-4"><span class="n">10.4</span> use anchors</a></li><li><a href="#p10-5"><span class="n">10.5</span> use quantifiers</a></li><li><a href="#p10-6"><span class="n">10.6</span> use alternation</a></li><li><a href="#p10-7"><span class="n">10.7</span> compare re.match() and re.search()</a></li><li><a href="#p10-8"><span class="n">10.8</span> use re.findall(), re.finditer() and re.fullmatch()</a></li><li><a href="#p10-9"><span class="n">10.9</span> use a match object and capturing groups</a></li><li><a href="#p10-10"><span class="n">10.10</span> use named groups and groups with findall()</a></li><li><a href="#p10-11"><span class="n">10.11</span> compare greedy and non-greedy matching</a></li><li><a href="#p10-12"><span class="n">10.12</span> replace text using re.sub()</a></li><li><a href="#p10-13"><span class="n">10.13</span> split text using re.split()</a></li><li><a href="#p10-14"><span class="n">10.14</span> use a compiled pattern to validate mobile numbers</a></li><li><a href="#p10-15"><span class="n">10.15</span> use common flags</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5.</p>
+</section>
+<article class="prog" id="p10-1">
+<div class="kicker">Program 10.1 <span class="muted">· 1 of 15 in this chapter</span></div>
+<h2>Program to show why raw strings are used for patterns.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_1.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Python is fun"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">"</span><span class="se">\b</span><span class="s2">is</span><span class="se">\b</span><span class="s2">"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>      <span class="c1"># normal string: \b becomes backspace</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bis\b"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>     <span class="c1"># raw string: \b is a word boundary</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="s2">"</span><span class="se">\b</span><span class="s2">"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[]
+[&#x27;is&#x27;]
+1 2</pre>
+<h3>How it works</h3><p>In the normal string &quot;\bis\b&quot;, Python converts \b into a single backspace character, so the pattern searches for &quot;is&quot; between two backspaces and finds nothing. In the raw string r&quot;\bis\b&quot;, the two characters \ and b reach the re module, which understands \b as a word boundary, so the word &quot;is&quot; is found. The lengths show that &quot;\b&quot; is one character, while r&quot;\b&quot; is two characters.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_1.py&quot;, &quot;argv&quot;: [&quot;program_10_1.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-1">program_10_1.py</label>
+<textarea id="ed-p10-1" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">import re
+
+text = &quot;Python is fun&quot;
+print(re.findall(&quot;\bis\b&quot;, text))      # normal string: \b becomes backspace
+print(re.findall(r&quot;\bis\b&quot;, text))     # raw string: \b is a word boundary
+print(len(&quot;\b&quot;), len(r&quot;\b&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-2">
+<div class="kicker">Program 10.2 <span class="muted">· 2 of 15 in this chapter</span></div>
+<h2>Program to perform simple pattern matching with the re module.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_2.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Order 25 of 2025 costs 499 rupees"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d</span><span class="si">{6}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"141001"</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">&lt;re.Match object; span=(6, 8), match=&#x27;25&#x27;&gt;
+[&#x27;25&#x27;, &#x27;2025&#x27;, &#x27;499&#x27;]
+Order ## of #### costs ### rupees
+True</pre>
+<h3>How it works</h3><p>The pattern \d+ means &quot;one or more digits&quot;. re.search() finds its first match, &quot;25&quot;, at positions 6 to 8. re.findall() returns all the numbers in the text. re.sub() replaces every single digit with #. re.fullmatch() confirms that &quot;141001&quot; consists of exactly six digits, as a PIN code should.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_2.py&quot;, &quot;argv&quot;: [&quot;program_10_2.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-2">program_10_2.py</label>
+<textarea id="ed-p10-2" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">import re
+
+text = &quot;Order 25 of 2025 costs 499 rupees&quot;
+print(re.search(r&quot;\d+&quot;, text))
+print(re.findall(r&quot;\d+&quot;, text))
+print(re.sub(r&quot;\d&quot;, &quot;#&quot;, text))
+print(bool(re.fullmatch(r&quot;\d{6}&quot;, &quot;141001&quot;)))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-3">
+<div class="kicker">Program 10.3 <span class="muted">· 3 of 15 in this chapter</span></div>
+<h2>Program to use literal characters, metacharacters and character classes.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_3.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Room B12, Floor 3. Call 0161-2405678 or 98140-12345!"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Floor"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Z]"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[aeiou]"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^A-Za-z0-9 ]"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d"</span><span class="p">,</span> <span class="n">text</span><span class="p">)[:</span><span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\w+"</span><span class="p">,</span> <span class="s2">"Hi_5 and bye!"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\."</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"c.ll"</span><span class="p">,</span> <span class="s2">"call cell cull c ll"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;Floor&#x27;]
+[&#x27;R&#x27;, &#x27;B&#x27;, &#x27;F&#x27;, &#x27;C&#x27;]
+[&#x27;o&#x27;, &#x27;o&#x27;, &#x27;o&#x27;, &#x27;o&#x27;, &#x27;a&#x27;, &#x27;o&#x27;]
+[&#x27;,&#x27;, &#x27;.&#x27;, &#x27;-&#x27;, &#x27;-&#x27;, &#x27;!&#x27;]
+[&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;0&#x27;, &#x27;1&#x27;]
+[&#x27;Hi_5&#x27;, &#x27;and&#x27;, &#x27;bye&#x27;]
+[&#x27;.&#x27;]
+[&#x27;call&#x27;, &#x27;cell&#x27;, &#x27;cull&#x27;, &#x27;c ll&#x27;]</pre>
+<h3>How it works</h3><p>The literal pattern Floor matches only that word. [A-Z] finds each uppercase letter, and [aeiou] finds each lowercase vowel. The negated class [^A-Za-z0-9 ] finds every character that is not a letter, a digit or a space, that is, the punctuation marks. \d finds single digits, and \w+ finds words made of letters, digits and underscores. \. matches only the literal full stop, while . in c.ll matches any one character, including a space.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_3.py&quot;, &quot;argv&quot;: [&quot;program_10_3.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-3">program_10_3.py</label>
+<textarea id="ed-p10-3" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">import re
+
+text = &quot;Room B12, Floor 3. Call 0161-2405678 or 98140-12345!&quot;
+print(re.findall(r&quot;Floor&quot;, text))
+print(re.findall(r&quot;[A-Z]&quot;, text))
+print(re.findall(r&quot;[aeiou]&quot;, text))
+print(re.findall(r&quot;[^A-Za-z0-9 ]&quot;, text))
+print(re.findall(r&quot;\d&quot;, text)[:5])
+print(re.findall(r&quot;\w+&quot;, &quot;Hi_5 and bye!&quot;))
+print(re.findall(r&quot;\.&quot;, text))
+print(re.findall(r&quot;c.ll&quot;, &quot;call cell cull c ll&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-4">
+<div class="kicker">Program 10.4 <span class="muted">· 4 of 15 in this chapter</span></div>
+<h2>Program to use anchors.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_4.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_4.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^The"</span><span class="p">,</span> <span class="s2">"The cat and The dog"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"dog$"</span><span class="p">,</span> <span class="s2">"The cat and The dog"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bcat\b"</span><span class="p">,</span> <span class="s2">"cat category bobcat cat."</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\Bcat"</span><span class="p">,</span> <span class="s2">"cat category bobcat"</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"9814012345"</span><span class="p">,</span> <span class="s2">"98140123456"</span><span class="p">,</span> <span class="s2">"Call 9814012345"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\d</span><span class="si">{10}</span><span class="s2">$"</span><span class="p">,</span> <span class="n">number</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;The&#x27;]
+[&#x27;dog&#x27;]
+[&#x27;cat&#x27;, &#x27;cat&#x27;]
+[&#x27;cat&#x27;]
+9814012345 True
+98140123456 False
+Call 9814012345 False</pre>
+<h3>How it works</h3><p>^The matches only the first &quot;The&quot;, and dog$ matches &quot;dog&quot; only because it is at the end. \bcat\b matches &quot;cat&quot; only as a complete word, so the &quot;cat&quot; inside &quot;category&quot; and &quot;bobcat&quot; is ignored; the full stop after the last &quot;cat&quot; is a non-word character, so a boundary exists there. \Bcat matches &quot;cat&quot; only when it is not at the start of a word, that is, inside &quot;bobcat&quot;. With both anchors, only the text that is exactly ten digits is accepted as a mobile number.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_4.py&quot;, &quot;argv&quot;: [&quot;program_10_4.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-4">program_10_4.py</label>
+<textarea id="ed-p10-4" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">import re
+
+print(re.findall(r&quot;^The&quot;, &quot;The cat and The dog&quot;))
+print(re.findall(r&quot;dog$&quot;, &quot;The cat and The dog&quot;))
+print(re.findall(r&quot;\bcat\b&quot;, &quot;cat category bobcat cat.&quot;))
+print(re.findall(r&quot;\Bcat&quot;, &quot;cat category bobcat&quot;))
+for number in [&quot;9814012345&quot;, &quot;98140123456&quot;, &quot;Call 9814012345&quot;]:
+    print(number, bool(re.search(r&quot;^\d{10}$&quot;, number)))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-5">
+<div class="kicker">Program 10.5 <span class="muted">· 5 of 15 in this chapter</span></div>
+<h2>Program to use quantifiers.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_5.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_5.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">words</span> <span class="o">=</span> <span class="s2">"ggle gogle google gooogle"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"go*gle"</span><span class="p">,</span> <span class="n">words</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"go+gle"</span><span class="p">,</span> <span class="n">words</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"go?gle"</span><span class="p">,</span> <span class="n">words</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"go</span><span class="si">{2}</span><span class="s2">gle"</span><span class="p">,</span> <span class="n">words</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"https?://\w+"</span><span class="p">,</span> <span class="s2">"http://abc and https://xyz"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b\d{2,4}\b"</span><span class="p">,</span> <span class="s2">"1 25 202 2025 12345"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?:ha)+"</span><span class="p">,</span> <span class="s2">"hahaha ha haha"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;ggle&#x27;, &#x27;gogle&#x27;, &#x27;google&#x27;, &#x27;gooogle&#x27;]
+[&#x27;gogle&#x27;, &#x27;google&#x27;, &#x27;gooogle&#x27;]
+[&#x27;ggle&#x27;, &#x27;gogle&#x27;]
+[&#x27;google&#x27;]
+[&#x27;http://abc&#x27;, &#x27;https://xyz&#x27;]
+[&#x27;25&#x27;, &#x27;202&#x27;, &#x27;2025&#x27;]
+[&#x27;hahaha&#x27;, &#x27;ha&#x27;, &#x27;haha&#x27;]</pre>
+<h3>How it works</h3><p>o* allows any number of o&#x27;s, including none; o+ requires at least one; o? allows none or one; and o{2} requires exactly two. s? makes the letter s optional, so both web addresses are found. \b\d{2,4}\b finds whole numbers of two to four digits, so 1 and 12345 are not matched. In the last pattern, the quantifier + is applied to the group (?:ha), so repetitions of &quot;ha&quot; are matched together; (?: ) is a group that does not capture, which is explained later with capturing groups.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_5.py&quot;, &quot;argv&quot;: [&quot;program_10_5.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-5">program_10_5.py</label>
+<textarea id="ed-p10-5" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">import re
+
+words = &quot;ggle gogle google gooogle&quot;
+print(re.findall(r&quot;go*gle&quot;, words))
+print(re.findall(r&quot;go+gle&quot;, words))
+print(re.findall(r&quot;go?gle&quot;, words))
+print(re.findall(r&quot;go{2}gle&quot;, words))
+print(re.findall(r&quot;https?://\w+&quot;, &quot;http://abc and https://xyz&quot;))
+print(re.findall(r&quot;\b\d{2,4}\b&quot;, &quot;1 25 202 2025 12345&quot;))
+print(re.findall(r&quot;(?:ha)+&quot;, &quot;hahaha ha haha&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-6">
+<div class="kicker">Program 10.6 <span class="muted">· 6 of 15 in this chapter</span></div>
+<h2>Program to use alternation.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_6.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_6.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"I like tea, coffee and juice but not cola."</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"tea|coffee|juice"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"gr(?:a|e)y"</span><span class="p">,</span> <span class="s2">"gray grey groy"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b(?:Mr|Mrs|Ms)\.\s\w+"</span><span class="p">,</span> <span class="s2">"Mr. Sharma met Mrs. Gill and Ms. Kaur"</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">city</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Ludhiana"</span><span class="p">,</span> <span class="s2">"Patiala"</span><span class="p">,</span> <span class="s2">"Delhi"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">city</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Ludhiana|Patiala|Amritsar"</span><span class="p">,</span> <span class="n">city</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;tea&#x27;, &#x27;coffee&#x27;, &#x27;juice&#x27;]
+[&#x27;gray&#x27;, &#x27;grey&#x27;]
+[&#x27;Mr. Sharma&#x27;, &#x27;Mrs. Gill&#x27;, &#x27;Ms. Kaur&#x27;]
+Ludhiana True
+Patiala True
+Delhi False</pre>
+<h3>How it works</h3><p>The first pattern finds any of the three drinks. In gr(?:a|e)y, the alternation is limited to the single letter inside the group, so &quot;gray&quot; and &quot;grey&quot; match but &quot;groy&quot; does not. The third pattern accepts any of three titles followed by a full stop, a space and a name. With re.fullmatch(), alternation checks whether a city is one of an allowed list of cities.</p><p class="vary"><b>Typing tip:</b> In the book, one long line of this program is printed on two lines. Type it as a single line, exactly as shown in the code above.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_6.py&quot;, &quot;argv&quot;: [&quot;program_10_6.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-6">program_10_6.py</label>
+<textarea id="ed-p10-6" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">import re
+
+text = &quot;I like tea, coffee and juice but not cola.&quot;
+print(re.findall(r&quot;tea|coffee|juice&quot;, text))
+print(re.findall(r&quot;gr(?:a|e)y&quot;, &quot;gray grey groy&quot;))
+print(re.findall(r&quot;\b(?:Mr|Mrs|Ms)\.\s\w+&quot;, &quot;Mr. Sharma met Mrs. Gill and Ms. Kaur&quot;))
+for city in [&quot;Ludhiana&quot;, &quot;Patiala&quot;, &quot;Delhi&quot;]:
+    print(city, bool(re.fullmatch(r&quot;Ludhiana|Patiala|Amritsar&quot;, city)))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-7">
+<div class="kicker">Program 10.7 <span class="muted">· 7 of 15 in this chapter</span></div>
+<h2>Program to compare re.match() and re.search().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_7.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_7.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Python and Java"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Python"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Java"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Java"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="s2">"Roll number 1045 is absent"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">result</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Found:"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No number found"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">&lt;re.Match object; span=(0, 6), match=&#x27;Python&#x27;&gt;
+None
+&lt;re.Match object; span=(11, 15), match=&#x27;Java&#x27;&gt;
+Found: 1045</pre>
+<h3>How it works</h3><p>&quot;Python&quot; is at the beginning of the text, so re.match() succeeds. &quot;Java&quot; is not at the beginning, so re.match() returns None, but re.search() finds it at positions 11 to 15. In the second part, the result of re.search() is tested with if, and the matched text is obtained with the group() method of the match object.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_7.py&quot;, &quot;argv&quot;: [&quot;program_10_7.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-7">program_10_7.py</label>
+<textarea id="ed-p10-7" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">import re
+
+text = &quot;Python and Java&quot;
+print(re.match(r&quot;Python&quot;, text))
+print(re.match(r&quot;Java&quot;, text))
+print(re.search(r&quot;Java&quot;, text))
+
+result = re.search(r&quot;\d+&quot;, &quot;Roll number 1045 is absent&quot;)
+if result:
+    print(&quot;Found:&quot;, result.group())
+else:
+    print(&quot;No number found&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-8">
+<div class="kicker">Program 10.8 <span class="muted">· 8 of 15 in this chapter</span></div>
+<h2>Program to use re.findall(), re.finditer() and re.fullmatch().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_8.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_8.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Contact aman@gmail.com or riya@yahoo.co.in; office: info@gcg.edu"</span>
+<span class="n">emails</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[\w.]+@[\w.]+\w"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">emails</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="s2">"no digits here"</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d</span><span class="si">{2}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Marks: 85, 92 and 78"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(),</span> <span class="s2">"at position"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>
+
+<span class="k">for</span> <span class="n">pin</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"141001"</span><span class="p">,</span> <span class="s2">"14100"</span><span class="p">,</span> <span class="s2">"1410012"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">pin</span><span class="p">,</span> <span class="s2">"valid"</span> <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d</span><span class="si">{6}</span><span class="s2">"</span><span class="p">,</span> <span class="n">pin</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"invalid"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;aman@gmail.com&#x27;, &#x27;riya@yahoo.co.in&#x27;, &#x27;info@gcg.edu&#x27;]
+[]
+85 at position 7
+92 at position 11
+78 at position 18
+141001 valid
+14100 invalid
+1410012 invalid</pre>
+<h3>How it works</h3><p>The e-mail pattern means: one or more word characters or dots, then @, then word characters or dots, ending with a word character, so the semicolon after the second address is not included. re.findall() returns all three addresses, and an empty list when nothing matches. re.finditer() gives match objects, so the position of each two-digit mark is also available. re.fullmatch() accepts only a text of exactly six digits.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_8.py&quot;, &quot;argv&quot;: [&quot;program_10_8.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-8">program_10_8.py</label>
+<textarea id="ed-p10-8" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">import re
+
+text = &quot;Contact aman@gmail.com or riya@yahoo.co.in; office: info@gcg.edu&quot;
+emails = re.findall(r&quot;[\w.]+@[\w.]+\w&quot;, text)
+print(emails)
+print(re.findall(r&quot;\d+&quot;, &quot;no digits here&quot;))
+
+for m in re.finditer(r&quot;\d{2}&quot;, &quot;Marks: 85, 92 and 78&quot;):
+    print(m.group(), &quot;at position&quot;, m.start())
+
+for pin in [&quot;141001&quot;, &quot;14100&quot;, &quot;1410012&quot;]:
+    print(pin, &quot;valid&quot; if re.fullmatch(r&quot;\d{6}&quot;, pin) else &quot;invalid&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-9">
+<div class="kicker">Program 10.9 <span class="muted">· 9 of 15 in this chapter</span></div>
+<h2>Program to use a match object and capturing groups.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_9.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Admission on 15-08-2025 at noon"</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d</span><span class="si">{2}</span><span class="s2">)-(\d</span><span class="si">{2}</span><span class="s2">)-(\d</span><span class="si">{4}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">groups</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">start</span><span class="p">(),</span> <span class="n">m</span><span class="o">.</span><span class="n">end</span><span class="p">(),</span> <span class="n">m</span><span class="o">.</span><span class="n">span</span><span class="p">())</span>
+
+<span class="n">day</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">year</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">month</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">15-08-2025
+15 08 2025
+(&#x27;15&#x27;, &#x27;08&#x27;, &#x27;2025&#x27;)
+13 23 (13, 23)
+2025/08/15</pre>
+<h3>How it works</h3><p>The pattern contains three groups for the day, month and year. group() gives the whole date, and group(1) to group(3) give its three parts. groups() returns all the parts as a tuple, which is unpacked into three variables and rearranged into the year/month/day form. The date occupies positions 13 to 22 of the text, so start() is 13 and end() is 23.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_9.py&quot;, &quot;argv&quot;: [&quot;program_10_9.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-9">program_10_9.py</label>
+<textarea id="ed-p10-9" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">import re
+
+text = &quot;Admission on 15-08-2025 at noon&quot;
+m = re.search(r&quot;(\d{2})-(\d{2})-(\d{4})&quot;, text)
+print(m.group())
+print(m.group(1), m.group(2), m.group(3))
+print(m.groups())
+print(m.start(), m.end(), m.span())
+
+day, month, year = m.groups()
+print(f&quot;{year}/{month}/{day}&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-10">
+<div class="kicker">Program 10.10 <span class="muted">· 10 of 15 in this chapter</span></div>
+<h2>Program to use named groups and groups with findall().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_10.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">line</span> <span class="o">=</span> <span class="s2">"Student: Aman Kumar, Roll: 1045, Course: BCA"</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"Student: (?P&lt;name&gt;[A-Za-z ]+), Roll: (?P&lt;roll&gt;\d+), Course: (?P&lt;course&gt;\w+)"</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"name"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"roll"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">groupdict</span><span class="p">())</span>
+
+<span class="n">emails</span> <span class="o">=</span> <span class="s2">"aman@gmail.com, riya@yahoo.com"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\w+)@(\w+)\.com"</span><span class="p">,</span> <span class="n">emails</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\w+)@\w+\.com"</span><span class="p">,</span> <span class="n">emails</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman Kumar
+1045
+{&#x27;name&#x27;: &#x27;Aman Kumar&#x27;, &#x27;roll&#x27;: &#x27;1045&#x27;, &#x27;course&#x27;: &#x27;BCA&#x27;}
+[(&#x27;aman&#x27;, &#x27;gmail&#x27;), (&#x27;riya&#x27;, &#x27;yahoo&#x27;)]
+[&#x27;aman&#x27;, &#x27;riya&#x27;]</pre>
+<h3>How it works</h3><p>The three named groups capture the name, the roll number and the course. Each value is obtained by its group name, and groupdict() returns all of them as a dictionary. With re.findall(), a pattern with two groups gives a list of tuples containing the user name and the domain of each address, while a pattern with one group gives a list of the user names only.</p><p class="vary"><b>Typing tip:</b> In the book, one long line of this program is printed on two lines. Type it as a single line, exactly as shown in the code above.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_10.py&quot;, &quot;argv&quot;: [&quot;program_10_10.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-10">program_10_10.py</label>
+<textarea id="ed-p10-10" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">import re
+
+line = &quot;Student: Aman Kumar, Roll: 1045, Course: BCA&quot;
+pattern = r&quot;Student: (?P&lt;name&gt;[A-Za-z ]+), Roll: (?P&lt;roll&gt;\d+), Course: (?P&lt;course&gt;\w+)&quot;
+m = re.search(pattern, line)
+print(m.group(&quot;name&quot;))
+print(m.group(&quot;roll&quot;))
+print(m.groupdict())
+
+emails = &quot;aman@gmail.com, riya@yahoo.com&quot;
+print(re.findall(r&quot;(\w+)@(\w+)\.com&quot;, emails))
+print(re.findall(r&quot;(\w+)@\w+\.com&quot;, emails))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-11">
+<div class="kicker">Program 10.11 <span class="muted">· 11 of 15 in this chapter</span></div>
+<h2>Program to compare greedy and non-greedy matching.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_11.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">html</span> <span class="o">=</span> <span class="s2">"&lt;b&gt;Bold&lt;/b&gt; and &lt;b&gt;Strong&lt;/b&gt;"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;b&gt;.*&lt;/b&gt;"</span><span class="p">,</span> <span class="n">html</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;b&gt;.*?&lt;/b&gt;"</span><span class="p">,</span> <span class="n">html</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;b&gt;(.*?)&lt;/b&gt;"</span><span class="p">,</span> <span class="n">html</span><span class="p">))</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"aaaa"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"a+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"a+?"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"a{2,3}"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">(),</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"a{2,3}?"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+
+<span class="n">quote</span> <span class="o">=</span> <span class="s1">'He said "yes" and then "no"'</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">'".*"'</span><span class="p">,</span> <span class="n">quote</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(.*?)"'</span><span class="p">,</span> <span class="n">quote</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;&lt;b&gt;Bold&lt;/b&gt; and &lt;b&gt;Strong&lt;/b&gt;&#x27;]
+[&#x27;&lt;b&gt;Bold&lt;/b&gt;&#x27;, &#x27;&lt;b&gt;Strong&lt;/b&gt;&#x27;]
+[&#x27;Bold&#x27;, &#x27;Strong&#x27;]
+aaaa
+a
+aaa aa
+[&#x27;&quot;yes&quot; and then &quot;no&quot;&#x27;]
+[&#x27;yes&#x27;, &#x27;no&#x27;]</pre>
+<h3>How it works</h3><p>The greedy .* consumes as much text as possible, so there is only one match covering both bold tags. The non-greedy .*? stops at the nearest &lt;/b&gt;, giving two separate matches; with a group, only the text between the tags is extracted. For &quot;aaaa&quot;, a+ takes all four letters, a+? takes only one, a{2,3} takes three and a{2,3}? takes two. In the last example, the greedy pattern joins both quoted words into one match, while the non-greedy pattern extracts each quoted word separately.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_11.py&quot;, &quot;argv&quot;: [&quot;program_10_11.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-11">program_10_11.py</label>
+<textarea id="ed-p10-11" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">import re
+
+html = &quot;&lt;b&gt;Bold&lt;/b&gt; and &lt;b&gt;Strong&lt;/b&gt;&quot;
+print(re.findall(r&quot;&lt;b&gt;.*&lt;/b&gt;&quot;, html))
+print(re.findall(r&quot;&lt;b&gt;.*?&lt;/b&gt;&quot;, html))
+print(re.findall(r&quot;&lt;b&gt;(.*?)&lt;/b&gt;&quot;, html))
+
+text = &quot;aaaa&quot;
+print(re.match(r&quot;a+&quot;, text).group())
+print(re.match(r&quot;a+?&quot;, text).group())
+print(re.match(r&quot;a{2,3}&quot;, text).group(), re.match(r&quot;a{2,3}?&quot;, text).group())
+
+quote = &#x27;He said &quot;yes&quot; and then &quot;no&quot;&#x27;
+print(re.findall(r&#x27;&quot;.*&quot;&#x27;, quote))
+print(re.findall(r&#x27;&quot;(.*?)&quot;&#x27;, quote))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-12">
+<div class="kicker">Program 10.12 <span class="muted">· 12 of 15 in this chapter</span></div>
+<h2>Program to replace text using re.sub().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_12.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_12.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="s2">"Python    is   very    easy"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">,</span> <span class="s2">"Card 4521 7788 9012"</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d(?=\d</span><span class="si">{4}</span><span class="s2">)"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"9814012345"</span><span class="p">))</span>
+
+<span class="n">date</span> <span class="o">=</span> <span class="s2">"Admission date: 15-08-2025"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d</span><span class="si">{2}</span><span class="s2">)-(\d</span><span class="si">{2}</span><span class="s2">)-(\d</span><span class="si">{4}</span><span class="s2">)"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\3/\2/\1"</span><span class="p">,</span> <span class="n">date</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">())</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"Pen 10, Book 45"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">subn</span><span class="p">(</span><span class="sa">r</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"@"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Python is very easy
+Card XXXX 7788 9012
+******2345
+Admission date: 2025/08/15
+Pen 20, Book 90
+(&#x27;b@n@n@&#x27;, 3)</pre>
+<h3>How it works</h3><p>The first call replaces each run of whitespace with a single space. With count=4, only the first</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_12.py&quot;, &quot;argv&quot;: [&quot;program_10_12.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-12">program_10_12.py</label>
+<textarea id="ed-p10-12" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">import re
+
+print(re.sub(r&quot;\s+&quot;, &quot; &quot;, &quot;Python    is   very    easy&quot;))
+print(re.sub(r&quot;\d&quot;, &quot;X&quot;, &quot;Card 4521 7788 9012&quot;, count=4))
+print(re.sub(r&quot;\d(?=\d{4})&quot;, &quot;*&quot;, &quot;9814012345&quot;))
+
+date = &quot;Admission date: 15-08-2025&quot;
+print(re.sub(r&quot;(\d{2})-(\d{2})-(\d{4})&quot;, r&quot;\3/\2/\1&quot;, date))
+
+print(re.sub(r&quot;\d+&quot;, lambda m: str(int(m.group()) * 2), &quot;Pen 10, Book 45&quot;))
+print(re.subn(r&quot;a&quot;, &quot;@&quot;, &quot;banana&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-13">
+<div class="kicker">Program 10.13 <span class="muted">· 13 of 15 in this chapter</span></div>
+<h2>Program to split text using re.split().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_13.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_13.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">fruits</span> <span class="o">=</span> <span class="s2">"apple, banana;cherry  mango|grapes"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[,;|\s]+"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[,;|\s]+"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="s2">"Item1Pen2Book3Bag"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\+|-)"</span><span class="p">,</span> <span class="s2">"25+17-8"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"apple, banana;cherry"</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry&#x27;, &#x27;mango&#x27;, &#x27;grapes&#x27;]
+[&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry  mango|grapes&#x27;]
+[&#x27;Item&#x27;, &#x27;Pen&#x27;, &#x27;Book&#x27;, &#x27;Bag&#x27;]
+[&#x27;25&#x27;, &#x27;+&#x27;, &#x27;17&#x27;, &#x27;-&#x27;, &#x27;8&#x27;]
+[&#x27;apple&#x27;, &#x27; banana;cherry&#x27;]</pre>
+<h3>How it works</h3><p>The pattern [,;|\s]+ treats any run of commas, semicolons, vertical bars and spaces as one separator, so all five fruits are separated. With maxsplit=2, only two splits are made, and the rest of the text is kept together. Numbers of any length are used as separators in the third call. In the fourth call, the separator is captured in a group, so the operators also appear in the list. The last line shows that the string method split(&quot;,&quot;) can use only one fixed separator.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_13.py&quot;, &quot;argv&quot;: [&quot;program_10_13.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-13">program_10_13.py</label>
+<textarea id="ed-p10-13" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">import re
+
+fruits = &quot;apple, banana;cherry  mango|grapes&quot;
+print(re.split(r&quot;[,;|\s]+&quot;, fruits))
+print(re.split(r&quot;[,;|\s]+&quot;, fruits, maxsplit=2))
+print(re.split(r&quot;\d+&quot;, &quot;Item1Pen2Book3Bag&quot;))
+print(re.split(r&quot;(\+|-)&quot;, &quot;25+17-8&quot;))
+print(&quot;apple, banana;cherry&quot;.split(&quot;,&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-14">
+<div class="kicker">Program 10.14 <span class="muted">· 14 of 15 in this chapter</span></div>
+<h2>Program to use a compiled pattern to validate mobile numbers.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_14.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">mobile_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?:\+91[-\s]?)?([6-9]\d</span><span class="si">{4}</span><span class="s2">)\s?(\d</span><span class="si">{5}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="n">entries</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"98140 12345"</span><span class="p">,</span> <span class="s2">"+91-9814012345"</span><span class="p">,</span> <span class="s2">"5814012345"</span><span class="p">,</span> <span class="s2">"Call 7009988776 now"</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">mobile_pattern</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="s2">"-&gt; no valid mobile number"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">mobile_pattern</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">"98765 43210 and 9123456780"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mobile_pattern</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">98140 12345 -&gt; 9814012345
++91-9814012345 -&gt; 9814012345
+5814012345 -&gt; no valid mobile number
+Call 7009988776 now -&gt; 7009988776
+[(&#x27;98765&#x27;, &#x27;43210&#x27;), (&#x27;91234&#x27;, &#x27;56780&#x27;)]
+(?:\+91[-\s]?)?([6-9]\d{4})\s?(\d{5})</pre>
+<h3>How it works</h3><p>The pattern accepts an optional &quot;+91&quot; country code followed by an optional hyphen or space, then a ten-digit number beginning with 6, 7, 8 or 9, with an optional space after the fifth digit. The two halves of the number are captured as groups and joined, so every valid number is converted into the same ten-digit form. The number beginning with 5 is rejected. The same compiled object is used with search() and findall(), and its pattern attribute shows the original pattern.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_14.py&quot;, &quot;argv&quot;: [&quot;program_10_14.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-14">program_10_14.py</label>
+<textarea id="ed-p10-14" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">import re
+
+mobile_pattern = re.compile(r&quot;(?:\+91[-\s]?)?([6-9]\d{4})\s?(\d{5})&quot;)
+entries = [&quot;98140 12345&quot;, &quot;+91-9814012345&quot;, &quot;5814012345&quot;, &quot;Call 7009988776 now&quot;]
+
+for entry in entries:
+    m = mobile_pattern.search(entry)
+    if m:
+        print(entry, &quot;-&gt;&quot;, m.group(1) + m.group(2))
+    else:
+        print(entry, &quot;-&gt; no valid mobile number&quot;)
+
+print(mobile_pattern.findall(&quot;98765 43210 and 9123456780&quot;))
+print(mobile_pattern.pattern)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p10-15">
+<div class="kicker">Program 10.15 <span class="muted">· 15 of 15 in this chapter</span></div>
+<h2>Program to use common flags.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_10_15.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_10_15.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Python is easy.</span><span class="se">\n</span><span class="s2">python is popular.</span><span class="se">\n</span><span class="s2">PYTHON is powerful."</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"python"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"python"</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\w+"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\w+"</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"easy.*popular"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"easy.*popular"</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">S</span><span class="p">))</span>
+
+<span class="n">pin_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"""</span>
+<span class="s2">    ^          # start of text</span>
+<span class="s2">    [1-9]      # first digit cannot be 0</span>
+<span class="s2">    \d</span><span class="si">{5}</span><span class="s2">      # five more digits</span>
+<span class="s2">    $          # end of text</span>
+<span class="s2">"""</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">VERBOSE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">pin_pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="s2">"141001"</span><span class="p">)),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">pin_pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="s2">"041001"</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^p\w+"</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">I</span> <span class="o">|</span> <span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;python&#x27;]
+[&#x27;Python&#x27;, &#x27;python&#x27;, &#x27;PYTHON&#x27;]
+[&#x27;Python&#x27;]
+[&#x27;Python&#x27;, &#x27;python&#x27;, &#x27;PYTHON&#x27;]
+[]
+[&#x27;easy.\npython is popular&#x27;]
+True False
+[&#x27;Python&#x27;, &#x27;python&#x27;, &#x27;PYTHON&#x27;]</pre>
+<h3>How it works</h3><p>Without a flag, only the lowercase &quot;python&quot; is found; re.IGNORECASE finds all three forms. Without re.M, ^ matches only at the start of the whole text, so only the first word is found; with re.M, the first word of each line is found. Without re.S, . does not cross the newline, so &quot;easy&quot; and &quot;popular&quot;, which are on different lines, cannot be joined; with re.S, they can. re.VERBOSE allows the PIN-code pattern to be written on several lines with comments. In the last line, two flags are combined with |.</p><p>FLASHBACK</p><p>• A regular expression is a pattern that describes the form of text to be searched, validated,</p><p>extracted, replaced or split.</p><p>• Patterns are written as raw strings (r&quot;...&quot;) so that backslashes reach the re module</p><p>unchanged.</p><p>• Literal characters match themselves; metacharacters such as ., ^, $, *, +, ?, {}, [], \, | and</p><p>() have special meanings and are escaped with \ to match literally.</p><p>• A character class [...] matches any one listed character; [^...] negates it; \d, \w and \s</p><p>(and \D, \W, \S) are predefined classes.</p><p>• Anchors such as ^, $ and \b match positions, not characters, and are essential for</p><p>validation.</p><p>• Quantifiers *, +, ?, {n} and {n,m} specify how many times the previous item occurs.</p><p>• Alternation with | matches one of several alternatives; parentheses limit its scope.</p><p>• re.match() checks only the beginning of the text, re.search() finds the first match</p><p>anywhere, and re.fullmatch() checks the whole text.</p><p>• re.findall() returns a list of all matches, and re.finditer() returns match objects for</p><p>all matches.</p><p>• A match object provides group(), groups(), groupdict(), start(), end() and span().</p><p>• Capturing groups ( ) remember matched parts; named groups use (?P&lt;name&gt;...), and</p><p>non-capturing groups use (?:...).</p><p>• Quantifiers are greedy by default and match as much as possible; adding ? makes them</p><p>non-greedy.</p><p>• re.sub() replaces matches, using back-references such as \1 or a function; re.split()</p><p>splits text at matches.</p><p>• re.compile() creates a reusable pattern object.</p><p>• Flags such as re.I, re.M, re.S and re.X change matching and can be combined with |.</p><p>GLOSSARY</p><p>• Regular Expression (Regex): A sequence of characters that defines a search pattern for</p><p>text.</p><p>• Pattern Matching: Checking whether text, or a part of it, fits the form described by a</p><p>pattern.</p><p>• Match: A part of the text that fits the pattern.</p><p>• Raw String: A string written with the prefix r, in which backslashes are treated as</p><p>ordinary characters.</p><p>• re Module: The standard library module that provides regular-expression functions.</p><p>• Literal Character: A character in a pattern that matches exactly the same character in the</p><p>text.</p><p>• Metacharacter: A character with a special meaning in a pattern, such as ., * or ^.</p><p>• Escaping: Writing a backslash before a metacharacter so that it matches literally.</p><p>• Character Class: A set of characters in square brackets that matches any one of them.</p><p>• Negated Character Class: A character class beginning with ^ that matches any character</p><p>not listed.</p><p>• Predefined Character Class: A short form such as \d, \w or \s for a commonly used set</p><p>of characters.</p><p>• Anchor: A special character that matches a position in the text, such as ^, $ or \b.</p><p>• Word Boundary (\b): The position between a word character and a non-word character.</p><p>• Quantifier: A metacharacter that specifies how many times the previous item must</p><p>occur.</p><p>• Alternation: Matching one of several alternatives separated by |.</p><p>• re.match(): A function that checks for a match only at the beginning of the text.</p><p>• re.search(): A function that returns the first match found anywhere in the text.</p><p>• re.fullmatch(): A function that checks whether the entire text matches the pattern.</p><p>• re.findall(): A function that returns a list of all non-overlapping matches.</p><p>• re.finditer(): A function that returns an iterator of match objects for all matches.</p><p>• Match Object: The object that describes a match, including its text, position and groups.</p><p>• Capturing Group: A part of a pattern in parentheses whose matched text is</p><p>remembered.</p><p>• Named Group: A capturing group written as (?P&lt;name&gt;...) that can be accessed by</p><p>name.</p><p>• Non-capturing Group: A group written as (?:...) that groups without remembering</p><p>the text.</p><p>• Greedy Quantifier: A quantifier that matches as many characters as possible.</p><p>• Non-Greedy (Lazy) Quantifier: A quantifier followed by ? that matches as few</p><p>characters as possible.</p><p>• re.sub(): A function that replaces matches of a pattern with a replacement.</p><p>• Back-reference: A reference such as \1 in a replacement that inserts the text of a group.</p><p>• Lookahead: A condition such as (?=...) that checks what follows without consuming</p><p>characters.</p><p>• re.split(): A function that splits text at every match of a pattern.</p><p>• Compiling a Pattern: Converting a pattern into an internal form for fast matching.</p><p>• re.compile(): A function that compiles a pattern into a reusable pattern object.</p><p>• Pattern Object: The object returned by re.compile(), which has methods such as</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_10_15.py&quot;, &quot;argv&quot;: [&quot;program_10_15.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p10-15">program_10_15.py</label>
+<textarea id="ed-p10-15" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="19">import re
+
+text = &quot;Python is easy.\npython is popular.\nPYTHON is powerful.&quot;
+print(re.findall(r&quot;python&quot;, text))
+print(re.findall(r&quot;python&quot;, text, re.IGNORECASE))
+print(re.findall(r&quot;^\w+&quot;, text))
+print(re.findall(r&quot;^\w+&quot;, text, re.M))
+print(re.findall(r&quot;easy.*popular&quot;, text))
+print(re.findall(r&quot;easy.*popular&quot;, text, re.S))
+
+pin_pattern = re.compile(r&quot;&quot;&quot;
+    ^          # start of text
+    [1-9]      # first digit cannot be 0
+    \d{5}      # five more digits
+    $          # end of text
+&quot;&quot;&quot;, re.VERBOSE)
+print(bool(pin_pattern.match(&quot;141001&quot;)), bool(pin_pattern.match(&quot;041001&quot;)))
+print(re.findall(r&quot;^p\w+&quot;, text, re.I | re.M))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Writing patterns without a raw string.</b> &#x27;\b&#x27; in a normal string is a backspace. Write r&#x27;\bcat\b&#x27;.</li><li><b>Using match() to search the whole text.</b> match() checks only the beginning. Use search() to find a pattern anywhere.</li><li><b>Forgetting to escape the dot.</b> . matches any character. Use \. to match a real dot, as in r&#x27;\w+\.com&#x27;.</li><li><b>Calling group() on None.</b> If there is no match, the result is None; check if m: before calling m.group().</li><li><b>Unexpected long matches.</b> * and + are greedy. Add ? (for example .*?) for the shortest match.</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. What is a regular expression?</summary><p>A pattern of characters that describes a set of strings, used to search, validate and change text.</p></details><details class="qa"><summary>Q2. Differentiate match(), search() and fullmatch().</summary><p>match() checks the start, search() looks anywhere, fullmatch() requires the whole string to match.</p></details><details class="qa"><summary>Q3. What does findall() return when the pattern has groups?</summary><p>A list of the captured groups (tuples if there is more than one group) instead of whole matches.</p></details><details class="qa"><summary>Q4. What is the difference between greedy and non-greedy quantifiers?</summary><p>Greedy quantifiers match as much text as possible; non-greedy ones (with ?) match as little as possible.</p></details><details class="qa"><summary>Q5. What does re.IGNORECASE do?</summary><p>It makes the pattern match letters regardless of case.</p></details><details class="qa"><summary>Q6. Why compile a pattern?</summary><p>re.compile() creates a pattern object that can be reused many times efficiently and readably.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch09.html">&larr; Chapter 9: File Handling and Data Serialization</a><a class="pn nx" href="ch11.html">Chapter 11: Multithreading and Multiprocessing &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

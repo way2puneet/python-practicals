@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11: Multithreading and Multiprocessing | Python Practicals</title>
+<meta name="description" content="Chapter 11 programs of Programming with Python: Multithreading and Multiprocessing.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 11 of 11</div>
+<h1>Multithreading and Multiprocessing</h1>
+<p class="lead">Processes and threads, the _thread and threading modules, race conditions, locks, reentrant locks and semaphores, the Global Interpreter Lock, and the multiprocessing module with process pools.</p>
+<p class="stats"><b>15</b> programs &middot; <b>0</b> run in your browser &middot; <b>15</b> run on your computer only</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p11-1"><span class="n">11.1</span> create threads using the _thread module</a></li><li><a href="#p11-2"><span class="n">11.2</span> create threads by supplying target functions</a></li><li><a href="#p11-3"><span class="n">11.3</span> start, name, join and inspect threads</a></li><li><a href="#p11-4"><span class="n">11.4</span> compare the total time of sequential and threaded execution of waiting tasks</a></li><li><a href="#p11-5"><span class="n">11.5</span> demonstrate a race condition</a></li><li><a href="#p11-6"><span class="n">11.6</span> remove the race condition using a lock</a></li><li><a href="#p11-7"><span class="n">11.7</span> synchronize deposits and withdrawals in a bank account</a></li><li><a href="#p11-8"><span class="n">11.8</span> use a reentrant lock</a></li><li><a href="#p11-9"><span class="n">11.9</span> limit simultaneous access using a semaphore</a></li><li><a href="#p11-10"><span class="n">11.10</span> show the effect of the GIL on CPU-bound and I/O-bound threads</a></li><li><a href="#p11-11"><span class="n">11.11</span> create, start and join processes</a></li><li><a href="#p11-12"><span class="n">11.12</span> show that processes do not share memory</a></li><li><a href="#p11-13"><span class="n">11.13</span> calculate squares in parallel using Pool and map()</a></li><li><a href="#p11-14"><span class="n">11.14</span> use apply(), apply_async() and starmap()</a></li><li><a href="#p11-15"><span class="n">11.15</span> compare sequential execution with a process pool for a CPU-bound task</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5. Run these programs from a terminal rather than IDLE, because output printed by other processes may not appear in the IDLE shell.</p>
+</section>
+<article class="prog" id="p11-1">
+<div class="kicker">Program 11.1 <span class="muted">· 1 of 15 in this chapter</span></div>
+<h2>Program to create threads using the _thread module.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_1.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">_thread</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">finished</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">lock</span> <span class="o">=</span> <span class="n">_thread</span><span class="o">.</span><span class="n">allocate_lock</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_table</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">finished</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">lock</span><span class="p">:</span>
+        <span class="n">finished</span> <span class="o">=</span> <span class="n">finished</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="n">_thread</span><span class="o">.</span><span class="n">start_new_thread</span><span class="p">(</span><span class="n">show_table</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,))</span>
+<span class="n">_thread</span><span class="o">.</span><span class="n">start_new_thread</span><span class="p">(</span><span class="n">show_table</span><span class="p">,</span> <span class="p">(</span><span class="mi">5</span><span class="p">,))</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>                     <span class="c1"># the main thread waits for both threads</span>
+    <span class="k">with</span> <span class="n">lock</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">finished</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Both threads finished"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">2 x 1 = 2
+5 x 1 = 5
+2 x 2 = 4
+5 x 2 = 10
+2 x 3 = 6
+5 x 3 = 15
+Both threads finished</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Two threads are started, each executing show_table() with a different number. Because each thread pauses for 0.1 second after every line, the two threads take turns and their lines appear interleaved; the exact order of the lines may differ from run to run. The _thread module provides no way to wait for a thread, so each thread increases the counter finished when it ends, and the main thread checks this counter in a loop until both threads have finished. The lock makes sure that only one thread changes or reads the counter at a time. Without this waiting loop, the main thread would end immediately and the program would stop before the tables were printed.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-2">
+<div class="kicker">Program 11.2 <span class="muted">· 2 of 15 in this chapter</span></div>
+<h2>Program to create threads by supplying target functions.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_2.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello,"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Result"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
+
+<span class="n">t1</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">greet</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="s2">"Aman"</span><span class="p">,))</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">square</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,),</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Square of 12"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Threads created"</span><span class="p">)</span>
+<span class="n">t1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">t1</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Main thread finished"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Threads created
+Hello, Aman
+Square of 12 : 144
+Main thread finished</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>t1 executes greet() with one argument, written as the tuple (&quot;Aman&quot;,). t2 executes square() with a positional argument and a keyword argument. Creating the thread objects prints nothing; each target function runs only after start() is called. Here, each thread is waited for with join() before the next one is started, so the output order is fixed.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-3">
+<div class="kicker">Program 11.3 <span class="muted">· 3 of 15 in this chapter</span></div>
+<h2>Program to start, name, join and inspect threads.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_3.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+    <span class="n">me</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">me</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"started downloading"</span><span class="p">,</span> <span class="n">file_name</span><span class="p">)</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">me</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"finished"</span><span class="p">,</span> <span class="n">file_name</span><span class="p">)</span>
+
+<span class="n">t1</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">download</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="s2">"result.pdf"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Downloader-1"</span><span class="p">)</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">download</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="s2">"timetable.pdf"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Downloader-2"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Alive before start?"</span><span class="p">,</span> <span class="n">t1</span><span class="o">.</span><span class="n">is_alive</span><span class="p">())</span>
+<span class="n">t1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Active threads:"</span><span class="p">,</span> <span class="n">threading</span><span class="o">.</span><span class="n">active_count</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Running:"</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threading</span><span class="o">.</span><span class="n">enumerate</span><span class="p">()])</span>
+
+<span class="n">t1</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Alive after join?"</span><span class="p">,</span> <span class="n">t1</span><span class="o">.</span><span class="n">is_alive</span><span class="p">(),</span> <span class="n">t2</span><span class="o">.</span><span class="n">is_alive</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Current thread:"</span><span class="p">,</span> <span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Alive before start? False
+Downloader-1 started downloading result.pdf
+Downloader-2 started downloading timetable.pdf
+Active threads: 3
+Running: [&#x27;MainThread&#x27;, &#x27;Downloader-1&#x27;, &#x27;Downloader-2&#x27;]
+Downloader-2 finished timetable.pdf
+Downloader-1 finished result.pdf
+Alive after join? False False
+Current thread: MainThread</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Before start(), the thread is not alive. After both threads are started, three threads are alive: the main thread and the two downloaders. Each thread prints its own name using threading.current_thread(). Downloader-2 waits only 0.1 second, so it finishes before Downloader-1, although it started later. The calls to join() make the main thread wait until both threads have finished, after which is_alive() returns False for both. The order of the &quot;started&quot; lines and of the main thread&#x27;s messages may vary between runs, because the threads run concurrently.</p><p class="vary"><b>Typing tip:</b> In the book, one long line of this program is printed on two lines. Type it as a single line, exactly as shown in the code above.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-4">
+<div class="kicker">Program 11.4 <span class="muted">· 4 of 15 in this chapter</span></div>
+<h2>Program to compare the total time of sequential and threaded execution of waiting tasks.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_4.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_4.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_record</span><span class="p">(</span><span class="n">roll</span><span class="p">):</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>                  <span class="c1"># simulates waiting for a server</span>
+
+<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">roll</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span> <span class="mi">105</span><span class="p">):</span>
+    <span class="n">fetch_record</span><span class="p">(</span><span class="n">roll</span><span class="p">)</span>
+<span class="n">sequential</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+
+<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">fetch_record</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">r</span><span class="p">,))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span> <span class="mi">105</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="n">threaded</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sequential: </span><span class="si">{</span><span class="n">sequential</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"With threads: </span><span class="si">{</span><span class="n">threaded</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Sequential: 2.0 seconds
+With threads: 0.5 seconds</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Each call to fetch_record() waits for half a second, as a program does while waiting for a reply from a server. Done one after another, four calls take about 2 seconds. With four threads, the waiting periods overlap, so all four calls finish in about 0.5 second. The function time.perf_counter() measures the time accurately; the exact times printed may differ slightly on different computers.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-5">
+<div class="kicker">Program 11.5 <span class="muted">· 5 of 15 in this chapter</span></div>
+<h2>Program to demonstrate a race condition.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_5.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_5.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">counter</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+        <span class="n">temp</span> <span class="o">=</span> <span class="n">counter</span>           <span class="c1"># read</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>            <span class="c1"># allow another thread to run here</span>
+        <span class="n">counter</span> <span class="o">=</span> <span class="n">temp</span> <span class="o">+</span> <span class="mi">1</span>       <span class="c1"># write</span>
+
+<span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">increment</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Expected value:"</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Actual value:"</span><span class="p">,</span> <span class="n">counter</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Expected value: 4000
+Actual value: 1003</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Four threads each try to increase the shared counter 1000 times, so the counter should become 4000. The increment is written as separate read and write steps, and time.sleep(0) between them gives other threads a chance to run, which makes the race condition visible quickly. Threads repeatedly read the same old value and overwrite one another&#x27;s updates, so most increments are lost. The actual value is far less than 4000 and differs from run to run. In real programs, the interruption may happen at any moment, so a race condition can produce wrong results only occasionally, which makes it difficult to detect.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-6">
+<div class="kicker">Program 11.6 <span class="muted">· 6 of 15 in this chapter</span></div>
+<h2>Program to remove the race condition using a lock.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_6.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_6.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">counter</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">lock</span><span class="p">:</span>                   <span class="c1"># critical section begins</span>
+            <span class="n">temp</span> <span class="o">=</span> <span class="n">counter</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">counter</span> <span class="o">=</span> <span class="n">temp</span> <span class="o">+</span> <span class="mi">1</span>       <span class="c1"># critical section ends</span>
+
+<span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">increment</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Expected value:"</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Actual value:"</span><span class="p">,</span> <span class="n">counter</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Expected value: 4000
+Actual value: 4000</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>The read and write of the counter are now inside a with lock: block. While one thread is inside the block, the other threads wait at with lock:, so no thread can read the counter until the previous update has been written. No increment is lost, and the counter is always 4000. The time.sleep(0) inside the block still allows other threads to run, but they cannot enter the critical section.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-7">
+<div class="kicker">Program 11.7 <span class="muted">· 7 of 15 in this chapter</span></div>
+<h2>Program to synchronize deposits and withdrawals in a bank account.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_7.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_7.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+
+<span class="n">balance</span> <span class="o">=</span> <span class="mi">10000</span>
+<span class="n">lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">times</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">balance</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">times</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">lock</span><span class="p">:</span>
+            <span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">+</span> <span class="n">amount</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">times</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">balance</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">times</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">lock</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">balance</span> <span class="o">&gt;=</span> <span class="n">amount</span><span class="p">:</span>
+                <span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span>
+
+<span class="n">t1</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">deposit</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">500</span><span class="p">))</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">withdraw</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">))</span>
+<span class="n">t1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">t1</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Final balance: Rs."</span><span class="p">,</span> <span class="n">balance</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Final balance: Rs. 30000</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>One thread deposits ₹100 five hundred times, and another withdraws ₹100 three hundred times. Each change of the balance, and the check before a withdrawal, is protected by the lock. Starting from ₹10,000, the final balance is 10,000 + 50,000 − 30,000 = ₹30,000 on every run.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-8">
+<div class="kicker">Program 11.8 <span class="muted">· 8 of 15 in this chapter</span></div>
+<h2>Program to use a reentrant lock.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_8.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_8.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+
+<span class="n">rlock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">RLock</span><span class="p">()</span>
+<span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_entry</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">rlock</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_report</span><span class="p">(</span><span class="n">student</span><span class="p">,</span> <span class="n">marks</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">rlock</span><span class="p">:</span>                          <span class="c1"># first acquisition</span>
+        <span class="n">add_entry</span><span class="p">(</span><span class="s2">"Student: "</span> <span class="o">+</span> <span class="n">student</span><span class="p">)</span>  <span class="c1"># acquires the same lock again</span>
+        <span class="n">add_entry</span><span class="p">(</span><span class="s2">"Marks: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+
+<span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">add_report</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+           <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="mi">85</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Riya"</span><span class="p">,</span> <span class="mi">92</span><span class="p">)]]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">log</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Student: Aman
+Marks: 85
+Student: Riya
+Marks: 92</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>add_report() acquires rlock and, while holding it, calls add_entry(), which acquires the same lock again. Because it is a reentrant lock, the same thread is allowed to acquire it a second time, and the program continues. Since add_report() holds the lock for the whole report, the two lines of one student are never mixed with the lines of the other student; the order of the two students may vary between runs. If threading.Lock() were used instead, the first thread would block forever at the second acquisition, producing a deadlock.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-9">
+<div class="kicker">Program 11.9 <span class="muted">· 9 of 15 in this chapter</span></div>
+<h2>Program to limit simultaneous access using a semaphore.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_9.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">printers</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Semaphore</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>       <span class="c1"># only 2 printers available</span>
+<span class="n">counter_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+<span class="n">printing_now</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">max_together</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">print_document</span><span class="p">(</span><span class="n">student</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">printing_now</span><span class="p">,</span> <span class="n">max_together</span>
+    <span class="k">with</span> <span class="n">printers</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">counter_lock</span><span class="p">:</span>
+            <span class="n">printing_now</span> <span class="o">=</span> <span class="n">printing_now</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">max_together</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">max_together</span><span class="p">,</span> <span class="n">printing_now</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">,</span> <span class="s2">"is printing"</span><span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">counter_lock</span><span class="p">:</span>
+            <span class="n">printing_now</span> <span class="o">=</span> <span class="n">printing_now</span> <span class="o">-</span> <span class="mi">1</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"Karan"</span><span class="p">,</span> <span class="s2">"Simran"</span><span class="p">,</span> <span class="s2">"Harpreet"</span><span class="p">]</span>
+<span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">print_document</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">s</span><span class="p">,))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">students</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum students printing together:"</span><span class="p">,</span> <span class="n">max_together</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman is printing
+Riya is printing
+Karan is printing
+Simran is printing
+Harpreet is printing
+Maximum students printing together: 2</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Five threads try to print, but the semaphore allows only two of them inside the with printers: block at a time; the others wait until a thread leaves the block and releases the semaphore. The variable max_together records the largest number of threads that were printing at the same moment, and it never exceeds 2. The order in which the students print may vary between runs, but the maximum is always 2. A separate lock protects the shared counters, because several threads change them.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-10">
+<div class="kicker">Program 11.10 <span class="muted">· 10 of 15 in this chapter</span></div>
+<h2>Program to show the effect of the GIL on CPU-bound and I/O-bound threads.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_10.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cpu_task</span><span class="p">():</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3_000_000</span><span class="p">):</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">i</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">io_task</span><span class="p">():</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_sequential</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">task</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_threaded</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">task</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CPU-bound: sequential </span><span class="si">{</span><span class="n">run_sequential</span><span class="p">(</span><span class="n">cpu_task</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s, threads </span><span class="si">{</span><span class="n">run_threaded</span><span class="p">(</span><span class="n">cpu_task</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"I/O-bound: sequential </span><span class="si">{</span><span class="n">run_sequential</span><span class="p">(</span><span class="n">io_task</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s, threads </span><span class="si">{</span><span class="n">run_threaded</span><span class="p">(</span><span class="n">io_task</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">CPU-bound: sequential 0.84 s, threads 0.86 s
+I/O-bound: sequential 2.00 s, threads 0.50 s</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>For the CPU-bound task, four threads take about the same time as running the task four times one after another, because the GIL lets only one thread calculate at a time. For the I/O-bound task, each thread releases the GIL while sleeping, so the four waiting periods overlap and the threaded version takes only about a quarter of the time. The exact times depend on the speed of the computer and the Python version, but the pattern remains the same in a standard Python installation.</p><p class="vary"><b>Typing tip:</b> In the book, one long line of this program is printed on two lines. Type it as a single line, exactly as shown in the code above.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-11">
+<div class="kicker">Program 11.11 <span class="muted">· 11 of 15 in this chapter</span></div>
+<h2>Program to create, start and join processes.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_11.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_square</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Square of </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> is </span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="si">}</span><span class="s2"> (process ID </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Main process ID:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"CPU cores:"</span><span class="p">,</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">())</span>
+    <span class="n">processes</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">]:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">show_square</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,))</span>
+        <span class="n">processes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">processes</span><span class="p">:</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Exit codes:"</span><span class="p">,</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">exitcode</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">processes</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"All processes finished"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Main process ID: 4520
+CPU cores: 8
+Square of 4 is 16 (process ID 4588)
+Square of 7 is 49 (process ID 4592)
+Square of 9 is 81 (process ID 4596)
+Exit codes: [0, 0, 0]
+All processes finished</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Three processes are created, each running show_square() with a different number. The process IDs show that each square is calculated in a separate process, different from the main process. join() makes the main process wait for all three, and an exit code of 0 shows that each finished normally. The process IDs, the number of cores and the order of the three &quot;Square&quot; lines differ from computer to computer and from run to run.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-12">
+<div class="kicker">Program 11.12 <span class="muted">· 12 of 15 in this chapter</span></div>
+<h2>Program to show that processes do not share memory.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_12.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_12.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_marks</span><span class="p">():</span>
+    <span class="n">marks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Inside worker:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">add_marks</span><span class="p">)</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After thread:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+
+    <span class="n">p</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">add_marks</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After process:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Inside worker: [50, 60, 70]
+After thread: [50, 60, 70]
+Inside worker: [50, 60, 70]
+After process: [50, 60, 70]</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>The thread shares the memory of the main process, so its change to the list marks is visible in the main process afterwards. The process works on its own copy of the list: inside the process, 70 is added to the copy, but the list of the main process remains unchanged. This difference is the reason why processes need special mechanisms, such as pools or queues, to return results. The new process starts with the list [50, 60] defined at the top of the file, because on Windows and macOS it runs the program file again. If processes are started with the fork method, the default on Linux before Python 3.14, the child receives a copy of the list as it is at that moment, and the worker shows [50, 60, 70, 70] instead.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-13">
+<div class="kicker">Program 11.13 <span class="muted">· 13 of 15 in this chapter</span></div>
+<h2>Program to calculate squares in parallel using Pool and map().</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_13.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_13.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+    <span class="k">with</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">processes</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="n">numbers</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Numbers:"</span><span class="p">,</span> <span class="n">numbers</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Squares:"</span><span class="p">,</span> <span class="n">results</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Numbers: [1, 2, 3, 4, 5, 6, 7, 8]
+Squares: [1, 4, 9, 16, 25, 36, 49, 64]</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>A pool of four worker processes is created. pool.map() sends the eight numbers to the workers, which calculate the squares in parallel, and returns the results as a list in the same order as the input numbers, whichever worker finished first. The output is therefore always the same.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-14">
+<div class="kicker">Program 11.14 <span class="muted">· 14 of 15 in this chapter</span></div>
+<h2>Program to use apply(), apply_async() and starmap().</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_14.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">total_fee</span><span class="p">(</span><span class="n">tuition</span><span class="p">,</span> <span class="n">hostel</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">tuition</span> <span class="o">+</span> <span class="n">hostel</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">percentage</span><span class="p">(</span><span class="n">obtained</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">obtained</span> <span class="o">/</span> <span class="n">maximum</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">processes</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+        <span class="n">fee</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">total_fee</span><span class="p">,</span> <span class="p">(</span><span class="mi">45000</span><span class="p">,</span> <span class="mi">30000</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Fee using apply():"</span><span class="p">,</span> <span class="n">fee</span><span class="p">)</span>
+
+        <span class="n">pending</span> <span class="o">=</span> <span class="p">[</span><span class="n">pool</span><span class="o">.</span><span class="n">apply_async</span><span class="p">(</span><span class="n">percentage</span><span class="p">,</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mi">500</span><span class="p">))</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">412</span><span class="p">,</span> <span class="mi">389</span><span class="p">,</span> <span class="mi">455</span><span class="p">)]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Percentages using apply_async():"</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">])</span>
+
+        <span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">45000</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">40000</span><span class="p">,</span> <span class="mi">25000</span><span class="p">),</span> <span class="p">(</span><span class="mi">38000</span><span class="p">,</span> <span class="mi">30000</span><span class="p">)]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Fees using starmap():"</span><span class="p">,</span> <span class="n">pool</span><span class="o">.</span><span class="n">starmap</span><span class="p">(</span><span class="n">total_fee</span><span class="p">,</span> <span class="n">pairs</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Fee using apply(): 75000
+Percentages using apply_async(): [82.4, 77.8, 91.0]
+Fees using starmap(): [45000, 65000, 68000]</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>apply() runs total_fee() once in a worker with two arguments and waits for the result. Three calls to apply_async() are submitted together without waiting, so they can run in parallel; get() collects each result when it is ready. starmap() calls total_fee() for each pair of arguments and returns the results in order.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p11-15">
+<div class="kicker">Program 11.15 <span class="muted">· 15 of 15 in this chapter</span></div>
+<h2>Program to compare sequential execution with a process pool for a CPU-bound task.</h2>
+<div class="chips"><span class="chip warn">Run on your computer</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_11_15.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_11_15.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">count_primes</span><span class="p">(</span><span class="n">limit</span><span class="p">):</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">limit</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">count</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">limits</span> <span class="o">=</span> <span class="p">[</span><span class="mi">150000</span><span class="p">,</span> <span class="mi">150000</span><span class="p">,</span> <span class="mi">150000</span><span class="p">,</span> <span class="mi">150000</span><span class="p">]</span>
+
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">sequential</span> <span class="o">=</span> <span class="p">[</span><span class="n">count_primes</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">limits</span><span class="p">]</span>
+    <span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">processes</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+        <span class="n">parallel</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">count_primes</span><span class="p">,</span> <span class="n">limits</span><span class="p">)</span>
+    <span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Results equal:"</span><span class="p">,</span> <span class="n">sequential</span> <span class="o">==</span> <span class="n">parallel</span><span class="p">,</span> <span class="n">parallel</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sequential: </span><span class="si">{</span><span class="n">t1</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s, Pool of 4 processes: </span><span class="si">{</span><span class="n">t2</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Results equal: True 13848
+Sequential: 1.92 s, Pool of 4 processes: 0.58 s</pre><p class="vary"><b>Note:</b> Threads and processes are scheduled by the operating system, so the order of lines, IDs and timings can differ on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Counting the prime numbers below 150000 is a CPU-bound task. Done four times one after another, it takes the longest time. With a pool of four processes, the four calculations run in parallel on different cores, each process having its own GIL, so the total time is much shorter. Both methods give the same result, 13848 primes. The times shown depend on the computer: the speed-up is close to four times only if the computer has at least four free cores, and part of the time is spent in creating the processes.</p>
+<div class="try off"><p><b>Run it on your computer.</b> Web browsers cannot start real threads or processes, so this program does not run here. Save it as a .py file and run it from a terminal (see <a href="setup.html#ch11">Setup</a>).</p></div>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Forgetting join().</b> Without join(), the main program may finish before the threads, and results are incomplete.</li><li><b>Calling run() instead of start().</b> t.run() runs the function in the current thread. t.start() creates the new thread.</li><li><b>Updating shared data without a lock.</b> Two threads changing a counter at once can lose updates. Protect the critical section with a Lock.</li><li><b>Missing if __name__ == &#x27;__main__&#x27;:.</b> On Windows, multiprocessing code must be inside this block, or each new process starts the program again.</li><li><b>Using threads for CPU-heavy work.</b> Because of the GIL, threads do not speed up pure Python calculations. Use multiprocessing.</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. What is the difference between a process and a thread?</summary><p>A process has its own memory; threads are parts of a process and share its memory.</p></details><details class="qa"><summary>Q2. What is a race condition?</summary><p>An error that occurs when the result depends on the unpredictable order in which threads access shared data.</p></details><details class="qa"><summary>Q3. What is the difference between Lock and RLock?</summary><p>An RLock can be acquired again by the thread that already holds it; a Lock cannot.</p></details><details class="qa"><summary>Q4. What does a semaphore do?</summary><p>It allows only a fixed number of threads to enter a section of code at the same time.</p></details><details class="qa"><summary>Q5. What is the GIL?</summary><p>The Global Interpreter Lock in CPython lets only one thread execute Python bytecode at a time.</p></details><details class="qa"><summary>Q6. What does Pool.map() do?</summary><p>It applies a function to every item of an iterable using several worker processes and returns the results in order.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch10.html">&larr; Chapter 10: Regular Expressions</a><a class="pn nx" href="index.html">All chapters &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

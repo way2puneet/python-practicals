@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Lists, Tuples and Sets | Python Practicals</title>
+<meta name="description" content="Chapter 4 programs of Programming with Python: Lists, Tuples and Sets.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 4 of 11</div>
+<h1>Lists, Tuples and Sets</h1>
+<p class="lead">Lists, tuples and sets: creating them, indexing and slicing, adding and removing items, traversal, methods and built-in functions, copying, nesting, set operations and frozenset.</p>
+<p class="stats"><b>54</b> programs &middot; <b>54</b> run in your browser</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p4-1"><span class="n">4.1</span> create an empty list</a></li><li><a href="#p4-2"><span class="n">4.2</span> create lists with elements</a></li><li><a href="#p4-3"><span class="n">4.3</span> access list elements by positive index</a></li><li><a href="#p4-4"><span class="n">4.4</span> access list elements by negative index</a></li><li><a href="#p4-5"><span class="n">4.5</span> slice a list</a></li><li><a href="#p4-6"><span class="n">4.6</span> check membership in a list</a></li><li><a href="#p4-7"><span class="n">4.7</span> modify list elements</a></li><li><a href="#p4-8"><span class="n">4.8</span> add an element using append()</a></li><li><a href="#p4-9"><span class="n">4.9</span> add an element using insert()</a></li><li><a href="#p4-10"><span class="n">4.10</span> add elements using extend()</a></li><li><a href="#p4-11"><span class="n">4.11</span> remove an element using remove()</a></li><li><a href="#p4-12"><span class="n">4.12</span> remove elements using pop()</a></li><li><a href="#p4-13"><span class="n">4.13</span> delete elements using del</a></li><li><a href="#p4-14"><span class="n">4.14</span> empty a list using clear()</a></li><li><a href="#p4-15"><span class="n">4.15</span> traverse a list using a for loop</a></li><li><a href="#p4-16"><span class="n">4.16</span> traverse a list using a while loop</a></li><li><a href="#p4-17"><span class="n">4.17</span> traverse a list with enumerate() and to modify its elements</a></li><li><a href="#p4-18"><span class="n">4.18</span> use the index() and count() methods</a></li><li><a href="#p4-19"><span class="n">4.19</span> use the sort() and reverse() methods</a></li><li><a href="#p4-20"><span class="n">4.20</span> use list built-in functions</a></li><li><a href="#p4-21"><span class="n">4.21</span> use the any() and all() functions</a></li><li><a href="#p4-22"><span class="n">4.22</span> access elements of a nested list</a></li><li><a href="#p4-23"><span class="n">4.23</span> traverse a nested list using values</a></li><li><a href="#p4-24"><span class="n">4.24</span> traverse a nested list using indexes</a></li><li><a href="#p4-25"><span class="n">4.25</span> show that assignment does not copy a list</a></li><li><a href="#p4-26"><span class="n">4.26</span> make shallow copies of a list</a></li><li><a href="#p4-27"><span class="n">4.27</span> show the problem of shallow copy with nested lists</a></li><li><a href="#p4-28"><span class="n">4.28</span> make a deep copy of a nested list</a></li><li><a href="#p4-29"><span class="n">4.29</span> pass a list to a function</a></li><li><a href="#p4-30"><span class="n">4.30</span> modify a list inside a function</a></li><li><a href="#p4-31"><span class="n">4.31</span> create tuples in different ways</a></li><li><a href="#p4-32"><span class="n">4.32</span> demonstrate tuple packing and unpacking</a></li><li><a href="#p4-33"><span class="n">4.33</span> access tuple elements by indexing and slicing</a></li><li><a href="#p4-34"><span class="n">4.34</span> concatenate and repeat tuples</a></li><li><a href="#p4-35"><span class="n">4.35</span> test membership in a tuple</a></li><li><a href="#p4-36"><span class="n">4.36</span> delete a tuple</a></li><li><a href="#p4-37"><span class="n">4.37</span> traverse a tuple using a for loop</a></li><li><a href="#p4-38"><span class="n">4.38</span> traverse a tuple using a while loop</a></li><li><a href="#p4-39"><span class="n">4.39</span> use the tuple methods count() and index()</a></li><li><a href="#p4-40"><span class="n">4.40</span> use tuple built-in functions</a></li><li><a href="#p4-41"><span class="n">4.41</span> access and traverse a nested tuple</a></li><li><a href="#p4-42"><span class="n">4.42</span> change a list stored inside a tuple</a></li><li><a href="#p4-43"><span class="n">4.43</span> create sets</a></li><li><a href="#p4-44"><span class="n">4.44</span> remove duplicate values using a set</a></li><li><a href="#p4-45"><span class="n">4.45</span> add elements to a set</a></li><li><a href="#p4-46"><span class="n">4.46</span> remove elements from a set</a></li><li><a href="#p4-47"><span class="n">4.47</span> traverse a set</a></li><li><a href="#p4-48"><span class="n">4.48</span> test membership in a set</a></li><li><a href="#p4-49"><span class="n">4.49</span> perform set operations</a></li><li><a href="#p4-50"><span class="n">4.50</span> compare the students enrolled in two courses</a></li><li><a href="#p4-51"><span class="n">4.51</span> use the subset, superset and disjoint methods</a></li><li><a href="#p4-52"><span class="n">4.52</span> use built-in functions with a set</a></li><li><a href="#p4-53"><span class="n">4.53</span> use a frozenset</a></li><li><a href="#p4-54"><span class="n">4.54</span> use a list, a tuple and a set for the same attendance data</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5.</p>
+</section>
+<article class="prog" id="p4-1">
+<div class="kicker">Program 4.1 <span class="muted">· 1 of 54 in this chapter</span></div>
+<h2>Program to create an empty list.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_1.py"><pre class="code"><code><span class="n">empty_list</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">another_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">empty_list</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">another_list</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">empty_list</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[]
+[]
+0</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_1.py&quot;, &quot;argv&quot;: [&quot;program_4_1.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-1">program_4_1.py</label>
+<textarea id="ed-p4-1" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">empty_list = []
+another_list = list()
+print(empty_list)
+print(another_list)
+print(len(empty_list))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-2">
+<div class="kicker">Program 4.2 <span class="muted">· 2 of 54 in this chapter</span></div>
+<h2>Program to create lists with elements.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_2.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
+<span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">]</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="mf">85.5</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span>
+<span class="n">letters</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="s2">"BCA"</span><span class="p">)</span>
+<span class="n">evens</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mixed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">evens</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[10, 20, 30, 40, 50]
+[&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry&#x27;]
+[101, &#x27;Aman&#x27;, 85.5, True]
+[&#x27;B&#x27;, &#x27;C&#x27;, &#x27;A&#x27;]
+[2, 4, 6, 8, 10]</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_2.py&quot;, &quot;argv&quot;: [&quot;program_4_2.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-2">program_4_2.py</label>
+<textarea id="ed-p4-2" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">numbers = [10, 20, 30, 40, 50]
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+mixed = [101, &quot;Aman&quot;, 85.5, True]
+letters = list(&quot;BCA&quot;)
+evens = list(range(2, 11, 2))
+print(numbers)
+print(fruits)
+print(mixed)
+print(letters)
+print(evens)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-3">
+<div class="kicker">Program 4.3 <span class="muted">· 3 of 54 in this chapter</span></div>
+<h2>Program to access list elements by positive index.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_3.py"><pre class="code"><code><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">,</span> <span class="s2">"mango"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last fruit:"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">fruits</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">apple
+cherry
+Last fruit: mango</pre><p class="outnote">Using an index that does not exist, such as fruits[4] in this list, raises the error IndexError:</p>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_3.py&quot;, &quot;argv&quot;: [&quot;program_4_3.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-3">program_4_3.py</label>
+<textarea id="ed-p4-3" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;, &quot;mango&quot;]
+print(fruits[0])
+print(fruits[2])
+print(&quot;Last fruit:&quot;, fruits[len(fruits) - 1])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-4">
+<div class="kicker">Program 4.4 <span class="muted">· 4 of 54 in this chapter</span></div>
+<h2>Program to access list elements by negative index.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_4.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_4.py"><pre class="code"><code><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">,</span> <span class="s2">"mango"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">mango
+cherry
+apple</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_4.py&quot;, &quot;argv&quot;: [&quot;program_4_4.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-4">program_4_4.py</label>
+<textarea id="ed-p4-4" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;, &quot;mango&quot;]
+print(fruits[-1])
+print(fruits[-2])
+print(fruits[-4])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-5">
+<div class="kicker">Program 4.5 <span class="muted">· 5 of 54 in this chapter</span></div>
+<h2>Program to slice a list.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_5.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_5.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[</span><span class="mi">4</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[20, 30, 40]
+[10, 20, 30]
+[50, 60, 70]
+[10, 30, 50, 70]
+[50, 60, 70]
+[70, 60, 50, 40, 30, 20, 10]</pre>
+<h3>How it works</h3><p>numbers[1:4] gives the elements at indexes 1, 2 and 3. Omitting the start or stop index takes the slice from the beginning or up to the end. numbers[::2] selects every second element, numbers[-3:] gives the last three elements and numbers[::-1] gives a reversed copy. The original list is not changed by slicing.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_5.py&quot;, &quot;argv&quot;: [&quot;program_4_5.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-5">program_4_5.py</label>
+<textarea id="ed-p4-5" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">numbers = [10, 20, 30, 40, 50, 60, 70]
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[4:])
+print(numbers[::2])
+print(numbers[-3:])
+print(numbers[::-1])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-6">
+<div class="kicker">Program 4.6 <span class="muted">· 6 of 54 in this chapter</span></div>
+<h2>Program to check membership in a list.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_6.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_6.py"><pre class="code"><code><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"banana"</span> <span class="ow">in</span> <span class="n">fruits</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mango"</span> <span class="ow">in</span> <span class="n">fruits</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mango"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fruits</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"app"</span> <span class="ow">in</span> <span class="n">fruits</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+False
+True
+False</pre>
+<h3>How it works</h3><p>For a list, the in operator checks whole elements. &quot;app&quot; is only a part of the element &quot;apple&quot;, not an element of the list, so the last result is False.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_6.py&quot;, &quot;argv&quot;: [&quot;program_4_6.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-6">program_4_6.py</label>
+<textarea id="ed-p4-6" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+print(&quot;banana&quot; in fruits)
+print(&quot;mango&quot; in fruits)
+print(&quot;mango&quot; not in fruits)
+print(&quot;app&quot; in fruits)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-7">
+<div class="kicker">Program 4.7 <span class="muted">· 7 of 54 in this chapter</span></div>
+<h2>Program to modify list elements.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_7.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_7.py"><pre class="code"><code><span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">89</span><span class="p">,</span> <span class="mi">72</span><span class="p">]</span>
+<span class="n">marks</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">marks</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">75</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+<span class="n">marks</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">70</span><span class="p">,</span> <span class="mi">90</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[50, 67, 89, 75]
+[50, 70, 90, 75]</pre>
+<h3>How it works</h3><p>The first and last elements are replaced using their indexes. The slice assignment marks[1:3] = [70, 90] replaces the elements at indexes 1 and 2 with the two new values.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_7.py&quot;, &quot;argv&quot;: [&quot;program_4_7.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-7">program_4_7.py</label>
+<textarea id="ed-p4-7" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">marks = [45, 67, 89, 72]
+marks[0] = 50
+marks[-1] = 75
+print(marks)
+marks[1:3] = [70, 90]
+print(marks)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-8">
+<div class="kicker">Program 4.8 <span class="muted">· 8 of 54 in this chapter</span></div>
+<h2>Program to add an element using append().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_8.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_8.py"><pre class="code"><code><span class="n">students</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"Riya"</span><span class="p">]</span>
+<span class="n">students</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Karan"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;Aman&#x27;, &#x27;Riya&#x27;, &#x27;Karan&#x27;]</pre>
+<h3>How it works</h3><p>This method is useful when we want to keep adding items to the end of a list, such as adding new student names or new products.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_8.py&quot;, &quot;argv&quot;: [&quot;program_4_8.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-8">program_4_8.py</label>
+<textarea id="ed-p4-8" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">students = [&quot;Aman&quot;, &quot;Riya&quot;]
+students.append(&quot;Karan&quot;)
+print(students)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-9">
+<div class="kicker">Program 4.9 <span class="muted">· 9 of 54 in this chapter</span></div>
+<h2>Program to add an element using insert().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_9.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[10, 15, 20, 30]</pre>
+<h3>How it works</h3><p>Here, 15 is inserted at index position 1. All elements after that position shift to the right.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_9.py&quot;, &quot;argv&quot;: [&quot;program_4_9.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-9">program_4_9.py</label>
+<textarea id="ed-p4-9" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">numbers = [10, 20, 30]
+numbers.insert(1, 15)
+print(numbers)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-10">
+<div class="kicker">Program 4.10 <span class="muted">· 10 of 54 in this chapter</span></div>
+<h2>Program to add elements using extend().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_10.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[1, 2, 3, 4, 5, 6]</pre>
+<h3>How it works</h3><p>This method is useful when we want to combine one list with another list or add many items at once. If append() were used instead, the whole list [4, 5, 6] would be added as a single element, giving [1, 2, 3, [4, 5, 6]].</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_10.py&quot;, &quot;argv&quot;: [&quot;program_4_10.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-10">program_4_10.py</label>
+<textarea id="ed-p4-10" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">numbers = [1, 2, 3]
+numbers.extend([4, 5, 6])
+print(numbers)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-11">
+<div class="kicker">Program 4.11 <span class="muted">· 11 of 54 in this chapter</span></div>
+<h2>Program to remove an element using remove().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_11.py"><pre class="code"><code><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">]</span>
+<span class="n">fruits</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"banana"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;apple&#x27;, &#x27;cherry&#x27;, &#x27;banana&#x27;]</pre>
+<h3>How it works</h3><p>If the value is not found, Python shows an error (ValueError).</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_11.py&quot;, &quot;argv&quot;: [&quot;program_4_11.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-11">program_4_11.py</label>
+<textarea id="ed-p4-11" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;, &quot;banana&quot;]
+fruits.remove(&quot;banana&quot;)
+print(fruits)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-12">
+<div class="kicker">Program 4.12 <span class="muted">· 12 of 54 in this chapter</span></div>
+<h2>Program to remove elements using pop().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_12.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_12.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">]</span>
+<span class="n">removed</span> <span class="o">=</span> <span class="n">numbers</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Removed:"</span><span class="p">,</span> <span class="n">removed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+<span class="n">last</span> <span class="o">=</span> <span class="n">numbers</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Removed:"</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Removed: 20
+[10, 30, 40]
+Removed: 40
+[10, 30]</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_12.py&quot;, &quot;argv&quot;: [&quot;program_4_12.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-12">program_4_12.py</label>
+<textarea id="ed-p4-12" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">numbers = [10, 20, 30, 40]
+removed = numbers.pop(1)
+print(&quot;Removed:&quot;, removed)
+print(numbers)
+last = numbers.pop()
+print(&quot;Removed:&quot;, last)
+print(numbers)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-13">
+<div class="kicker">Program 4.13 <span class="muted">· 13 of 54 in this chapter</span></div>
+<h2>Program to delete elements using del.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_13.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_13.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
+<span class="k">del</span> <span class="n">numbers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">numbers</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">numbers</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"List deleted"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[20, 30, 40, 50]
+[20, 50]
+List deleted</pre>
+<h3>How it works</h3><p>After del numbers, the list no longer exists in memory, and using the name numbers again raises a NameError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_13.py&quot;, &quot;argv&quot;: [&quot;program_4_13.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-13">program_4_13.py</label>
+<textarea id="ed-p4-13" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">numbers = [10, 20, 30, 40, 50]
+del numbers[0]
+print(numbers)
+del numbers[1:3]
+print(numbers)
+del numbers
+print(&quot;List deleted&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-14">
+<div class="kicker">Program 4.14 <span class="muted">· 14 of 54 in this chapter</span></div>
+<h2>Program to empty a list using clear().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_14.py"><pre class="code"><code><span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"pen"</span><span class="p">,</span> <span class="s2">"book"</span><span class="p">,</span> <span class="s2">"bag"</span><span class="p">]</span>
+<span class="n">items</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">items</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[]</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_14.py&quot;, &quot;argv&quot;: [&quot;program_4_14.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-14">program_4_14.py</label>
+<textarea id="ed-p4-14" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">items = [&quot;pen&quot;, &quot;book&quot;, &quot;bag&quot;]
+items.clear()
+print(items)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-15">
+<div class="kicker">Program 4.15 <span class="muted">· 15 of 54 in this chapter</span></div>
+<h2>Program to traverse a list using a for loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_15.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_15.py"><pre class="code"><code><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">fruit</span> <span class="ow">in</span> <span class="n">fruits</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">fruit</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">apple
+banana
+cherry</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_15.py&quot;, &quot;argv&quot;: [&quot;program_4_15.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-15">program_4_15.py</label>
+<textarea id="ed-p4-15" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+for fruit in fruits:
+    print(fruit)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-16">
+<div class="kicker">Program 4.16 <span class="muted">· 16 of 54 in this chapter</span></div>
+<h2>Program to traverse a list using a while loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_16.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_16.py"><pre class="code"><code><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">]</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">fruits</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">fruits</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">0 apple
+1 banana
+2 cherry</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_16.py&quot;, &quot;argv&quot;: [&quot;program_4_16.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-16">program_4_16.py</label>
+<textarea id="ed-p4-16" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+i = 0
+while i &lt; len(fruits):
+    print(i, fruits[i])
+    i = i + 1</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-17">
+<div class="kicker">Program 4.17 <span class="muted">· 17 of 54 in this chapter</span></div>
+<h2>Program to traverse a list with enumerate() and to modify its elements.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_17.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_17.py"><pre class="code"><code><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">80</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">price</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">prices</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">price</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">prices</span><span class="p">)):</span>
+    <span class="n">prices</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="mi">10</span>     <span class="c1"># increase every price by 10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">0 100
+1 250
+2 80
+[110, 260, 90]</pre>
+<h3>How it works</h3><p>In the first loop, enumerate() supplies a pair (index, value) for each element. In the second loop, range(len(prices)) gives the indexes 0, 1 and 2, and each element is replaced through its index.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_17.py&quot;, &quot;argv&quot;: [&quot;program_4_17.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-17">program_4_17.py</label>
+<textarea id="ed-p4-17" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">prices = [100, 250, 80]
+for index, price in enumerate(prices):
+    print(index, price)
+for i in range(len(prices)):
+    prices[i] = prices[i] + 10     # increase every price by 10
+print(prices)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-18">
+<div class="kicker">Program 4.18 <span class="muted">· 18 of 54 in this chapter</span></div>
+<h2>Program to use the index() and count() methods.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_18.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_18.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">50</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">2
+1
+3
+0</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_18.py&quot;, &quot;argv&quot;: [&quot;program_4_18.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-18">program_4_18.py</label>
+<textarea id="ed-p4-18" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">numbers = [10, 20, 30, 20, 40, 20]
+print(numbers.index(30))
+print(numbers.index(20))
+print(numbers.count(20))
+print(numbers.count(50))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-19">
+<div class="kicker">Program 4.19 <span class="muted">· 19 of 54 in this chapter</span></div>
+<h2>Program to use the sort() and reverse() methods.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_19.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_19.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"Karan"</span><span class="p">]</span>
+<span class="n">names</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<span class="n">names</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">names</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[10, 20, 30, 40]
+[40, 30, 20, 10]
+[&#x27;Aman&#x27;, &#x27;Karan&#x27;, &#x27;Riya&#x27;]
+[&#x27;Riya&#x27;, &#x27;Karan&#x27;, &#x27;Aman&#x27;]</pre>
+<h3>How it works</h3><p>Numbers are sorted by value and strings are sorted in alphabetical order. reverse() does not sort; it only reverses the present order of the elements.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_19.py&quot;, &quot;argv&quot;: [&quot;program_4_19.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-19">program_4_19.py</label>
+<textarea id="ed-p4-19" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">numbers = [40, 10, 30, 20]
+numbers.sort()
+print(numbers)
+numbers.sort(reverse=True)
+print(numbers)
+
+names = [&quot;Riya&quot;, &quot;Aman&quot;, &quot;Karan&quot;]
+names.sort()
+print(names)
+names.reverse()
+print(names)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-20">
+<div class="kicker">Program 4.20 <span class="muted">· 20 of 54 in this chapter</span></div>
+<h2>Program to use list built-in functions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_20.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_20.py"><pre class="code"><code><span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">78</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Count:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Highest:"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lowest:"</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sorted:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Count: 5
+Highest: 90
+Lowest: 64
+Total: 389
+Average: 77.8
+Sorted: [64, 72, 78, 85, 90]
+Original: [72, 85, 64, 90, 78]
+[&#x27;h&#x27;, &#x27;e&#x27;, &#x27;l&#x27;, &#x27;l&#x27;, &#x27;o&#x27;]</pre>
+<h3>How it works</h3><p>The average is obtained by dividing the total by the number of elements. sorted() returns a new sorted list, and the last but one line shows that the original list is unchanged. This is the main difference between sorted() and the sort() method.</p><p>7. any(): The any() function is used to check whether at least one element in a list is true.</p><p>It returns:</p><p>• True → if any one value in the list is true</p><p>• False → if all values are false</p><p>8. all(): The all() function checks whether every element in the list is true. It returns:</p><p>• True → if all elements are true</p><p>• False → if even one element is false</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_20.py&quot;, &quot;argv&quot;: [&quot;program_4_20.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-20">program_4_20.py</label>
+<textarea id="ed-p4-20" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">marks = [72, 85, 64, 90, 78]
+print(&quot;Count:&quot;, len(marks))
+print(&quot;Highest:&quot;, max(marks))
+print(&quot;Lowest:&quot;, min(marks))
+print(&quot;Total:&quot;, sum(marks))
+print(&quot;Average:&quot;, sum(marks) / len(marks))
+print(&quot;Sorted:&quot;, sorted(marks))
+print(&quot;Original:&quot;, marks)
+print(list(&quot;hello&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-21">
+<div class="kicker">Program 4.21 <span class="muted">· 21 of 54 in this chapter</span></div>
+<h2>Program to use the any() and all() functions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_21.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_21.py"><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="nb">any</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="mi">5</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">any</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">None</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">all</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">all</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+False
+True
+False</pre>
+<h3>How it works</h3><p>In the first list, 5 is a true value (non-zero), so any() gives True. In the second list, all elements are false, so the result is False. In the third list, all values are true (non-zero), so all() gives True. In the last list, 0 is false, so the result becomes False.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_21.py&quot;, &quot;argv&quot;: [&quot;program_4_21.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-21">program_4_21.py</label>
+<textarea id="ed-p4-21" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">print(any([0, False, 5]))
+print(any([0, False, None]))
+print(all([1, 2, 3]))
+print(all([1, 0, 3]))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-22">
+<div class="kicker">Program 4.22 <span class="muted">· 22 of 54 in this chapter</span></div>
+<h2>Program to access elements of a nested list.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_22.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_22.py"><pre class="code"><code><span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">matrix</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[1, 2, 3]
+6
+7
+9
+[[1, 20, 3], [4, 5, 6], [7, 8, 9]]</pre>
+<h3>How it works</h3><p>matrix[0] gives the whole first row. matrix[1][2] gives the element in row 1, column 2, which is 6. Negative indexes also work at both levels. Since lists are mutable, matrix[0][1] = 20 changes one element of the first row.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_22.py&quot;, &quot;argv&quot;: [&quot;program_4_22.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-22">program_4_22.py</label>
+<textarea id="ed-p4-22" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">matrix = [[1, 2, 3],
+          [4, 5, 6],
+          [7, 8, 9]]
+print(matrix[0])
+print(matrix[1][2])
+print(matrix[2][0])
+print(matrix[-1][-1])
+matrix[0][1] = 20
+print(matrix)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-23">
+<div class="kicker">Program 4.23 <span class="muted">· 23 of 54 in this chapter</span></div>
+<h2>Program to traverse a nested list using values.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_23.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_23.py"><pre class="code"><code><span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1 2 3 
+4 5 6 
+7 8 9 </pre>
+<h3>How it works</h3><p>• The outer loop goes through each inner list (each row).</p><p>• The inner loop goes through each element inside that row.</p><p>• print(item, end=&quot; &quot;) prints items in the same row with spaces.</p><p>• print() moves to the next line after each row.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_23.py&quot;, &quot;argv&quot;: [&quot;program_4_23.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-23">program_4_23.py</label>
+<textarea id="ed-p4-23" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">matrix = [[1, 2, 3],
+          [4, 5, 6],
+          [7, 8, 9]]
+for row in matrix:
+    for item in row:
+        print(item, end=&quot; &quot;)
+    print()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-24">
+<div class="kicker">Program 4.24 <span class="muted">· 24 of 54 in this chapter</span></div>
+<h2>Program to traverse a nested list using indexes.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_24.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_24.py"><pre class="code"><code><span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">matrix</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">])):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1 2 3 
+4 5 6 
+7 8 9 </pre>
+<h3>How it works</h3><p>• matrix is the main list that contains 3 inner lists. Each inner list represents one row of the</p><p>matrix.</p><p>• The outer loop runs for each row in the matrix. i represents the row number (0, 1, 2), and</p><p>len(matrix) gives the number of rows.</p><p>• The inner loop runs for each element (column) inside a row. j represents the column</p><p>number (0, 1, 2), and len(matrix[i]) gives the number of elements in the i-th row.</p><p>• print(matrix[i][j], end=&quot; &quot;) prints the element at row i and column j on the same</p><p>line.</p><p>• print() moves the cursor to the next line after one row is printed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_24.py&quot;, &quot;argv&quot;: [&quot;program_4_24.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-24">program_4_24.py</label>
+<textarea id="ed-p4-24" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">matrix = [[1, 2, 3],
+          [4, 5, 6],
+          [7, 8, 9]]
+for i in range(len(matrix)):
+    for j in range(len(matrix[i])):
+        print(matrix[i][j], end=&quot; &quot;)
+    print()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-25">
+<div class="kicker">Program 4.25 <span class="muted">· 25 of 54 in this chapter</span></div>
+<h2>Program to show that assignment does not copy a list.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_25.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_25.py"><pre class="code"><code><span class="n">list1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">list2</span> <span class="o">=</span> <span class="n">list1</span>
+<span class="n">list2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list1:"</span><span class="p">,</span> <span class="n">list1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list2:"</span><span class="p">,</span> <span class="n">list2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">list1</span> <span class="ow">is</span> <span class="n">list2</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">list1: [1, 2, 3, 4]
+list2: [1, 2, 3, 4]
+True</pre>
+<h3>How it works</h3><p>Here, changing list2 also changed list1 because both refer to the same list.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_25.py&quot;, &quot;argv&quot;: [&quot;program_4_25.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-25">program_4_25.py</label>
+<textarea id="ed-p4-25" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">list1 = [1, 2, 3]
+list2 = list1
+list2.append(4)
+print(&quot;list1:&quot;, list1)
+print(&quot;list2:&quot;, list2)
+print(list1 is list2)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-26">
+<div class="kicker">Program 4.26 <span class="muted">· 26 of 54 in this chapter</span></div>
+<h2>Program to make shallow copies of a list.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_26.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_26.py"><pre class="code"><code><span class="n">list1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">list2</span> <span class="o">=</span> <span class="n">list1</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>     <span class="c1"># using the copy() method</span>
+<span class="n">list3</span> <span class="o">=</span> <span class="n">list1</span><span class="p">[:]</span>         <span class="c1"># using slicing</span>
+<span class="n">list2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">list3</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list1:"</span><span class="p">,</span> <span class="n">list1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list2:"</span><span class="p">,</span> <span class="n">list2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list3:"</span><span class="p">,</span> <span class="n">list3</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">list1: [1, 2, 3]
+list2: [1, 2, 3, 4]
+list3: [1, 2, 3, 5]</pre>
+<h3>How it works</h3><p>Now list1, list2 and list3 are different lists, so a change in one does not affect the others.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_26.py&quot;, &quot;argv&quot;: [&quot;program_4_26.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-26">program_4_26.py</label>
+<textarea id="ed-p4-26" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">list1 = [1, 2, 3]
+list2 = list1.copy()     # using the copy() method
+list3 = list1[:]         # using slicing
+list2.append(4)
+list3.append(5)
+print(&quot;list1:&quot;, list1)
+print(&quot;list2:&quot;, list2)
+print(&quot;list3:&quot;, list3)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-27">
+<div class="kicker">Program 4.27 <span class="muted">· 27 of 54 in this chapter</span></div>
+<h2>Program to show the problem of shallow copy with nested lists.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_27.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_27.py"><pre class="code"><code><span class="n">list1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">]]</span>
+<span class="n">list2</span> <span class="o">=</span> <span class="n">list1</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">list2</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">99</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list1:"</span><span class="p">,</span> <span class="n">list1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list2:"</span><span class="p">,</span> <span class="n">list2</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">list1: [10, 20, [99, 40]]
+list2: [10, 20, [99, 40]]</pre>
+<h3>How it works</h3><p>Here, the inner list [30, 40] was shared, so both lists changed. This is because a shallow copy only copies the outer list, not the nested objects.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_27.py&quot;, &quot;argv&quot;: [&quot;program_4_27.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-27">program_4_27.py</label>
+<textarea id="ed-p4-27" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">list1 = [10, 20, [30, 40]]
+list2 = list1.copy()
+list2[2][0] = 99
+print(&quot;list1:&quot;, list1)
+print(&quot;list2:&quot;, list2)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-28">
+<div class="kicker">Program 4.28 <span class="muted">· 28 of 54 in this chapter</span></div>
+<h2>Program to make a deep copy of a nested list.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_28.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_28.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+
+<span class="n">list1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">]]</span>
+<span class="n">list2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<span class="n">list2</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">99</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list1:"</span><span class="p">,</span> <span class="n">list1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"list2:"</span><span class="p">,</span> <span class="n">list2</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">list1: [10, 20, [30, 40]]
+list2: [10, 20, [99, 40]]</pre>
+<h3>How it works</h3><p>Now the original list is not affected.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_28.py&quot;, &quot;argv&quot;: [&quot;program_4_28.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-28">program_4_28.py</label>
+<textarea id="ed-p4-28" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">import copy
+
+list1 = [10, 20, [30, 40]]
+list2 = copy.deepcopy(list1)
+list2[2][0] = 99
+print(&quot;list1:&quot;, list1)
+print(&quot;list2:&quot;, list2)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-29">
+<div class="kicker">Program 4.29 <span class="muted">· 29 of 54 in this chapter</span></div>
+<h2>Program to pass a list to a function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_29.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_29.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">show_total</span><span class="p">(</span><span class="n">marks</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">m</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Total marks:"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Average marks:"</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+
+<span class="n">student_marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">67</span><span class="p">]</span>
+<span class="n">show_total</span><span class="p">(</span><span class="n">student_marks</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Total marks: 320
+Average marks: 80.0</pre>
+<h3>How it works</h3><p>When a list is passed to a function, the function receives a reference to the same list, not a copy. Therefore, if the function modifies the list, the change is visible outside the function as well.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_29.py&quot;, &quot;argv&quot;: [&quot;program_4_29.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-29">program_4_29.py</label>
+<textarea id="ed-p4-29" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">def show_total(marks):
+    total = 0
+    for m in marks:
+        total = total + m
+    print(&quot;Total marks:&quot;, total)
+    print(&quot;Average marks:&quot;, total / len(marks))
+
+student_marks = [78, 85, 90, 67]
+show_total(student_marks)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-30">
+<div class="kicker">Program 4.30 <span class="muted">· 30 of 54 in this chapter</span></div>
+<h2>Program to modify a list inside a function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_30.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_30.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">add_bonus</span><span class="p">(</span><span class="n">marks</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">)):</span>
+        <span class="n">marks</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">marks</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="mi">5</span>
+
+<span class="n">student_marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">67</span><span class="p">]</span>
+<span class="n">add_bonus</span><span class="p">(</span><span class="n">student_marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student_marks</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[83, 90, 95, 72]</pre>
+<h3>How it works</h3><p>The parameter marks and the variable student_marks refer to the same list. The function adds 5 to each element, and the changed list is printed after the function returns. If the original list must remain unchanged, a copy such as student_marks.copy() should be passed to the function.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_30.py&quot;, &quot;argv&quot;: [&quot;program_4_30.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-30">program_4_30.py</label>
+<textarea id="ed-p4-30" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">def add_bonus(marks):
+    for i in range(len(marks)):
+        marks[i] = marks[i] + 5
+
+student_marks = [78, 85, 90, 67]
+add_bonus(student_marks)
+print(student_marks)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-31">
+<div class="kicker">Program 4.31 <span class="muted">· 31 of 54 in this chapter</span></div>
+<h2>Program to create tuples in different ways.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_31.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_31.py"><pre class="code"><code><span class="n">t1</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">)</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span>
+<span class="n">t3</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">])</span>
+<span class="n">t4</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="s1">'hello'</span><span class="p">)</span>
+<span class="n">t5</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+<span class="n">t6</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">t7</span> <span class="o">=</span> <span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t5</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">t5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t6</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">t6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t7</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">t7</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">(&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry&#x27;)
+(&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry&#x27;)
+(1, 2, 3, &#x27;apple&#x27;, &#x27;banana&#x27;)
+(&#x27;h&#x27;, &#x27;e&#x27;, &#x27;l&#x27;, &#x27;l&#x27;, &#x27;o&#x27;)
+(1,) &lt;class &#x27;tuple&#x27;&gt;
+1 &lt;class &#x27;int&#x27;&gt;
+() 0</pre>
+<h3>How it works</h3><p>t1 and t2 are the same tuple; the parentheses are optional. tuple(&#x27;hello&#x27;) makes each character a separate element. The trailing comma makes t5 a tuple, whereas t6 is only the integer 1. t7 is an empty tuple of length 0.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_31.py&quot;, &quot;argv&quot;: [&quot;program_4_31.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-31">program_4_31.py</label>
+<textarea id="ed-p4-31" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">t1 = (&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;)
+t2 = &quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;
+t3 = tuple([1, 2, 3, &#x27;apple&#x27;, &#x27;banana&#x27;])
+t4 = tuple(&#x27;hello&#x27;)
+t5 = (1,)
+t6 = (1)
+t7 = ()
+print(t1)
+print(t2)
+print(t3)
+print(t4)
+print(t5, type(t5))
+print(t6, type(t6))
+print(t7, len(t7))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-32">
+<div class="kicker">Program 4.32 <span class="muted">· 32 of 54 in this chapter</span></div>
+<h2>Program to demonstrate tuple packing and unpacking.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_32.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_32.py"><pre class="code"><code><span class="n">student</span> <span class="o">=</span> <span class="s2">"Aman"</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"BCA"</span>        <span class="c1"># packing</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">)</span>
+
+<span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">course</span> <span class="o">=</span> <span class="n">student</span>         <span class="c1"># unpacking</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">age</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">course</span><span class="p">)</span>
+
+<span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">rest</span><span class="p">)</span>
+
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span>                         <span class="c1"># swapping using packing and unpacking</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">(&#x27;Aman&#x27;, 20, &#x27;BCA&#x27;)
+Aman
+20
+BCA
+10 [20, 30, 40]
+9 5</pre>
+<h3>How it works</h3><p>The three values are first packed into the tuple student and then unpacked into three variables. In first, *rest, the first element goes to first and the remaining elements are collected in the list rest. In a, b = b, a, the right side packs the values into a tuple, which is then unpacked into a and b, so the values are swapped.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_32.py&quot;, &quot;argv&quot;: [&quot;program_4_32.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-32">program_4_32.py</label>
+<textarea id="ed-p4-32" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">student = &quot;Aman&quot;, 20, &quot;BCA&quot;        # packing
+print(student)
+
+name, age, course = student         # unpacking
+print(name)
+print(age)
+print(course)
+
+first, *rest = (10, 20, 30, 40)
+print(first, rest)
+
+a, b = 5, 9
+a, b = b, a                         # swapping using packing and unpacking
+print(a, b)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-33">
+<div class="kicker">Program 4.33 <span class="muted">· 33 of 54 in this chapter</span></div>
+<h2>Program to access tuple elements by indexing and slicing.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_33.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_33.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">10
+40
+50
+40
+(20, 30, 40)
+(10, 30, 50)
+(50, 40, 30, 20, 10)</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_33.py&quot;, &quot;argv&quot;: [&quot;program_4_33.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-33">program_4_33.py</label>
+<textarea id="ed-p4-33" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">numbers = (10, 20, 30, 40, 50)
+print(numbers[0])
+print(numbers[3])
+print(numbers[-1])
+print(numbers[-2])
+print(numbers[1:4])
+print(numbers[::2])
+print(numbers[::-1])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-34">
+<div class="kicker">Program 4.34 <span class="muted">· 34 of 54 in this chapter</span></div>
+<h2>Program to concatenate and repeat tuples.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_34.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_34.py"><pre class="code"><code><span class="n">t1</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t1</span> <span class="o">+</span> <span class="n">t2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t1</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="s2">"Hi"</span><span class="p">,)</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">(1, 2, 3, 4, 5)
+(1, 2, 3, 1, 2, 3, 1, 2, 3)
+(&#x27;Hi&#x27;, &#x27;Hi&#x27;)</pre>
+<h3>How it works</h3><p>Here, the tuple (1, 2, 3) is repeated three times. The original tuples t1 and t2 remain unchanged.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_34.py&quot;, &quot;argv&quot;: [&quot;program_4_34.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-34">program_4_34.py</label>
+<textarea id="ed-p4-34" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">t1 = (1, 2, 3)
+t2 = (4, 5)
+print(t1 + t2)
+print(t1 * 3)
+print((&quot;Hi&quot;,) * 2)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-35">
+<div class="kicker">Program 4.35 <span class="muted">· 35 of 54 in this chapter</span></div>
+<h2>Program to test membership in a tuple.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_35.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_35.py"><pre class="code"><code><span class="n">colors</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"red"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">,</span> <span class="s2">"blue"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"green"</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"yellow"</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"yellow"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+False
+True</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_35.py&quot;, &quot;argv&quot;: [&quot;program_4_35.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-35">program_4_35.py</label>
+<textarea id="ed-p4-35" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">colors = (&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;)
+print(&quot;green&quot; in colors)
+print(&quot;yellow&quot; in colors)
+print(&quot;yellow&quot; not in colors)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-36">
+<div class="kicker">Program 4.36 <span class="muted">· 36 of 54 in this chapter</span></div>
+<h2>Program to delete a tuple.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_36.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_36.py"><pre class="code"><code><span class="n">scores</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">scores</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">(10, 20, 30)
+NameError: name &#x27;scores&#x27; is not defined</pre>
+<h3>How it works</h3><p>After deleting, if we try to use the tuple name again, we get an error. This happens because the tuple has been completely deleted from memory. A statement such as del scores[0] is not allowed and raises a TypeError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_36.py&quot;, &quot;argv&quot;: [&quot;program_4_36.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-36">program_4_36.py</label>
+<textarea id="ed-p4-36" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">scores = (10, 20, 30)
+print(scores)
+del scores
+print(scores)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-37">
+<div class="kicker">Program 4.37 <span class="muted">· 37 of 54 in this chapter</span></div>
+<h2>Program to traverse a tuple using a for loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_37.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_37.py"><pre class="code"><code><span class="n">days</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">,</span> <span class="s2">"Thu"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">days</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">day</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Mon
+Tue
+Wed
+Thu</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_37.py&quot;, &quot;argv&quot;: [&quot;program_4_37.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-37">program_4_37.py</label>
+<textarea id="ed-p4-37" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">days = (&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;)
+for day in days:
+    print(day)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-38">
+<div class="kicker">Program 4.38 <span class="muted">· 38 of 54 in this chapter</span></div>
+<h2>Program to traverse a tuple using a while loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_38.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_38.py"><pre class="code"><code><span class="n">days</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">,</span> <span class="s2">"Thu"</span><span class="p">)</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">days</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">days</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">0 Mon
+1 Tue
+2 Wed
+3 Thu</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_38.py&quot;, &quot;argv&quot;: [&quot;program_4_38.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-38">program_4_38.py</label>
+<textarea id="ed-p4-38" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">days = (&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;)
+i = 0
+while i &lt; len(days):
+    print(i, days[i])
+    i = i + 1</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-39">
+<div class="kicker">Program 4.39 <span class="muted">· 39 of 54 in this chapter</span></div>
+<h2>Program to use the tuple methods count() and index().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_39.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_39.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">9</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">3
+0
+2
+1</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_39.py&quot;, &quot;argv&quot;: [&quot;program_4_39.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-39">program_4_39.py</label>
+<textarea id="ed-p4-39" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">numbers = (1, 2, 3, 2, 4, 2)
+print(numbers.count(2))
+print(numbers.count(9))
+print(numbers.index(3))
+print(numbers.index(2))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-40">
+<div class="kicker">Program 4.40 <span class="muted">· 40 of 54 in this chapter</span></div>
+<h2>Program to use tuple built-in functions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_40.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_40.py"><pre class="code"><code><span class="n">marks</span> <span class="o">=</span> <span class="p">(</span><span class="mi">72</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">tuple</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">any</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">all</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">4
+90
+64
+311
+[64, 72, 85, 90]
+(1, 2, 3)
+(&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;)
+True
+False</pre>
+<h3>How it works</h3><p>Notice that the result of sorted() is a list, not a tuple. In any((0, 5, 0)), 5 (non-zero) is considered true, so the result is True. In all((1, 0, 3)), 0 is considered false, so the result is</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_40.py&quot;, &quot;argv&quot;: [&quot;program_4_40.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-40">program_4_40.py</label>
+<textarea id="ed-p4-40" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">marks = (72, 85, 64, 90)
+print(len(marks))
+print(max(marks))
+print(min(marks))
+print(sum(marks))
+print(sorted(marks))
+print(tuple([1, 2, 3]))
+print(tuple(&quot;abc&quot;))
+print(any((0, 5, 0)))
+print(all((1, 0, 3)))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-41">
+<div class="kicker">Program 4.41 <span class="muted">· 41 of 54 in this chapter</span></div>
+<h2>Program to access and traverse a nested tuple.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_41.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_41.py"><pre class="code"><code><span class="n">matrix</span> <span class="o">=</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+          <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+          <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">(4, 5, 6)
+8
+1 2 3 
+4 5 6 
+7 8 9 </pre>
+<h3>How it works</h3><p>matrix[1] gives the second inner tuple, and matrix[2][1] gives the element in row 2, column 1. In the loops, the outer loop goes through each inner tuple (each row), and the inner loop goes through each element inside that row. This method is useful when nested tuples are used to represent matrices, tables, or structured records where data is arranged in rows and columns.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_41.py&quot;, &quot;argv&quot;: [&quot;program_4_41.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-41">program_4_41.py</label>
+<textarea id="ed-p4-41" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">matrix = ((1, 2, 3),
+          (4, 5, 6),
+          (7, 8, 9))
+print(matrix[1])
+print(matrix[2][1])
+for row in matrix:
+    for item in row:
+        print(item, end=&quot; &quot;)
+    print()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-42">
+<div class="kicker">Program 4.42 <span class="muted">· 42 of 54 in this chapter</span></div>
+<h2>Program to change a list stored inside a tuple.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_42.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_42.py"><pre class="code"><code><span class="n">record</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">90</span><span class="p">])</span>
+<span class="n">record</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">78</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+<span class="n">record</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">88</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">(&#x27;Aman&#x27;, [85, 90, 78])
+(&#x27;Aman&#x27;, [88, 90, 78])</pre>
+<h3>How it works</h3><p>• We did not change the tuple; it still contains the same two objects, the string &quot;Aman&quot; and</p><p>the same list.</p><p>• We changed the list inside the tuple, which is allowed because lists are mutable.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_42.py&quot;, &quot;argv&quot;: [&quot;program_4_42.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-42">program_4_42.py</label>
+<textarea id="ed-p4-42" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">record = (&quot;Aman&quot;, [85, 90])
+record[1].append(78)
+print(record)
+record[1][0] = 88
+print(record)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-43">
+<div class="kicker">Program 4.43 <span class="muted">· 43 of 54 in this chapter</span></div>
+<h2>Program to create sets.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_43.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_43.py"><pre class="code"><code><span class="n">odd</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">}</span>
+<span class="n">from_list</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
+<span class="n">from_string</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"aabbc"</span><span class="p">)</span>
+<span class="n">empty</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<span class="n">not_a_set</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">odd</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_list</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">from_string</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">empty</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">empty</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">not_a_set</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">{1, 3, 5, 7}
+{8, 2, 4}
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
+set() &lt;class &#x27;set&#x27;&gt;
+&lt;class &#x27;dict&#x27;&gt;</pre>
+<h3>How it works</h3><p>The list [4, 8, 4, 2, 8] has five elements, but the set made from it keeps only the three unique values. The order in which they are displayed is decided by Python and may not match the order of the list. The string &quot;aabbc&quot; gives the unique letters a, b and c; sorted() is used to display them in a fixed order. The last line shows that {} creates a dictionary.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_43.py&quot;, &quot;argv&quot;: [&quot;program_4_43.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-43">program_4_43.py</label>
+<textarea id="ed-p4-43" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">odd = {1, 3, 5, 7}
+from_list = set([4, 8, 4, 2, 8])
+from_string = set(&quot;aabbc&quot;)
+empty = set()
+not_a_set = {}
+print(odd)
+print(from_list)
+print(sorted(from_string))
+print(empty, type(empty))
+print(type(not_a_set))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-44">
+<div class="kicker">Program 4.44 <span class="muted">· 44 of 54 in this chapter</span></div>
+<h2>Program to remove duplicate values using a set.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_44.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_44.py"><pre class="code"><code><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ludhiana"</span><span class="p">,</span> <span class="s2">"Patiala"</span><span class="p">,</span> <span class="s2">"Ludhiana"</span><span class="p">,</span> <span class="s2">"Amritsar"</span><span class="p">,</span> <span class="s2">"Patiala"</span><span class="p">]</span>
+<span class="n">unique_cities</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">cities</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cities</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">unique_cities</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unique_cities</span><span class="p">))</span>
+<span class="n">roll_numbers</span> <span class="o">=</span> <span class="p">{</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">103</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">roll_numbers</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">5 3
+[&#x27;Amritsar&#x27;, &#x27;Ludhiana&#x27;, &#x27;Patiala&#x27;]
+{101, 102, 103}</pre>
+<h3>How it works</h3><p>The list contains five city names, but only three different cities. Converting the list into a set removes the duplicates. Since a set has no order, sorted() is used when the unique values must be displayed alphabetically. Writing 101 twice in the set literal also keeps only one copy.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_44.py&quot;, &quot;argv&quot;: [&quot;program_4_44.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-44">program_4_44.py</label>
+<textarea id="ed-p4-44" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">cities = [&quot;Ludhiana&quot;, &quot;Patiala&quot;, &quot;Ludhiana&quot;, &quot;Amritsar&quot;, &quot;Patiala&quot;]
+unique_cities = set(cities)
+print(len(cities), len(unique_cities))
+print(sorted(unique_cities))
+roll_numbers = {101, 102, 101, 103}
+print(roll_numbers)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-45">
+<div class="kicker">Program 4.45 <span class="muted">· 45 of 54 in this chapter</span></div>
+<h2>Program to add elements to a set.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_45.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_45.py"><pre class="code"><code><span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"red"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">}</span>
+<span class="n">colors</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"blue"</span><span class="p">)</span>
+<span class="n">colors</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"red"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">colors</span><span class="p">))</span>
+<span class="n">colors</span><span class="o">.</span><span class="n">update</span><span class="p">([</span><span class="s2">"yellow"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">],</span> <span class="p">(</span><span class="s2">"black"</span><span class="p">,))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">colors</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;blue&#x27;, &#x27;green&#x27;, &#x27;red&#x27;]
+[&#x27;black&#x27;, &#x27;blue&#x27;, &#x27;green&#x27;, &#x27;red&#x27;, &#x27;yellow&#x27;]</pre>
+<h3>How it works</h3><p>Adding &quot;red&quot; a second time has no effect. update() adds the elements of a list and a tuple at once; &quot;green&quot; is already present, so only &quot;yellow&quot; and &quot;black&quot; are new.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_45.py&quot;, &quot;argv&quot;: [&quot;program_4_45.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-45">program_4_45.py</label>
+<textarea id="ed-p4-45" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">colors = {&quot;red&quot;, &quot;green&quot;}
+colors.add(&quot;blue&quot;)
+colors.add(&quot;red&quot;)
+print(sorted(colors))
+colors.update([&quot;yellow&quot;, &quot;green&quot;], (&quot;black&quot;,))
+print(sorted(colors))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-46">
+<div class="kicker">Program 4.46 <span class="muted">· 46 of 54 in this chapter</span></div>
+<h2>Program to remove elements from a set.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_46.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_46.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">{</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">}</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="mi">99</span><span class="p">)</span>          <span class="c1"># no error even though 99 is absent</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>
+<span class="n">value</span> <span class="o">=</span> <span class="n">numbers</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[10, 30, 40, 50]
+[10, 40, 50]
+2
+set()</pre>
+<h3>How it works</h3><p>remove(20) deletes 20, and discard(30) deletes 30. discard(99) does nothing because 99 is not in the set; remove(99) would have stopped the program with a KeyError. pop() removes one element, which cannot be predicted, so only the remaining count is printed. clear() empties the set.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_46.py&quot;, &quot;argv&quot;: [&quot;program_4_46.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-46">program_4_46.py</label>
+<textarea id="ed-p4-46" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">numbers = {10, 20, 30, 40, 50}
+numbers.remove(20)
+print(sorted(numbers))
+numbers.discard(30)
+numbers.discard(99)          # no error even though 99 is absent
+print(sorted(numbers))
+value = numbers.pop()
+print(len(numbers))
+numbers.clear()
+print(numbers)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-47">
+<div class="kicker">Program 4.47 <span class="muted">· 47 of 54 in this chapter</span></div>
+<h2>Program to traverse a set.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_47.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_47.py"><pre class="code"><code><span class="n">subjects</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"DBMS"</span><span class="p">,</span> <span class="s2">"Networks"</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">subjects</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">DBMS
+Networks
+Python</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_47.py&quot;, &quot;argv&quot;: [&quot;program_4_47.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-47">program_4_47.py</label>
+<textarea id="ed-p4-47" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">subjects = {&quot;Python&quot;, &quot;DBMS&quot;, &quot;Networks&quot;}
+for sub in sorted(subjects):
+    print(sub)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-48">
+<div class="kicker">Program 4.48 <span class="muted">· 48 of 54 in this chapter</span></div>
+<h2>Program to test membership in a set.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_48.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_48.py"><pre class="code"><code><span class="n">present</span> <span class="o">=</span> <span class="p">{</span><span class="mi">101</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="mi">108</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">104</span> <span class="ow">in</span> <span class="n">present</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">102</span> <span class="ow">in</span> <span class="n">present</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">102</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">present</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+False
+True</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_48.py&quot;, &quot;argv&quot;: [&quot;program_4_48.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-48">program_4_48.py</label>
+<textarea id="ed-p4-48" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">present = {101, 104, 105, 108}
+print(104 in present)
+print(102 in present)
+print(102 not in present)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-49">
+<div class="kicker">Program 4.49 <span class="muted">· 49 of 54 in this chapter</span></div>
+<h2>Program to perform set operations.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_49.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_49.py"><pre class="code"><code><span class="n">A</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>
+<span class="n">B</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Union:"</span><span class="p">,</span> <span class="n">A</span> <span class="o">|</span> <span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Intersection:"</span><span class="p">,</span> <span class="n">A</span> <span class="o">&amp;</span> <span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A - B:"</span><span class="p">,</span> <span class="n">A</span> <span class="o">-</span> <span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"B - A:"</span><span class="p">,</span> <span class="n">B</span> <span class="o">-</span> <span class="n">A</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Symmetric Difference:"</span><span class="p">,</span> <span class="n">A</span> <span class="o">^</span> <span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span> <span class="o">|</span> <span class="n">B</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Union: {1, 2, 3, 4, 5, 6}
+Intersection: {3, 4}
+A - B: {1, 2}
+B - A: {5, 6}
+Symmetric Difference: {1, 2, 5, 6}
+True</pre>
+<h3>How it works</h3><p>The methods accept any iterable as the argument, while the operators require both operands to be sets. For example, A.union([7, 8]) works, but A | [7, 8] raises a TypeError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_49.py&quot;, &quot;argv&quot;: [&quot;program_4_49.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-49">program_4_49.py</label>
+<textarea id="ed-p4-49" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">A = {1, 2, 3, 4}
+B = {3, 4, 5, 6}
+print(&quot;Union:&quot;, A | B)
+print(&quot;Intersection:&quot;, A &amp; B)
+print(&quot;A - B:&quot;, A - B)
+print(&quot;B - A:&quot;, B - A)
+print(&quot;Symmetric Difference:&quot;, A ^ B)
+print(A.union(B) == A | B)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-50">
+<div class="kicker">Program 4.50 <span class="muted">· 50 of 54 in this chapter</span></div>
+<h2>Program to compare the students enrolled in two courses.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_50.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_50.py"><pre class="code"><code><span class="n">python_course</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"Karan"</span><span class="p">,</span> <span class="s2">"Simran"</span><span class="p">}</span>
+<span class="n">web_course</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"Simran"</span><span class="p">,</span> <span class="s2">"Harpreet"</span><span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Enrolled in both:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">python_course</span> <span class="o">&amp;</span> <span class="n">web_course</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Only Python:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">python_course</span> <span class="o">-</span> <span class="n">web_course</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"All students:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">python_course</span> <span class="o">|</span> <span class="n">web_course</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Exactly one course:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">python_course</span> <span class="o">^</span> <span class="n">web_course</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Enrolled in both: [&#x27;Riya&#x27;, &#x27;Simran&#x27;]
+Only Python: [&#x27;Aman&#x27;, &#x27;Karan&#x27;]
+All students: [&#x27;Aman&#x27;, &#x27;Harpreet&#x27;, &#x27;Karan&#x27;, &#x27;Riya&#x27;, &#x27;Simran&#x27;]
+Exactly one course: [&#x27;Aman&#x27;, &#x27;Harpreet&#x27;, &#x27;Karan&#x27;]</pre>
+<h3>How it works</h3><p>The intersection gives the students who joined both courses, the difference gives those who joined only the Python course, the union gives every student once, and the symmetric difference gives those who joined exactly one course. sorted() is used only to display the names in alphabetical order.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_50.py&quot;, &quot;argv&quot;: [&quot;program_4_50.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-50">program_4_50.py</label>
+<textarea id="ed-p4-50" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">python_course = {&quot;Aman&quot;, &quot;Riya&quot;, &quot;Karan&quot;, &quot;Simran&quot;}
+web_course = {&quot;Riya&quot;, &quot;Simran&quot;, &quot;Harpreet&quot;}
+
+print(&quot;Enrolled in both:&quot;, sorted(python_course &amp; web_course))
+print(&quot;Only Python:&quot;, sorted(python_course - web_course))
+print(&quot;All students:&quot;, sorted(python_course | web_course))
+print(&quot;Exactly one course:&quot;, sorted(python_course ^ web_course))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-51">
+<div class="kicker">Program 4.51 <span class="muted">· 51 of 54 in this chapter</span></div>
+<h2>Program to use the subset, superset and disjoint methods.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_51.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_51.py"><pre class="code"><code><span class="n">A</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">}</span>
+<span class="n">B</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">}</span>
+<span class="n">C</span> <span class="o">=</span> <span class="p">{</span><span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">A</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">issuperset</span><span class="p">(</span><span class="n">B</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">isdisjoint</span><span class="p">(</span><span class="n">C</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">B</span> <span class="o">&lt;=</span> <span class="n">A</span><span class="p">,</span> <span class="n">A</span> <span class="o">&gt;=</span> <span class="n">B</span><span class="p">)</span>
+<span class="n">A</span><span class="o">.</span><span class="n">intersection_update</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+True
+True
+True True
+{1, 2}</pre>
+<h3>How it works</h3><p>Every element of B is in A, so B is a subset of A and A is a superset of B. A and C have no common element, so they are disjoint. The operators &lt;= and &gt;= give the same results as issubset() and issuperset(). intersection_update() keeps in A only the elements common to A and {1, 2, 9}.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_51.py&quot;, &quot;argv&quot;: [&quot;program_4_51.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-51">program_4_51.py</label>
+<textarea id="ed-p4-51" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">A = {1, 2, 3, 4, 5}
+B = {2, 3}
+C = {8, 9}
+print(B.issubset(A))
+print(A.issuperset(B))
+print(A.isdisjoint(C))
+print(B &lt;= A, A &gt;= B)
+A.intersection_update({1, 2, 9})
+print(A)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-52">
+<div class="kicker">Program 4.52 <span class="muted">· 52 of 54 in this chapter</span></div>
+<h2>Program to use built-in functions with a set.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_52.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_52.py"><pre class="code"><code><span class="n">scores</span> <span class="o">=</span> <span class="p">{</span><span class="mi">45</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="mi">60</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">scores</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">4
+92 45
+275
+[45, 60, 78, 92]
+[92, 78, 60, 45]</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_52.py&quot;, &quot;argv&quot;: [&quot;program_4_52.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-52">program_4_52.py</label>
+<textarea id="ed-p4-52" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">scores = {45, 78, 92, 60}
+print(len(scores))
+print(max(scores), min(scores))
+print(sum(scores))
+print(sorted(scores))
+print(sorted(scores, reverse=True))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-53">
+<div class="kicker">Program 4.53 <span class="muted">· 53 of 54 in this chapter</span></div>
+<h2>Program to use a frozenset.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_53.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_53.py"><pre class="code"><code><span class="n">vowels</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="s2">"aeiou"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">vowels</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"e"</span> <span class="ow">in</span> <span class="n">vowels</span><span class="p">)</span>
+<span class="n">others</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="s2">"aeb"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">vowels</span> <span class="o">&amp;</span> <span class="n">others</span><span class="p">))</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="p">{</span><span class="nb">frozenset</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">}),</span> <span class="nb">frozenset</span><span class="p">({</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">})}</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">))</span>
+<span class="n">vowels</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;a&#x27;, &#x27;e&#x27;, &#x27;i&#x27;, &#x27;o&#x27;, &#x27;u&#x27;]
+True
+[&#x27;a&#x27;, &#x27;e&#x27;]
+2
+AttributeError: &#x27;frozenset&#x27; object has no attribute &#x27;add&#x27;</pre>
+<h3>How it works</h3><p>The frozenset vowels supports membership testing and intersection like an ordinary set. Two frozensets are stored as elements of the set groups, which would not be possible with ordinary sets. The last statement tries to add an element, and Python reports an AttributeError because a frozenset cannot be changed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_53.py&quot;, &quot;argv&quot;: [&quot;program_4_53.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-53">program_4_53.py</label>
+<textarea id="ed-p4-53" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">vowels = frozenset(&quot;aeiou&quot;)
+print(sorted(vowels))
+print(&quot;e&quot; in vowels)
+others = frozenset(&quot;aeb&quot;)
+print(sorted(vowels &amp; others))
+groups = {frozenset({1, 2}), frozenset({3, 4})}
+print(len(groups))
+vowels.add(&quot;y&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p4-54">
+<div class="kicker">Program 4.54 <span class="muted">· 54 of 54 in this chapter</span></div>
+<h2>Program to use a list, a tuple and a set for the same attendance data.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_4_54.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_4_54.py"><pre class="code"><code><span class="n">entries</span> <span class="o">=</span> <span class="p">[</span><span class="mi">104</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">108</span><span class="p">,</span> <span class="mi">101</span><span class="p">]</span>        <span class="c1"># list: every swipe in order</span>
+<span class="n">first_entry</span> <span class="o">=</span> <span class="p">(</span><span class="mi">104</span><span class="p">,</span> <span class="s2">"09:05"</span><span class="p">)</span>               <span class="c1"># tuple: a fixed record</span>
+<span class="n">present</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span>                     <span class="c1"># set: unique students present</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Swipes recorded:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First entry:"</span><span class="p">,</span> <span class="n">first_entry</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Students present:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">present</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is 108 present?"</span><span class="p">,</span> <span class="mi">108</span> <span class="ow">in</span> <span class="n">present</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Swipes recorded: 5
+First entry: (104, &#x27;09:05&#x27;)
+Students present: [101, 104, 108]
+Is 108 present? True</pre>
+<h3>How it works</h3><p>The list keeps every swipe of an ID card in the order of arrival, including repeated swipes. The tuple stores one fixed record that should not change. The set keeps each student only once and answers the membership question directly.</p><p>FLASHBACK</p><p>• A list is an ordered, mutable collection written in square brackets that allows duplicates</p><p>and elements of different types.</p><p>• List elements are accessed with positive and negative indexes, and a part of a list is</p><p>extracted with slicing.</p><p>• append(), insert() and extend() add elements; remove(), pop(), del and clear()</p><p>remove them.</p><p>• A list is traversed with a for loop, a while loop with an index, or enumerate().</p><p>• index(), count(), sort(), reverse() and copy() are further list methods; len(), max(),</p><p>min(), sum(), sorted(), any() and all() are common built-in functions.</p><p>• A nested list stores rows and columns and is accessed with two indexes.</p><p>• Assignment creates only a reference; copy() and slicing create shallow copies;</p><p>copy.deepcopy() creates a fully independent copy.</p><p>• A list passed to a function is shared, so changes made inside the function affect the</p><p>original list.</p><p>• A tuple is an ordered, immutable collection written in parentheses; a singleton tuple</p><p>needs a trailing comma.</p><p>• Packing stores several values in a tuple, and unpacking assigns its elements to separate</p><p>variables.</p><p>• Tuples support indexing, slicing, concatenation, repetition and membership testing, and</p><p>have only the methods count() and index().</p><p>• A tuple cannot be changed, but a mutable object stored inside it can be changed.</p><p>• A set is an unordered, mutable collection of unique, immutable elements; an empty set is</p><p>created with set().</p><p>• add() and update() add elements; remove(), discard(), pop() and clear() remove them.</p><p>• Union (|), intersection (&amp;), difference (-) and symmetric difference (^) combine sets.</p><p>• A frozenset is an immutable set that can be used as a dictionary key or as an element of</p><p>another set.</p><p>• Lists suit changing ordered data, tuples suit fixed data, and sets suit unique values and</p><p>fast membership tests.</p><p>GLOSSARY</p><p>• List: A built-in, ordered, mutable collection of items written in square brackets.</p><p>• Mutable: A property of an object whose contents can be changed after creation.</p><p>• Heterogeneous: Containing elements of different data types.</p><p>• Dynamic Size: The ability of a collection to grow or shrink as elements are added or</p><p>removed.</p><p>• Index: The position number of an element in a list or tuple.</p><p>• Negative Indexing: Accessing elements from the end, starting with -1 for the last</p><p>element.</p><p>• Slicing: Extracting a portion of a list or tuple using start, stop and step values.</p><p>• append(): A list method that adds a single element to the end of a list.</p><p>• insert(): A list method that adds an element at a specific index position.</p><p>• extend(): A list method that adds multiple elements from an iterable to the end of a list.</p><p>• remove(): A method that deletes the first occurrence of a specified value.</p><p>• pop(): A method that removes and returns an element.</p><p>• del Statement: A statement used to delete an element, a slice or an entire variable.</p><p>• clear(): A method that removes all elements from a collection.</p><p>• List Traversal: Accessing each element of a list one by one using loops.</p><p>• enumerate(): A built-in function that gives the index and value of each element during</p><p>traversal.</p><p>• sort(): A list method that arranges the elements of the list itself in order.</p><p>• sorted(): A built-in function that returns a new sorted list without changing the original</p><p>collection.</p><p>• Nested List: A list that contains another list as one of its elements.</p><p>• Reference Copy: A situation in which two variables refer to the same list in memory.</p><p>• Shallow Copy: A new outer collection whose nested objects are still shared with the</p><p>original.</p><p>• Deep Copy: A copy in which the collection and all nested elements are completely</p><p>independent.</p><p>• Tuple: An ordered collection of elements that cannot be changed after creation.</p><p>• Immutable: A property of an object whose contents cannot be changed after creation.</p><p>• Singleton Tuple: A tuple with only one element, written with a trailing comma.</p><p>• Tuple Packing: Storing multiple values into a tuple in one statement.</p><p>• Tuple Unpacking: Assigning the elements of a tuple to separate variables in one</p><p>statement.</p><p>• Concatenation: Joining two sequences with the + operator to form a new sequence.</p><p>• Repetition: Repeating the elements of a sequence with the * operator.</p><p>• Nested Tuple: A tuple that contains other tuples inside it.</p><p>• Set: An unordered, mutable collection of unique, immutable elements.</p><p>• Hashable: A property of an immutable object that allows it to be stored in a set or used</p><p>as a dictionary key.</p><p>• add(): A set method that adds a single element.</p><p>• discard(): A set method that removes an element if present, without raising an error.</p><p>• Union: A set operation that gives all elements present in either set.</p><p>• Intersection: A set operation that gives the elements common to both sets.</p><p>• Difference: A set operation that gives the elements of the first set that are not in the</p><p>second.</p><p>• Symmetric Difference: A set operation that gives the elements present in either set but</p><p>not in both.</p><p>• Subset: A set all of whose elements are present in another set.</p><p>• Superset: A set that contains all the elements of another set.</p><p>• Disjoint Sets: Sets that have no element in common.</p><p>• frozenset: An immutable version of a set.</p><p>QUESTIONS</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_4_54.py&quot;, &quot;argv&quot;: [&quot;program_4_54.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p4-54">program_4_54.py</label>
+<textarea id="ed-p4-54" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">entries = [104, 101, 104, 108, 101]        # list: every swipe in order
+first_entry = (104, &quot;09:05&quot;)               # tuple: a fixed record
+present = set(entries)                     # set: unique students present
+
+print(&quot;Swipes recorded:&quot;, len(entries))
+print(&quot;First entry:&quot;, first_entry)
+print(&quot;Students present:&quot;, sorted(present))
+print(&quot;Is 108 present?&quot;, 108 in present)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Using append() to add several items.</b> marks.append([4, 5]) adds one nested list. Use extend([4, 5]) to add each item.</li><li><b>Writing (5) for a one-element tuple.</b> (5) is just the integer 5. A singleton tuple needs a comma: (5,).</li><li><b>Copying a list with =.</b> list2 = list1 makes two names for one list. Use list1.copy(), list(list1) or a slice; use copy.deepcopy() for nested lists.</li><li><b>Storing the result of sort().</b> sorted_list = marks.sort() stores None. sort() changes the list in place; sorted() returns a new list.</li><li><b>Creating an empty set with {}.</b> {} is an empty dictionary. Use set() for an empty set.</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. What is the difference between a list and a tuple?</summary><p>A list is mutable and written with []; a tuple is immutable and written with ().</p></details><details class="qa"><summary>Q2. Differentiate remove(), pop() and del.</summary><p>remove() deletes by value, pop() deletes by index and returns the item, del deletes by index or slice or the whole list.</p></details><details class="qa"><summary>Q3. What is a shallow copy?</summary><p>A copy of the outer list only; nested objects are still shared with the original.</p></details><details class="qa"><summary>Q4. Why can a set not contain a list?</summary><p>Set elements must be hashable (immutable); a list is mutable.</p></details><details class="qa"><summary>Q5. What is symmetric difference?</summary><p>Elements that are in either set but not in both, written a ^ b or a.symmetric_difference(b).</p></details><details class="qa"><summary>Q6. What is a frozenset?</summary><p>An immutable set; it cannot be changed after creation and can be used as a dictionary key.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch03.html">&larr; Chapter 3: Strings</a><a class="pn nx" href="ch05.html">Chapter 5: Dictionaries &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

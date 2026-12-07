@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8: Modules, Packages and pip | Python Practicals</title>
+<meta name="description" content="Chapter 8 programs of Programming with Python: Modules, Packages and pip.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 8 of 11</div>
+<h1>Modules, Packages and pip</h1>
+<p class="lead">import, from-import and aliases, module namespaces and __name__, the module search path, writing your own modules, the math/random/datetime/os/sys modules, packages and pip.</p>
+<p class="stats"><b>17</b> programs &middot; <b>17</b> run in your browser</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p8-1"><span class="n">8.1</span> import a module using the import statement</a></li><li><a href="#p8-2"><span class="n">8.2</span> import names using the from-import statement</a></li><li><a href="#p8-3"><span class="n">8.3</span> use aliasing with import</a></li><li><a href="#p8-4"><span class="n">8.4</span> examine module namespaces using dir()</a></li><li><a href="#p8-5"><span class="n">8.5</span> import the module greetings and use its function</a></li><li><a href="#p8-6"><span class="n">8.6</span> display and modify the module search path</a></li><li><a href="#p8-7"><span class="n">8.7</span> use the user-defined module college_utils</a></li><li><a href="#p8-8"><span class="n">8.8</span> use selected names of the module with from-import and an alias</a></li><li><a href="#p8-9"><span class="n">8.9</span> use the math module</a></li><li><a href="#p8-10"><span class="n">8.10</span> use the random module</a></li><li><a href="#p8-11"><span class="n">8.11</span> produce repeatable random values using seed()</a></li><li><a href="#p8-12"><span class="n">8.12</span> display the current date and time using the datetime module</a></li><li><a href="#p8-13"><span class="n">8.13</span> calculate with dates using the datetime module</a></li><li><a href="#p8-14"><span class="n">8.14</span> work with files and folders using the os module</a></li><li><a href="#p8-15"><span class="n">8.15</span> use the sys module</a></li><li><a href="#p8-16"><span class="n">8.16</span> import and use the package college</a></li><li><a href="#p8-17"><span class="n">8.17</span> check pip from within Python</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5. Programs that import <code>greetings</code>, <code>college_utils</code> or the <code>college</code> package need those files in the same folder; they are included as extra tabs.</p>
+</section>
+<article class="prog" id="p8-1">
+<div class="kicker">Program 8.1 <span class="muted">· 1 of 17 in this chapter</span></div>
+<h2>Program to import a module using the import statement.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_1.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">25</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">5.0
+3.141592653589793
+120</pre>
+<h3>How it works</h3><p>Here, we imported the math module and used it to find the square root of 25, display the value of π, and find the factorial of 5. Each name is written with the prefix math., which shows clearly that it belongs to the math module.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_1.py&quot;, &quot;argv&quot;: [&quot;program_8_1.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-1">program_8_1.py</label>
+<textarea id="ed-p8-1" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">import math
+
+print(math.sqrt(25))
+print(math.pi)
+print(math.factorial(5))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-2">
+<div class="kicker">Program 8.2 <span class="muted">· 2 of 17 in this chapter</span></div>
+<h2>Program to import names using the from-import statement.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_2.py"><pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span><span class="p">,</span> <span class="n">pi</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">49</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pi</span><span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">floor</span><span class="p">(</span><span class="mf">7.8</span><span class="p">),</span> <span class="n">ceil</span><span class="p">(</span><span class="mf">7.2</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">7.0
+3.141592653589793
+7 8</pre>
+<h3>How it works</h3><p>After from math import sqrt, pi, the names sqrt and pi are used directly. The statement from math import * makes all the names of math, such as floor() and ceil(), available directly. The name math itself is not defined by from-import, so writing math.sqrt(49) in this program would raise a NameError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_2.py&quot;, &quot;argv&quot;: [&quot;program_8_2.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-2">program_8_2.py</label>
+<textarea id="ed-p8-2" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">from math import sqrt, pi
+
+print(sqrt(49))
+print(pi)
+
+from math import *
+print(floor(7.8), ceil(7.2))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-3">
+<div class="kicker">Program 8.3 <span class="muted">· 3 of 17 in this chapter</span></div>
+<h2>Program to use aliasing with import.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_3.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">m</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span> <span class="k">as</span> <span class="n">dt</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">64</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dt</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">8.0
+32.0
+2025-08-15</pre>
+<h3>How it works</h3><p>The module math is imported with the alias m, so its functions are written as m.sqrt() and m.pow(). The class date of the datetime module is imported with the alias dt, which is then used to create a date. After aliasing with import math as m, the original name math is not defined in the program.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_3.py&quot;, &quot;argv&quot;: [&quot;program_8_3.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-3">program_8_3.py</label>
+<textarea id="ed-p8-3" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">import math as m
+from datetime import date as dt
+
+print(m.sqrt(64))
+print(m.pow(2, 5))
+print(dt(2025, 8, 15))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-4">
+<div class="kicker">Program 8.4 <span class="muted">· 4 of 17 in this chapter</span></div>
+<h2>Program to examine module namespaces using dir().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_4.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_4.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="nb">dir</span><span class="p">(</span><span class="n">math</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sqrt"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">,</span> <span class="s2">"pi"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"fl"</span><span class="p">)])</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"my own sqrt"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True True
+[&#x27;floor&#x27;]
+my own sqrt
+4.0</pre>
+<h3>How it works</h3><p>dir(math) returns a list of the names in the namespace of math, which includes sqrt and pi. The program then defines its own function named sqrt(). Since this function belongs to the program&#x27;s namespace and math.sqrt() belongs to the namespace of math, both can be used without any clash.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_4.py&quot;, &quot;argv&quot;: [&quot;program_8_4.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-4">program_8_4.py</label>
+<textarea id="ed-p8-4" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">import math
+
+names = dir(math)
+print(&quot;sqrt&quot; in names, &quot;pi&quot; in names)
+print([n for n in names if n.startswith(&quot;fl&quot;)])
+
+def sqrt(x):
+    return &quot;my own sqrt&quot;
+
+print(sqrt(16))
+print(math.sqrt(16))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-5">
+<div class="kicker">Program 8.5 <span class="muted">· 5 of 17 in this chapter</span></div>
+<h2>Program to import the module greetings and use its function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses your own module</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_5.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">greetings.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_5.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">greetings</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">greetings</span><span class="o">.</span><span class="n">welcome</span><span class="p">(</span><span class="s2">"Riya"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"__name__ of this program is"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name of the imported module is"</span><span class="p">,</span> <span class="n">greetings</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span></code></pre></div><div class="pane" data-k="1" hidden data-name="greetings.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">welcome</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"Welcome, "</span> <span class="o">+</span> <span class="n">name</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"__name__ in greetings.py is"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing:"</span><span class="p">,</span> <span class="n">welcome</span><span class="p">(</span><span class="s2">"Aman"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">__name__ in greetings.py is greetings
+Welcome, Riya
+__name__ of this program is __main__
+Name of the imported module is greetings</pre>
+<h3>How it works</h3><p>When the program imports greetings, the statements of greetings.py are executed once. Inside it, __name__ is now &quot;greetings&quot;, so the first line shows this value and the test code under if __name__ == &quot;__main__&quot;: is not executed. The program itself is the file being run directly, so its own __name__ is &quot;__main__&quot;.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_5.py&quot;, &quot;argv&quot;: [&quot;program_8_5.py&quot;], &quot;files&quot;: {&quot;greetings.py&quot;: {&quot;t&quot;: &quot;def welcome(name):\n    return \&quot;Welcome, \&quot; + name\n\nprint(\&quot;__name__ in greetings.py is\&quot;, __name__)\n\nif __name__ == \&quot;__main__\&quot;:\n    print(\&quot;Testing:\&quot;, welcome(\&quot;Aman\&quot;))\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-5">program_8_5.py</label>
+<textarea id="ed-p8-5" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">import greetings
+
+print(greetings.welcome(&quot;Riya&quot;))
+print(&quot;__name__ of this program is&quot;, __name__)
+print(&quot;Name of the imported module is&quot;, greetings.__name__)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-6">
+<div class="kicker">Program 8.6 <span class="muted">· 6 of 17 in this chapter</span></div>
+<h2>Program to display and modify the module search path.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_6.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_6.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">for</span> <span class="n">folder</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"C:</span><span class="se">\\</span><span class="s2">PythonPrograms</span><span class="se">\\</span><span class="s2">mymodules"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Added:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">C:\PythonPrograms
+C:\Users\Student\AppData\Local\Python\pythoncore-3.14-64\python314.zip
+C:\Users\Student\AppData\Local\Python\pythoncore-3.14-64\DLLs
+C:\Users\Student\AppData\Local\Python\pythoncore-3.14-64\Lib
+C:\Users\Student\AppData\Local\Python\pythoncore-3.14-64
+C:\Users\Student\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages
+Added: C:\PythonPrograms\mymodules</pre><p class="vary"><b>Note:</b> The list of folders depends on where Python is installed on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>The first directory is the folder from which the program was run, followed by the standard library directories and the site-packages directory. The directories shown depend on the operating system, the Python version and the folder in which Python is installed, so the output differs from one computer to another. After append(), the new folder appears at the end of the list and is searched last.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_6.py&quot;, &quot;argv&quot;: [&quot;program_8_6.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-6">program_8_6.py</label>
+<textarea id="ed-p8-6" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">import sys
+
+for folder in sys.path:
+    print(folder)
+
+sys.path.append(&quot;C:\\PythonPrograms\\mymodules&quot;)
+print(&quot;Added:&quot;, sys.path[-1])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-7">
+<div class="kicker">Program 8.7 <span class="muted">· 7 of 17 in this chapter</span></div>
+<h2>Program to use the user-defined module college_utils.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses your own module</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_7.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">college_utils.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_7.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">college_utils</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="mi">412</span>
+<span class="n">percent</span> <span class="o">=</span> <span class="n">college_utils</span><span class="o">.</span><span class="n">percentage</span><span class="p">(</span><span class="n">marks</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage:"</span><span class="p">,</span> <span class="n">percent</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Grade:"</span><span class="p">,</span> <span class="n">college_utils</span><span class="o">.</span><span class="n">grade</span><span class="p">(</span><span class="n">percent</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pass marks:"</span><span class="p">,</span> <span class="n">college_utils</span><span class="o">.</span><span class="n">PASS_MARKS</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total fee:"</span><span class="p">,</span> <span class="n">college_utils</span><span class="o">.</span><span class="n">total_fee</span><span class="p">(</span><span class="mi">45000</span><span class="p">,</span> <span class="n">hostel</span><span class="o">=</span><span class="mi">30000</span><span class="p">))</span></code></pre></div><div class="pane" data-k="1" hidden data-name="college_utils.py"><pre class="code"><code><span class="sd">"""Utility functions for college calculations."""</span>
+
+<span class="n">PASS_MARKS</span> <span class="o">=</span> <span class="mi">40</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">percentage</span><span class="p">(</span><span class="n">obtained</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the percentage of marks."""</span>
+    <span class="k">return</span> <span class="n">obtained</span> <span class="o">/</span> <span class="n">maximum</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">grade</span><span class="p">(</span><span class="n">percent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the grade for a percentage."""</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"A"</span>
+    <span class="k">elif</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"B"</span>
+    <span class="k">elif</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="n">PASS_MARKS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"C"</span>
+    <span class="k">return</span> <span class="s2">"F"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">total_fee</span><span class="p">(</span><span class="n">tuition</span><span class="p">,</span> <span class="n">hostel</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the total fee of a student."""</span>
+    <span class="k">return</span> <span class="n">tuition</span> <span class="o">+</span> <span class="n">hostel</span> <span class="o">+</span> <span class="n">transport</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing college_utils:"</span><span class="p">,</span> <span class="n">grade</span><span class="p">(</span><span class="n">percentage</span><span class="p">(</span><span class="mi">450</span><span class="p">,</span> <span class="mi">600</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Percentage: 82.39999999999999
+Grade: A
+Pass marks: 40
+Total fee: 75000</pre>
+<h3>How it works</h3><p>The program imports college_utils and uses its functions and its constant PASS_MARKS through the module name. The test line inside college_utils.py is not executed, because the module&#x27;s __name__ is &quot;college_utils&quot; when it is imported. The percentage 82.39999999999999 instead of 82.4 is due to the small rounding error of floating-point arithmetic.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_7.py&quot;, &quot;argv&quot;: [&quot;program_8_7.py&quot;], &quot;files&quot;: {&quot;college_utils.py&quot;: {&quot;t&quot;: &quot;\&quot;\&quot;\&quot;Utility functions for college calculations.\&quot;\&quot;\&quot;\n\nPASS_MARKS = 40\n\ndef percentage(obtained, maximum):\n    \&quot;\&quot;\&quot;Return the percentage of marks.\&quot;\&quot;\&quot;\n    return obtained / maximum * 100\n\ndef grade(percent):\n    \&quot;\&quot;\&quot;Return the grade for a percentage.\&quot;\&quot;\&quot;\n    if percent &gt;= 75:\n        return \&quot;A\&quot;\n    elif percent &gt;= 60:\n        return \&quot;B\&quot;\n    elif percent &gt;= PASS_MARKS:\n        return \&quot;C\&quot;\n    return \&quot;F\&quot;\n\ndef total_fee(tuition, hostel=0, transport=0):\n    \&quot;\&quot;\&quot;Return the total fee of a student.\&quot;\&quot;\&quot;\n    return tuition + hostel + transport\n\nif __name__ == \&quot;__main__\&quot;:\n    print(\&quot;Testing college_utils:\&quot;, grade(percentage(450, 600)))\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-7">program_8_7.py</label>
+<textarea id="ed-p8-7" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">import college_utils
+
+marks = 412
+percent = college_utils.percentage(marks, 500)
+print(&quot;Percentage:&quot;, percent)
+print(&quot;Grade:&quot;, college_utils.grade(percent))
+print(&quot;Pass marks:&quot;, college_utils.PASS_MARKS)
+print(&quot;Total fee:&quot;, college_utils.total_fee(45000, hostel=30000))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-8">
+<div class="kicker">Program 8.8 <span class="muted">· 8 of 17 in this chapter</span></div>
+<h2>Program to use selected names of the module with from-import and an alias.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses your own module</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_8.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">college_utils.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_8.py"><pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">college_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">grade</span><span class="p">,</span> <span class="n">total_fee</span> <span class="k">as</span> <span class="n">fee</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">college_utils</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cu</span>
+
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">82</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">30</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">grade</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fee:"</span><span class="p">,</span> <span class="n">fee</span><span class="p">(</span><span class="mi">40000</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="mi">8000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cu</span><span class="o">.</span><span class="n">grade</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span></code></pre></div><div class="pane" data-k="1" hidden data-name="college_utils.py"><pre class="code"><code><span class="sd">"""Utility functions for college calculations."""</span>
+
+<span class="n">PASS_MARKS</span> <span class="o">=</span> <span class="mi">40</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">percentage</span><span class="p">(</span><span class="n">obtained</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the percentage of marks."""</span>
+    <span class="k">return</span> <span class="n">obtained</span> <span class="o">/</span> <span class="n">maximum</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">grade</span><span class="p">(</span><span class="n">percent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the grade for a percentage."""</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"A"</span>
+    <span class="k">elif</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"B"</span>
+    <span class="k">elif</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="n">PASS_MARKS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"C"</span>
+    <span class="k">return</span> <span class="s2">"F"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">total_fee</span><span class="p">(</span><span class="n">tuition</span><span class="p">,</span> <span class="n">hostel</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the total fee of a student."""</span>
+    <span class="k">return</span> <span class="n">tuition</span> <span class="o">+</span> <span class="n">hostel</span> <span class="o">+</span> <span class="n">transport</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing college_utils:"</span><span class="p">,</span> <span class="n">grade</span><span class="p">(</span><span class="n">percentage</span><span class="p">(</span><span class="mi">450</span><span class="p">,</span> <span class="mi">600</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">82 A
+64 B
+45 C
+30 F
+Fee: 48000
+Return the grade for a percentage.</pre>
+<h3>How it works</h3><p>grade() is imported directly, and total_fee() is imported under the alias fee. The module is also imported under the alias cu. The docstring of a function in the module can be read through its __doc__ attribute, which helps other programmers understand how to use the module.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_8.py&quot;, &quot;argv&quot;: [&quot;program_8_8.py&quot;], &quot;files&quot;: {&quot;college_utils.py&quot;: {&quot;t&quot;: &quot;\&quot;\&quot;\&quot;Utility functions for college calculations.\&quot;\&quot;\&quot;\n\nPASS_MARKS = 40\n\ndef percentage(obtained, maximum):\n    \&quot;\&quot;\&quot;Return the percentage of marks.\&quot;\&quot;\&quot;\n    return obtained / maximum * 100\n\ndef grade(percent):\n    \&quot;\&quot;\&quot;Return the grade for a percentage.\&quot;\&quot;\&quot;\n    if percent &gt;= 75:\n        return \&quot;A\&quot;\n    elif percent &gt;= 60:\n        return \&quot;B\&quot;\n    elif percent &gt;= PASS_MARKS:\n        return \&quot;C\&quot;\n    return \&quot;F\&quot;\n\ndef total_fee(tuition, hostel=0, transport=0):\n    \&quot;\&quot;\&quot;Return the total fee of a student.\&quot;\&quot;\&quot;\n    return tuition + hostel + transport\n\nif __name__ == \&quot;__main__\&quot;:\n    print(\&quot;Testing college_utils:\&quot;, grade(percentage(450, 600)))\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-8">program_8_8.py</label>
+<textarea id="ed-p8-8" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">from college_utils import grade, total_fee as fee
+import college_utils as cu
+
+for p in [82, 64, 45, 30]:
+    print(p, grade(p))
+print(&quot;Fee:&quot;, fee(40000, transport=8000))
+print(cu.grade.__doc__)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-9">
+<div class="kicker">Program 8.9 <span class="muted">· 9 of 17 in this chapter</span></div>
+<h2>Program to use the math module.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_9.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">radius</span> <span class="o">=</span> <span class="mi">7</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Area of circle:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Square root of 144:"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">144</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ceil and floor of 4.3:"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mf">4.3</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">4.3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial of 6:"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"GCD of 36 and 60:"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="mi">36</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sin(30 degrees):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">30</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Area of circle: 153.94
+Square root of 144: 12.0
+Ceil and floor of 4.3: 5 4
+Factorial of 6: 720
+GCD of 36 and 60: 12
+sin(30 degrees): 0.5</pre>
+<h3>How it works</h3><p>The area of a circle of radius 7 is π × 7², which is rounded to two decimal places. The trigonometric functions expect the angle in radians, so math.radians(30) converts 30 degrees before math.sin() is applied.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_9.py&quot;, &quot;argv&quot;: [&quot;program_8_9.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-9">program_8_9.py</label>
+<textarea id="ed-p8-9" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">import math
+
+radius = 7
+print(&quot;Area of circle:&quot;, round(math.pi * radius ** 2, 2))
+print(&quot;Square root of 144:&quot;, math.sqrt(144))
+print(&quot;Ceil and floor of 4.3:&quot;, math.ceil(4.3), math.floor(4.3))
+print(&quot;Factorial of 6:&quot;, math.factorial(6))
+print(&quot;GCD of 36 and 60:&quot;, math.gcd(36, 60))
+print(&quot;sin(30 degrees):&quot;, round(math.sin(math.radians(30)), 2))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-10">
+<div class="kicker">Program 8.10 <span class="muted">· 10 of 17 in this chapter</span></div>
+<h2>Program to use the random module.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_10.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Random float:"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dice roll:"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Even number:"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">colours</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"red"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">,</span> <span class="s2">"blue"</span><span class="p">,</span> <span class="s2">"yellow"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Random colour:"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">colours</span><span class="p">))</span>
+<span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">colours</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shuffled:"</span><span class="p">,</span> <span class="n">colours</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Two winners:"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">([</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"Karan"</span><span class="p">,</span> <span class="s2">"Simran"</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Random float: 0.6394267984578837
+Dice roll: 4
+Even number: 58
+Random colour: blue
+Shuffled: [&#x27;yellow&#x27;, &#x27;red&#x27;, &#x27;blue&#x27;, &#x27;green&#x27;]
+Two winners: [&#x27;Simran&#x27;, &#x27;Aman&#x27;]</pre><p class="vary"><b>Note:</b> Random values change on every run. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Each function produces a different value every time the program is run, so the output on another computer, or in another run, will differ from the output shown. shuffle() changes the list itself and returns None, so the list is printed separately. sample() selects two different names.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_10.py&quot;, &quot;argv&quot;: [&quot;program_8_10.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-10">program_8_10.py</label>
+<textarea id="ed-p8-10" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">import random
+
+print(&quot;Random float:&quot;, random.random())
+print(&quot;Dice roll:&quot;, random.randint(1, 6))
+print(&quot;Even number:&quot;, random.randrange(0, 101, 2))
+colours = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;yellow&quot;]
+print(&quot;Random colour:&quot;, random.choice(colours))
+random.shuffle(colours)
+print(&quot;Shuffled:&quot;, colours)
+print(&quot;Two winners:&quot;, random.sample([&quot;Aman&quot;, &quot;Riya&quot;, &quot;Karan&quot;, &quot;Simran&quot;], 2))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-11">
+<div class="kicker">Program 8.11 <span class="muted">· 11 of 17 in this chapter</span></div>
+<h2>Program to produce repeatable random values using seed().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_11.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">second</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">first</span> <span class="o">==</span> <span class="n">second</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[80, 33, 95]
+[80, 33, 95]
+True</pre>
+<h3>How it works</h3><p>After the generator is started with the same seed value 5, it produces exactly the same sequence of numbers, so the two lists are equal.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_11.py&quot;, &quot;argv&quot;: [&quot;program_8_11.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-11">program_8_11.py</label>
+<textarea id="ed-p8-11" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">import random
+
+random.seed(5)
+first = [random.randint(1, 100) for _ in range(3)]
+random.seed(5)
+second = [random.randint(1, 100) for _ in range(3)]
+print(first)
+print(second)
+print(first == second)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-12">
+<div class="kicker">Program 8.12 <span class="muted">· 12 of 17 in this chapter</span></div>
+<h2>Program to display the current date and time using the datetime module.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_12.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_12.py"><pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">datetime</span>
+
+<span class="n">today</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+<span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Today's date:"</span><span class="p">,</span> <span class="n">today</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Current date and time:"</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Year:"</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="s2">"Month:"</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="s2">"Day:"</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Formatted:"</span><span class="p">,</span> <span class="n">now</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"</span><span class="si">%d</span><span class="s2">-%m-%Y %H:%M"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Today&#x27;s date: 2026-11-30
+Current date and time: 2026-11-30 10:45:12.537281
+Year: 2026 Month: 11 Day: 30
+Formatted: 30-11-2026 10:45</pre><p class="vary"><b>Note:</b> The program shows the date and time at the moment you run it. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>date.today() gives the current date and datetime.now() gives the current date and time, including microseconds. The output depends on the day and time at which the program is run. The attributes year, month and day give the parts of a date, and strftime() displays the date and time in the Indian day-month-year form.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_12.py&quot;, &quot;argv&quot;: [&quot;program_8_12.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-12">program_8_12.py</label>
+<textarea id="ed-p8-12" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">from datetime import date, datetime
+
+today = date.today()
+now = datetime.now()
+print(&quot;Today&#x27;s date:&quot;, today)
+print(&quot;Current date and time:&quot;, now)
+print(&quot;Year:&quot;, today.year, &quot;Month:&quot;, today.month, &quot;Day:&quot;, today.day)
+print(&quot;Formatted:&quot;, now.strftime(&quot;%d-%m-%Y %H:%M&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-13">
+<div class="kicker">Program 8.13 <span class="muted">· 13 of 17 in this chapter</span></div>
+<h2>Program to calculate with dates using the datetime module.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_13.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_13.py"><pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="n">exam_date</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+<span class="n">admission</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="n">exam_date</span> <span class="o">-</span> <span class="n">admission</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Days from admission to exam:"</span><span class="p">,</span> <span class="n">gap</span><span class="o">.</span><span class="n">days</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Admission day:"</span><span class="p">,</span> <span class="n">admission</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%A, </span><span class="si">%d</span><span class="s2"> %B %Y"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fee due date:"</span><span class="p">,</span> <span class="n">admission</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Days from admission to exam: 122
+Admission day: Friday, 15 August 2025
+Fee due date: 2025-09-14</pre>
+<h3>How it works</h3><p>Subtracting two dates gives a timedelta object, whose days attribute is the number of days between them. strftime() shows the weekday and month names. Adding a timedelta of 30 days to a date gives the date 30 days later, and Python automatically moves into the next month.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_13.py&quot;, &quot;argv&quot;: [&quot;program_8_13.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-13">program_8_13.py</label>
+<textarea id="ed-p8-13" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">from datetime import date, timedelta
+
+exam_date = date(2025, 12, 15)
+admission = date(2025, 8, 15)
+gap = exam_date - admission
+print(&quot;Days from admission to exam:&quot;, gap.days)
+print(&quot;Admission day:&quot;, admission.strftime(&quot;%A, %d %B %Y&quot;))
+print(&quot;Fee due date:&quot;, admission + timedelta(days=30))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-14">
+<div class="kicker">Program 8.14 <span class="muted">· 14 of 17 in this chapter</span></div>
+<h2>Program to work with files and folders using the os module.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_14.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Current directory:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>
+<span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">)</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">,</span> <span class="s2">"marks.txt"</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Aman 85"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contents of reports:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File exists:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Size in bytes:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+<span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">,</span> <span class="s2">"result.txt"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After renaming:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">))</span>
+<span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">,</span> <span class="s2">"result.txt"</span><span class="p">))</span>
+<span class="n">os</span><span class="o">.</span><span class="n">rmdir</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Folder exists:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Current directory: C:\PythonPrograms
+Contents of reports: [&#x27;marks.txt&#x27;]
+File exists: True
+Size in bytes: 7
+After renaming: [&#x27;result.txt&#x27;]
+Folder exists: False</pre><p class="vary"><b>Note:</b> The current directory depends on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>The program creates a folder named reports, writes a small file inside it, and uses os.listdir(), os.path.exists() and os.path.getsize() to examine it. The file contains the</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_14.py&quot;, &quot;argv&quot;: [&quot;program_8_14.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-14">program_8_14.py</label>
+<textarea id="ed-p8-14" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">import os
+
+print(&quot;Current directory:&quot;, os.getcwd())
+os.mkdir(&quot;reports&quot;)
+path = os.path.join(&quot;reports&quot;, &quot;marks.txt&quot;)
+f = open(path, &quot;w&quot;)
+f.write(&quot;Aman 85&quot;)
+f.close()
+print(&quot;Contents of reports:&quot;, os.listdir(&quot;reports&quot;))
+print(&quot;File exists:&quot;, os.path.exists(path))
+print(&quot;Size in bytes:&quot;, os.path.getsize(path))
+os.rename(path, os.path.join(&quot;reports&quot;, &quot;result.txt&quot;))
+print(&quot;After renaming:&quot;, os.listdir(&quot;reports&quot;))
+os.remove(os.path.join(&quot;reports&quot;, &quot;result.txt&quot;))
+os.rmdir(&quot;reports&quot;)
+print(&quot;Folder exists:&quot;, os.path.exists(&quot;reports&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-15">
+<div class="kicker">Program 8.15 <span class="muted">· 15 of 17 in this chapter</span></div>
+<h2>Program to use the sys module.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">fees.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="fees.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python version:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="o">.</span><span class="n">major</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="o">.</span><span class="n">minor</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Platform:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Program name:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Arguments:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Usage: python fees.py &lt;name&gt; &lt;amount&gt;"</span><span class="p">)</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
+
+<span class="n">name</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"has paid"</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<p class="outnote">When the program is saved as fees.py and run with the command python fees.py Aman 45000:</p><pre class="term">Python version: 3 14
+Platform: win32
+Program name: fees.py
+Arguments: [&#x27;Aman&#x27;, &#x27;45000&#x27;]
+Aman has paid 45000</pre><p class="vary"><b>Note:</b> The version and platform depend on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>sys.argv contains the name of the program followed by the two words typed after it on the command line. The second argument is a string, so it is converted with int(). If the program is run without arguments, the list sys.argv[1:] is empty, the usage message is printed, and sys.exit() ends the program at once. The version and platform shown depend on the computer.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;fees.py&quot;, &quot;argv&quot;: [&quot;fees.py&quot;, &quot;Aman&quot;, &quot;45000&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-15">fees.py</label>
+<textarea id="ed-p8-15" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">import sys
+
+print(&quot;Python version:&quot;, sys.version_info.major, sys.version_info.minor)
+print(&quot;Platform:&quot;, sys.platform)
+print(&quot;Program name:&quot;, sys.argv[0])
+print(&quot;Arguments:&quot;, sys.argv[1:])
+
+if len(sys.argv) &lt; 3:
+    print(&quot;Usage: python fees.py &lt;name&gt; &lt;amount&gt;&quot;)
+    sys.exit()
+
+name = sys.argv[1]
+amount = int(sys.argv[2])
+print(name, &quot;has paid&quot;, amount)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-16">
+<div class="kicker">Program 8.16 <span class="muted">· 16 of 17 in this chapter</span></div>
+<h2>Program to import and use the package college.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses your own module</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_16.py</button><button type="button" role="tab" class="tab" data-k="1" aria-selected="false">college/__init__.py</button><button type="button" role="tab" class="tab" data-k="2" aria-selected="false">college/admission.py</button><button type="button" role="tab" class="tab" data-k="3" aria-selected="false">college/exams/__init__.py</button><button type="button" role="tab" class="tab" data-k="4" aria-selected="false">college/exams/results.py</button><button type="button" role="tab" class="tab" data-k="5" aria-selected="false">college/fees.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_16.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">college.admission</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">college</span><span class="w"> </span><span class="kn">import</span> <span class="n">fees</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">college.exams.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">result</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">college.exams.results</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">res</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">college</span><span class="o">.</span><span class="n">COLLEGE_NAME</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">college</span><span class="o">.</span><span class="n">admission</span><span class="o">.</span><span class="n">admit</span><span class="p">(</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="s2">"BCA"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fee:"</span><span class="p">,</span> <span class="n">fees</span><span class="o">.</span><span class="n">total_fee</span><span class="p">(</span><span class="mi">45000</span><span class="p">,</span> <span class="n">hostel</span><span class="o">=</span><span class="mi">30000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fine:"</span><span class="p">,</span> <span class="n">fees</span><span class="o">.</span><span class="n">late_fine</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Result:"</span><span class="p">,</span> <span class="n">result</span><span class="p">(</span><span class="mi">56</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Result:"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="mi">32</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fee through package:"</span><span class="p">,</span> <span class="n">college</span><span class="o">.</span><span class="n">total_fee</span><span class="p">(</span><span class="mi">40000</span><span class="p">))</span></code></pre></div><div class="pane" data-k="1" hidden data-name="__init__.py"><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Package college initialized"</span><span class="p">)</span>
+<span class="n">COLLEGE_NAME</span> <span class="o">=</span> <span class="s2">"Government College, Patiala"</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.fees</span><span class="w"> </span><span class="kn">import</span> <span class="n">total_fee</span></code></pre></div><div class="pane" data-k="2" hidden data-name="admission.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">admit</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">course</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">" admitted to "</span> <span class="o">+</span> <span class="n">course</span></code></pre></div><div class="pane" data-k="3" hidden data-name="__init__.py"><pre class="code"><code><span class="c1"># This file marks exams as a sub-package</span></code></pre></div><div class="pane" data-k="4" hidden data-name="results.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="n">marks</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"Pass"</span> <span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span> <span class="k">else</span> <span class="s2">"Fail"</span></code></pre></div><div class="pane" data-k="5" hidden data-name="fees.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">total_fee</span><span class="p">(</span><span class="n">tuition</span><span class="p">,</span> <span class="n">hostel</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">tuition</span> <span class="o">+</span> <span class="n">hostel</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">late_fine</span><span class="p">(</span><span class="n">days</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">days</span> <span class="o">*</span> <span class="mi">50</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Package college initialized
+Government College, Patiala
+Aman admitted to BCA
+Fee: 75000
+Fine: 200
+Result: Pass
+Result: Fail
+Fee through package: 40000</pre>
+<h3>How it works</h3><p>When college.admission is imported, Python first runs college/__init__.py, which prints the initialization message and defines COLLEGE_NAME. The message appears only once, although the package is used in four import statements, because a package is initialized only once in a program. The four import statements show the different ways of reaching a module of a package or sub-package. The last line uses total_fee() directly from the package, because __init__.py imported it.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_16.py&quot;, &quot;argv&quot;: [&quot;program_8_16.py&quot;], &quot;files&quot;: {&quot;college/fees.py&quot;: {&quot;t&quot;: &quot;def total_fee(tuition, hostel=0):\n    return tuition + hostel\n\ndef late_fine(days):\n    return days * 50\n&quot;}, &quot;college/__init__.py&quot;: {&quot;t&quot;: &quot;print(\&quot;Package college initialized\&quot;)\nCOLLEGE_NAME = \&quot;Government College, Patiala\&quot;\nfrom .fees import total_fee\n&quot;}, &quot;college/admission.py&quot;: {&quot;t&quot;: &quot;def admit(name, course):\n    return name + \&quot; admitted to \&quot; + course\n&quot;}, &quot;college/exams/__init__.py&quot;: {&quot;t&quot;: &quot;# This file marks exams as a sub-package\n&quot;}, &quot;college/exams/results.py&quot;: {&quot;t&quot;: &quot;def result(marks):\n    return \&quot;Pass\&quot; if marks &gt;= 40 else \&quot;Fail\&quot;\n&quot;}}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-16">program_8_16.py</label>
+<textarea id="ed-p8-16" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">import college.admission
+from college import fees
+from college.exams.results import result
+import college.exams.results as res
+
+print(college.COLLEGE_NAME)
+print(college.admission.admit(&quot;Aman&quot;, &quot;BCA&quot;))
+print(&quot;Fee:&quot;, fees.total_fee(45000, hostel=30000))
+print(&quot;Fine:&quot;, fees.late_fine(4))
+print(&quot;Result:&quot;, result(56))
+print(&quot;Result:&quot;, res.result(32))
+print(&quot;Fee through package:&quot;, college.total_fee(40000))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p8-17">
+<div class="kicker">Program 8.17 <span class="muted">· 17 of 17 in this chapter</span></div>
+<h2>Program to check pip from within Python.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_8_17.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_8_17.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
+
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"pip"</span><span class="p">,</span> <span class="s2">"math"</span><span class="p">,</span> <span class="s2">"requests"</span><span class="p">]:</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"available:"</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">pip available: True
+math available: True
+requests available: False</pre><p class="vary"><b>Note:</b> The result for requests depends on whether that package is installed on your computer. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>importlib.util.find_spec() returns information about a module if Python can find it, and None otherwise. pip and math are available with a normal installation of Python. The third-party package requests is shown as not available because it has not yet been installed; after it is installed with pip, the program prints True for it. The result depends on the packages installed on the computer.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_8_17.py&quot;, &quot;argv&quot;: [&quot;program_8_17.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p8-17">program_8_17.py</label>
+<textarea id="ed-p8-17" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">import importlib.util
+
+for name in [&quot;pip&quot;, &quot;math&quot;, &quot;requests&quot;]:
+    found = importlib.util.find_spec(name) is not None
+    print(name, &quot;available:&quot;, found)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Naming your file after a module.</b> A file called random.py or math.py hides the real module, so import random loads your file.</li><li><b>Running the program from a different folder.</b> Your own module must be in the same folder as the program, or in a folder listed in sys.path.</li><li><b>Forgetting __init__.py.</b> Add __init__.py to each package folder so the import works the same way everywhere.</li><li><b>Overusing from module import *.</b> It brings in many names and can silently replace your own functions.</li><li><b>Running pip inside the Python shell.</b> pip is a command for the terminal: python -m pip install requests, not at the &gt;&gt;&gt; prompt.</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. What is a module?</summary><p>A .py file containing definitions that can be imported and reused in other programs.</p></details><details class="qa"><summary>Q2. What is the value of __name__ when a file is run directly?</summary><p>&#x27;__main__&#x27;. When the file is imported, __name__ is the module name.</p></details><details class="qa"><summary>Q3. What is sys.path?</summary><p>The list of folders Python searches, in order, to find a module being imported.</p></details><details class="qa"><summary>Q4. What is a package?</summary><p>A folder of modules, usually with an __init__.py file, that can contain sub-packages.</p></details><details class="qa"><summary>Q5. Why use random.seed()?</summary><p>To make the sequence of random numbers repeatable, which helps in testing.</p></details><details class="qa"><summary>Q6. What is PyPI?</summary><p>The Python Package Index, the online repository from which pip downloads packages.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch07.html">&larr; Chapter 7: Functions, Generators and Recursion</a><a class="pn nx" href="ch09.html">Chapter 9: File Handling and Data Serialization &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

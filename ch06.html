@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: Control Structures and Comprehensions | Python Practicals</title>
+<meta name="description" content="Chapter 6 programs of Programming with Python: Control Structures and Comprehensions.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 6 of 11</div>
+<h1>Control Structures and Comprehensions</h1>
+<p class="lead">Decisions with if, if-else and if-elif-else, loops with while and for, range(), nested loops, pass/break/continue, the loop else clause, comprehensions and generator expressions.</p>
+<p class="stats"><b>38</b> programs &middot; <b>38</b> run in your browser</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p6-1"><span class="n">6.1</span> show sequential flow</a></li><li><a href="#p6-2"><span class="n">6.2</span> show the effect of indentation on program flow</a></li><li><a href="#p6-3"><span class="n">6.3</span> implement the if statement</a></li><li><a href="#p6-4"><span class="n">6.4</span> find which number is greater among two numbers by using the if-else statement</a></li><li><a href="#p6-5"><span class="n">6.5</span> check whether a person is a minor or a major</a></li><li><a href="#p6-6"><span class="n">6.6</span> compute the division based on the marks input by the user</a></li><li><a href="#p6-7"><span class="n">6.7</span> find the biggest number among three numbers</a></li><li><a href="#p6-8"><span class="n">6.8</span> decide the admission of a candidate using a nested if</a></li><li><a href="#p6-9"><span class="n">6.9</span> find the bigger number using a conditional expression</a></li><li><a href="#p6-10"><span class="n">6.10</span> check whether a number is even or odd using a conditional expression</a></li><li><a href="#p6-11"><span class="n">6.11</span> print the first ten natural numbers</a></li><li><a href="#p6-12"><span class="n">6.12</span> print the table of a number input by the user</a></li><li><a href="#p6-13"><span class="n">6.13</span> find the sum of the digits of a number</a></li><li><a href="#p6-14"><span class="n">6.14</span> iterate over a given string using a for loop</a></li><li><a href="#p6-15"><span class="n">6.15</span> print the sum of list elements</a></li><li><a href="#p6-16"><span class="n">6.16</span> iterate over a tuple and a dictionary</a></li><li><a href="#p6-17"><span class="n">6.17</span> show indentation in a for loop</a></li><li><a href="#p6-18"><span class="n">6.18</span> show selection in a loop (using if inside a for loop)</a></li><li><a href="#p6-19"><span class="n">6.19</span> print numbers in sequence using range()</a></li><li><a href="#p6-20"><span class="n">6.20</span> print even numbers and a countdown using range()</a></li><li><a href="#p6-21"><span class="n">6.21</span> find the factorial of a number using range()</a></li><li><a href="#p6-22"><span class="n">6.22</span> demonstrate a nested while loop</a></li><li><a href="#p6-23"><span class="n">6.23</span> print a multiplication grid using nested for loops</a></li><li><a href="#p6-24"><span class="n">6.24</span> print a right-angled triangle pattern of stars</a></li><li><a href="#p6-25"><span class="n">6.25</span> use the pass statement</a></li><li><a href="#p6-26"><span class="n">6.26</span> use break with a while loop</a></li><li><a href="#p6-27"><span class="n">6.27</span> search for a number in a list using break</a></li><li><a href="#p6-28"><span class="n">6.28</span> use continue with a while loop</a></li><li><a href="#p6-29"><span class="n">6.29</span> use continue with a for loop</a></li><li><a href="#p6-30"><span class="n">6.30</span> print the numbers from 1 to 5 using the while-else loop</a></li><li><a href="#p6-31"><span class="n">6.31</span> display each character of a string using the for-else loop</a></li><li><a href="#p6-32"><span class="n">6.32</span> check whether a number is prime using the for-else loop</a></li><li><a href="#p6-33"><span class="n">6.33</span> create lists using list comprehensions</a></li><li><a href="#p6-34"><span class="n">6.34</span> use conditions in list comprehensions</a></li><li><a href="#p6-35"><span class="n">6.35</span> use nested comprehensions</a></li><li><a href="#p6-36"><span class="n">6.36</span> use set and dictionary comprehensions</a></li><li><a href="#p6-37"><span class="n">6.37</span> show lazy evaluation in a generator expression</a></li><li><a href="#p6-38"><span class="n">6.38</span> compare the memory used by a list comprehension and a generator expression</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5.</p>
+</section>
+<article class="prog" id="p6-1">
+<div class="kicker">Program 6.1 <span class="muted">· 1 of 38 in this chapter</span></div>
+<h2>Program to show sequential flow.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_1.py"><pre class="code"><code><span class="c1"># Program to show sequential flow</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 1: Starting the program"</span><span class="p">)</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">"Priya"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 2: Hello"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 3: Your age is"</span><span class="p">,</span> <span class="n">age</span><span class="p">)</span>
+<span class="n">year_of_birth</span> <span class="o">=</span> <span class="mi">2025</span> <span class="o">-</span> <span class="n">age</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 4: You were born in"</span><span class="p">,</span> <span class="n">year_of_birth</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 5: Program ended"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Step 1: Starting the program
+Step 2: Hello Priya
+Step 3: Your age is 25
+Step 4: You were born in 2000
+Step 5: Program ended</pre>
+<h3>How it works</h3><p>• Python runs each line one by one, from top to bottom.</p><p>• No line is skipped, and no line is repeated.</p><p>• Each instruction is executed only once; this is the sequential flow.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_1.py&quot;, &quot;argv&quot;: [&quot;program_6_1.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-1">program_6_1.py</label>
+<textarea id="ed-p6-1" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10"># Program to show sequential flow
+print(&quot;Step 1: Starting the program&quot;)
+name = &quot;Priya&quot;
+print(&quot;Step 2: Hello&quot;, name)
+age = 25
+print(&quot;Step 3: Your age is&quot;, age)
+year_of_birth = 2025 - age
+print(&quot;Step 4: You were born in&quot;, year_of_birth)
+print(&quot;Step 5: Program ended&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-2">
+<div class="kicker">Program 6.2 <span class="muted">· 2 of 38 in this chapter</span></div>
+<h2>Program to show the effect of indentation on program flow.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_2.py"><pre class="code"><code><span class="n">marks</span> <span class="o">=</span> <span class="mi">35</span>
+<span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Result: Pass"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Well done"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks checked"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Marks checked</pre>
+<h3>How it works</h3><p>The two indented print() statements form the block of the if statement. Since marks &gt;= 40 is false, the whole block is skipped. The last print() is not indented, so it is outside the block and is always executed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_2.py&quot;, &quot;argv&quot;: [&quot;program_6_2.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-2">program_6_2.py</label>
+<textarea id="ed-p6-2" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">marks = 35
+if marks &gt;= 40:
+    print(&quot;Result: Pass&quot;)
+    print(&quot;Well done&quot;)
+print(&quot;Marks checked&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-3">
+<div class="kicker">Program 6.3 <span class="muted">· 3 of 38 in this chapter</span></div>
+<h2>Program to implement the if statement.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_3.py"><pre class="code"><code><span class="n">age</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="k">if</span> <span class="n">age</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"You are eligible to vote."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Thank you"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">You are eligible to vote.
+Thank you</pre>
+<h3>How it works</h3><p>The condition age &gt;= 18 is true for 20, so the indented statement is executed. &quot;Thank you&quot; is outside the if block and is printed in every case. If age were 15, only &quot;Thank you&quot; would be printed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_3.py&quot;, &quot;argv&quot;: [&quot;program_6_3.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-3">program_6_3.py</label>
+<textarea id="ed-p6-3" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">age = 20
+if age &gt;= 18:
+    print(&quot;You are eligible to vote.&quot;)
+print(&quot;Thank you&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-4">
+<div class="kicker">Program 6.4 <span class="muted">· 4 of 38 in this chapter</span></div>
+<h2>Program to find which number is greater among two numbers by using the if-else statement.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses input()</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_4.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_4.py"><pre class="code"><code><span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter first number: "</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter second number: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="s2">"is greater"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="s2">"is greater"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<p class="outnote">Test data typed by the user: <code>45</code>, <code>72</code></p><pre class="term">Enter first number: 45
+Enter second number: 72
+72 is greater</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_4.py&quot;, &quot;argv&quot;: [&quot;program_6_4.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-4">program_6_4.py</label>
+<textarea id="ed-p6-4" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">a = int(input(&quot;Enter first number: &quot;))
+b = int(input(&quot;Enter second number: &quot;))
+if a &gt; b:
+    print(a, &quot;is greater&quot;)
+else:
+    print(b, &quot;is greater&quot;)</textarea>
+<label class="lbl" for="in-p6-4">Input (one value per line)</label><textarea id="in-p6-4" class="inbox" rows="2" spellcheck="false">45
+72</textarea>
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-5">
+<div class="kicker">Program 6.5 <span class="muted">· 5 of 38 in this chapter</span></div>
+<h2>Program to check whether a person is a minor or a major.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses input()</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_5.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_5.py"><pre class="code"><code><span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your age: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">age</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"You are a major."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"You are a minor."</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<p class="outnote">Test data typed by the user: <code>16</code></p><pre class="term">Enter your age: 16
+You are a minor.</pre>
+<h3>How it works</h3><p>The condition age &gt;= 18 is false for 16, so the else block is executed and the message for a minor is displayed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_5.py&quot;, &quot;argv&quot;: [&quot;program_6_5.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-5">program_6_5.py</label>
+<textarea id="ed-p6-5" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">age = int(input(&quot;Enter your age: &quot;))
+if age &gt;= 18:
+    print(&quot;You are a major.&quot;)
+else:
+    print(&quot;You are a minor.&quot;)</textarea>
+<label class="lbl" for="in-p6-5">Input (one value per line)</label><textarea id="in-p6-5" class="inbox" rows="2" spellcheck="false">16</textarea>
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-6">
+<div class="kicker">Program 6.6 <span class="muted">· 6 of 38 in this chapter</span></div>
+<h2>Program to compute the division based on the marks input by the user.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses input()</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_6.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_6.py"><pre class="code"><code><span class="n">marks</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your percentage: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"First Division"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Second Division"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Third Division"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Fail"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<p class="outnote">Test data typed by the user: <code>54.5</code></p><pre class="term">Enter your percentage: 54.5
+Second Division</pre>
+<h3>How it works</h3><p>The first condition, marks &gt;= 60, is false for 54.5, so the next condition, marks &gt;= 50, is checked. It is true, so &quot;Second Division&quot; is printed and the remaining conditions are not checked. Because the conditions are checked in order, the second condition does not need to test marks &lt; 60.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_6.py&quot;, &quot;argv&quot;: [&quot;program_6_6.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-6">program_6_6.py</label>
+<textarea id="ed-p6-6" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">marks = float(input(&quot;Enter your percentage: &quot;))
+if marks &gt;= 60:
+    print(&quot;First Division&quot;)
+elif marks &gt;= 50:
+    print(&quot;Second Division&quot;)
+elif marks &gt;= 40:
+    print(&quot;Third Division&quot;)
+else:
+    print(&quot;Fail&quot;)</textarea>
+<label class="lbl" for="in-p6-6">Input (one value per line)</label><textarea id="in-p6-6" class="inbox" rows="2" spellcheck="false">54.5</textarea>
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-7">
+<div class="kicker">Program 6.7 <span class="muted">· 7 of 38 in this chapter</span></div>
+<h2>Program to find the biggest number among three numbers.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses input()</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_7.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_7.py"><pre class="code"><code><span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter first number: "</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter second number: "</span><span class="p">))</span>
+<span class="n">c</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter third number: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">c</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="s2">"is the biggest"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"is the biggest"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="o">&gt;</span> <span class="n">c</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="s2">"is the biggest"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"is the biggest"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<p class="outnote">Test data typed by the user: <code>34</code>, <code>87</code>, <code>56</code></p><pre class="term">Enter first number: 34
+Enter second number: 87
+Enter third number: 56
+87 is the biggest</pre>
+<h3>How it works</h3><p>The outer condition a &gt; b is false (34 is not greater than 87), so control goes to the outer else block. There, the inner condition b &gt; c is true (87 &gt; 56), so 87 is printed as the biggest number.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_7.py&quot;, &quot;argv&quot;: [&quot;program_6_7.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-7">program_6_7.py</label>
+<textarea id="ed-p6-7" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">a = int(input(&quot;Enter first number: &quot;))
+b = int(input(&quot;Enter second number: &quot;))
+c = int(input(&quot;Enter third number: &quot;))
+if a &gt; b:
+    if a &gt; c:
+        print(a, &quot;is the biggest&quot;)
+    else:
+        print(c, &quot;is the biggest&quot;)
+else:
+    if b &gt; c:
+        print(b, &quot;is the biggest&quot;)
+    else:
+        print(c, &quot;is the biggest&quot;)</textarea>
+<label class="lbl" for="in-p6-7">Input (one value per line)</label><textarea id="in-p6-7" class="inbox" rows="3" spellcheck="false">34
+87
+56</textarea>
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-8">
+<div class="kicker">Program 6.8 <span class="muted">· 8 of 38 in this chapter</span></div>
+<h2>Program to decide the admission of a candidate using a nested if.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_8.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_8.py"><pre class="code"><code><span class="n">marks</span> <span class="o">=</span> <span class="mi">72</span>
+<span class="n">entrance_cleared</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">entrance_cleared</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Admission granted"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Clear the entrance test first"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Not eligible"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Clear the entrance test first</pre>
+<h3>How it works</h3><p>The outer condition checks the marks, and the inner condition is examined only when the marks are 60 or more. Since 72 is enough but entrance_cleared is False, the inner else block is executed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_8.py&quot;, &quot;argv&quot;: [&quot;program_6_8.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-8">program_6_8.py</label>
+<textarea id="ed-p6-8" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">marks = 72
+entrance_cleared = False
+if marks &gt;= 60:
+    if entrance_cleared:
+        print(&quot;Admission granted&quot;)
+    else:
+        print(&quot;Clear the entrance test first&quot;)
+else:
+    print(&quot;Not eligible&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-9">
+<div class="kicker">Program 6.9 <span class="muted">· 9 of 38 in this chapter</span></div>
+<h2>Program to find the bigger number using a conditional expression.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_9.py"><pre class="code"><code><span class="n">a</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="n">bigger</span> <span class="o">=</span> <span class="n">a</span> <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span> <span class="k">else</span> <span class="n">b</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bigger number is"</span><span class="p">,</span> <span class="n">bigger</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Bigger number is 40</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_9.py&quot;, &quot;argv&quot;: [&quot;program_6_9.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-9">program_6_9.py</label>
+<textarea id="ed-p6-9" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">a = 25
+b = 40
+bigger = a if a &gt; b else b
+print(&quot;Bigger number is&quot;, bigger)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-10">
+<div class="kicker">Program 6.10 <span class="muted">· 10 of 38 in this chapter</span></div>
+<h2>Program to check whether a number is even or odd using a conditional expression.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses input()</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_10.py"><pre class="code"><code><span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a number: "</span><span class="p">))</span>
+<span class="n">result</span> <span class="o">=</span> <span class="s2">"Even"</span> <span class="k">if</span> <span class="n">num</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"Odd"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<p class="outnote">Test data typed by the user: <code>17</code></p><pre class="term">Enter a number: 17
+17 is Odd</pre>
+<h3>How it works</h3><p>17 % 2 is 1, so the condition num % 2 == 0 is false and the conditional expression gives the value after else, which is &quot;Odd&quot;. The same decision written as an if-else statement would need four lines.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_10.py&quot;, &quot;argv&quot;: [&quot;program_6_10.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-10">program_6_10.py</label>
+<textarea id="ed-p6-10" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">num = int(input(&quot;Enter a number: &quot;))
+result = &quot;Even&quot; if num % 2 == 0 else &quot;Odd&quot;
+print(num, &quot;is&quot;, result)</textarea>
+<label class="lbl" for="in-p6-10">Input (one value per line)</label><textarea id="in-p6-10" class="inbox" rows="2" spellcheck="false">17</textarea>
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-11">
+<div class="kicker">Program 6.11 <span class="muted">· 11 of 38 in this chapter</span></div>
+<h2>Program to print the first ten natural numbers.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_11.py"><pre class="code"><code><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Loop finished"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1 2 3 4 5 6 7 8 9 10 
+Loop finished</pre>
+<h3>How it works</h3><p>i starts at 1. Each time the condition i &lt;= 10 is true, the value of i is printed and increased by 1. When i becomes 11, the condition becomes false and the loop ends.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_11.py&quot;, &quot;argv&quot;: [&quot;program_6_11.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-11">program_6_11.py</label>
+<textarea id="ed-p6-11" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">i = 1
+while i &lt;= 10:
+    print(i, end=&quot; &quot;)
+    i = i + 1
+print()
+print(&quot;Loop finished&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-12">
+<div class="kicker">Program 6.12 <span class="muted">· 12 of 38 in this chapter</span></div>
+<h2>Program to print the table of a number input by the user.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span><span class="chip ">Uses input()</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_12.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_12.py"><pre class="code"><code><span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a number: "</span><span class="p">))</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">num</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<p class="outnote">Test data typed by the user: <code>7</code></p><pre class="term">Enter a number: 7
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_12.py&quot;, &quot;argv&quot;: [&quot;program_6_12.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-12">program_6_12.py</label>
+<textarea id="ed-p6-12" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">num = int(input(&quot;Enter a number: &quot;))
+i = 1
+while i &lt;= 10:
+    print(num, &quot;x&quot;, i, &quot;=&quot;, num * i)
+    i = i + 1</textarea>
+<label class="lbl" for="in-p6-12">Input (one value per line)</label><textarea id="in-p6-12" class="inbox" rows="2" spellcheck="false">7</textarea>
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-13">
+<div class="kicker">Program 6.13 <span class="muted">· 13 of 38 in this chapter</span></div>
+<h2>Program to find the sum of the digits of a number.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_13.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_13.py"><pre class="code"><code><span class="n">num</span> <span class="o">=</span> <span class="mi">4528</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">num</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">digit</span> <span class="o">=</span> <span class="n">num</span> <span class="o">%</span> <span class="mi">10</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">digit</span>
+    <span class="n">num</span> <span class="o">=</span> <span class="n">num</span> <span class="o">//</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of digits:"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Sum of digits: 19</pre>
+<h3>How it works</h3><p>In each iteration, num % 10 gives the last digit, which is added to total, and num // 10 removes the last digit. The loop runs four times, adding 8, 2, 5 and 4, and stops when num</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_13.py&quot;, &quot;argv&quot;: [&quot;program_6_13.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-13">program_6_13.py</label>
+<textarea id="ed-p6-13" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">num = 4528
+total = 0
+while num &gt; 0:
+    digit = num % 10
+    total = total + digit
+    num = num // 10
+print(&quot;Sum of digits:&quot;, total)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-14">
+<div class="kicker">Program 6.14 <span class="muted">· 14 of 38 in this chapter</span></div>
+<h2>Program to iterate over a given string using a for loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_14.py"><pre class="code"><code><span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"PYTHON"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">P Y T H O N </pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_14.py&quot;, &quot;argv&quot;: [&quot;program_6_14.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-14">program_6_14.py</label>
+<textarea id="ed-p6-14" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">for ch in &quot;PYTHON&quot;:
+    print(ch, end=&quot; &quot;)
+print()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-15">
+<div class="kicker">Program 6.15 <span class="muted">· 15 of 38 in this chapter</span></div>
+<h2>Program to print the sum of list elements.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_15.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_15.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">56</span><span class="p">]</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">n</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of list elements:"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Sum of list elements: 143</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_15.py&quot;, &quot;argv&quot;: [&quot;program_6_15.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-15">program_6_15.py</label>
+<textarea id="ed-p6-15" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">numbers = [12, 45, 7, 23, 56]
+total = 0
+for n in numbers:
+    total = total + n
+print(&quot;Sum of list elements:&quot;, total)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-16">
+<div class="kicker">Program 6.16 <span class="muted">· 16 of 38 in this chapter</span></div>
+<h2>Program to iterate over a tuple and a dictionary.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_16.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_16.py"><pre class="code"><code><span class="k">for</span> <span class="n">city</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Ludhiana"</span><span class="p">,</span> <span class="s2">"Patiala"</span><span class="p">,</span> <span class="s2">"Amritsar"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">city</span><span class="p">)</span>
+
+<span class="n">fees</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"BCA"</span><span class="p">:</span> <span class="mi">45000</span><span class="p">,</span> <span class="s2">"BBA"</span><span class="p">:</span> <span class="mi">40000</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">course</span><span class="p">,</span> <span class="n">amount</span> <span class="ow">in</span> <span class="n">fees</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">course</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Ludhiana
+Patiala
+Amritsar
+BCA 45000
+BBA 40000</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_16.py&quot;, &quot;argv&quot;: [&quot;program_6_16.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-16">program_6_16.py</label>
+<textarea id="ed-p6-16" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">for city in (&quot;Ludhiana&quot;, &quot;Patiala&quot;, &quot;Amritsar&quot;):
+    print(city)
+
+fees = {&quot;BCA&quot;: 45000, &quot;BBA&quot;: 40000}
+for course, amount in fees.items():
+    print(course, amount)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-17">
+<div class="kicker">Program 6.17 <span class="muted">· 17 of 38 in this chapter</span></div>
+<h2>Program to show indentation in a for loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_17.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_17.py"><pre class="code"><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Value of i:"</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Inside the loop"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Loop ended"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Value of i: 1
+Inside the loop
+Value of i: 2
+Inside the loop
+Value of i: 3
+Inside the loop
+Loop ended</pre>
+<h3>How it works</h3><p>• The two print() statements inside the loop are indented. These indented lines are</p><p>executed for every value of i (1, 2 and 3).</p><p>• The last print() statement is not indented, so it runs only once, after the loop ends.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_17.py&quot;, &quot;argv&quot;: [&quot;program_6_17.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-17">program_6_17.py</label>
+<textarea id="ed-p6-17" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">for i in range(1, 4):
+    print(&quot;Value of i:&quot;, i)
+    print(&quot;Inside the loop&quot;)
+print(&quot;Loop ended&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-18">
+<div class="kicker">Program 6.18 <span class="muted">· 18 of 38 in this chapter</span></div>
+<h2>Program to show selection in a loop (using if inside a for loop).</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_18.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_18.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">24
+42
+60</pre>
+<h3>How it works</h3><p>• A list of numbers is given, and the for loop repeats once for each number in the list.</p><p>• Inside the loop, an if statement checks whether the number is even.</p><p>• If the condition is true, the number is printed; if it is false, nothing is printed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_18.py&quot;, &quot;argv&quot;: [&quot;program_6_18.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-18">program_6_18.py</label>
+<textarea id="ed-p6-18" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">numbers = [11, 24, 35, 42, 57, 60]
+for n in numbers:
+    if n % 2 == 0:
+        print(n)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-19">
+<div class="kicker">Program 6.19 <span class="muted">· 19 of 38 in this chapter</span></div>
+<h2>Program to print numbers in sequence using range().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_19.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_19.py"><pre class="code"><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">0 1 2 3 4 
+1 2 3 4 5 
+[3, 4, 5, 6, 7]</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_19.py&quot;, &quot;argv&quot;: [&quot;program_6_19.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-19">program_6_19.py</label>
+<textarea id="ed-p6-19" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">for i in range(5):
+    print(i, end=&quot; &quot;)
+print()
+for i in range(1, 6):
+    print(i, end=&quot; &quot;)
+print()
+print(list(range(3, 8)))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-20">
+<div class="kicker">Program 6.20 <span class="muted">· 20 of 38 in this chapter</span></div>
+<h2>Program to print even numbers and a countdown using range().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_20.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_20.py"><pre class="code"><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">2 4 6 8 10 12 14 16 18 20 
+10 7 4 1 
+[]</pre>
+<h3>How it works</h3><p>range(2, 21, 2) starts at 2 and jumps by 2 up to 20. range(10, 0, -3) counts down from 10 in steps of 3; 0 is not included. range(5, 1) is empty, because with a positive step the start must be less than the stop.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_20.py&quot;, &quot;argv&quot;: [&quot;program_6_20.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-20">program_6_20.py</label>
+<textarea id="ed-p6-20" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">for i in range(2, 21, 2):
+    print(i, end=&quot; &quot;)
+print()
+for i in range(10, 0, -3):
+    print(i, end=&quot; &quot;)
+print()
+print(list(range(5, 1)))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-21">
+<div class="kicker">Program 6.21 <span class="muted">· 21 of 38 in this chapter</span></div>
+<h2>Program to find the factorial of a number using range().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_21.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_21.py"><pre class="code"><code><span class="n">n</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">fact</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">fact</span> <span class="o">=</span> <span class="n">fact</span> <span class="o">*</span> <span class="n">i</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial of"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="n">fact</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Factorial of 5 is 120</pre>
+<h3>How it works</h3><p>range(1, n + 1) gives 1, 2, 3, 4 and 5; n + 1 is used because the stop value is not included. Multiplying these values gives 1 × 2 × 3 × 4 × 5 = 120.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_21.py&quot;, &quot;argv&quot;: [&quot;program_6_21.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-21">program_6_21.py</label>
+<textarea id="ed-p6-21" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">n = 5
+fact = 1
+for i in range(1, n + 1):
+    fact = fact * i
+print(&quot;Factorial of&quot;, n, &quot;is&quot;, fact)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-22">
+<div class="kicker">Program 6.22 <span class="muted">· 22 of 38 in this chapter</span></div>
+<h2>Program to demonstrate a nested while loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_22.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_22.py"><pre class="code"><code><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">j</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1 1
+1 2
+1 3
+2 1
+2 2
+2 3
+3 1
+3 2
+3 3</pre>
+<h3>How it works</h3><p>• The outer loop (i) runs from 1 to 3.</p><p>• For each value of i, the inner loop (j) starts again from 1, because j = 1 is written inside</p><p>the outer loop.</p><p>• The inner loop finishes all its repetitions before the outer loop moves to the next value.</p><p>• This creates a repetition inside a repetition, which is called a nested loop.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_22.py&quot;, &quot;argv&quot;: [&quot;program_6_22.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-22">program_6_22.py</label>
+<textarea id="ed-p6-22" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">i = 1
+while i &lt;= 3:
+    j = 1
+    while j &lt;= 3:
+        print(i, j)
+        j = j + 1
+    i = i + 1</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-23">
+<div class="kicker">Program 6.23 <span class="muted">· 23 of 38 in this chapter</span></div>
+<h2>Program to print a multiplication grid using nested for loops.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_23.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_23.py"><pre class="code"><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">j</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1	2	3	
+2	4	6	
+3	6	9	</pre>
+<h3>How it works</h3><p>• The outer loop runs for the values 1, 2 and 3.</p><p>• For each value of i, the inner loop runs completely for 1, 2 and 3, printing the products</p><p>on one line separated by tabs.</p><p>• The print() after the inner loop moves to the next line, and the inner loop starts again</p><p>from the beginning every time the outer loop changes.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_23.py&quot;, &quot;argv&quot;: [&quot;program_6_23.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-23">program_6_23.py</label>
+<textarea id="ed-p6-23" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">for i in range(1, 4):
+    for j in range(1, 4):
+        print(i * j, end=&quot;\t&quot;)
+    print()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-24">
+<div class="kicker">Program 6.24 <span class="muted">· 24 of 38 in this chapter</span></div>
+<h2>Program to print a right-angled triangle pattern of stars.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_24.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_24.py"><pre class="code"><code><span class="n">rows</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">rows</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"*"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">* 
+* * 
+* * * 
+* * * * </pre>
+<h3>How it works</h3><p>The outer loop controls the rows. In row i, the inner loop runs i times, so the first row has one star, the second has two, and so on.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_24.py&quot;, &quot;argv&quot;: [&quot;program_6_24.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-24">program_6_24.py</label>
+<textarea id="ed-p6-24" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">rows = 4
+for i in range(1, rows + 1):
+    for j in range(i):
+        print(&quot;*&quot;, end=&quot; &quot;)
+    print()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-25">
+<div class="kicker">Program 6.25 <span class="muted">· 25 of 38 in this chapter</span></div>
+<h2>Program to use the pass statement.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_25.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_25.py"><pre class="code"><code><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">pass</span>          <span class="c1"># nothing to do for 3 yet</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_tax</span><span class="p">():</span>
+    <span class="k">pass</span>              <span class="c1"># body to be written later</span>
+
+<span class="n">calculate_tax</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Program completed"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1
+2
+4
+5
+Program completed</pre>
+<h3>How it works</h3><p>When n is 3, the pass statement is executed and nothing happens, so 3 is not printed, but the loop continues normally with 4 and 5. The function calculate_tax() has only pass in its body; calling it does nothing. Unlike continue, pass does not skip the remaining statements of the iteration; it simply fills the place of a statement.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_25.py&quot;, &quot;argv&quot;: [&quot;program_6_25.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-25">program_6_25.py</label>
+<textarea id="ed-p6-25" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">for n in range(1, 6):
+    if n == 3:
+        pass          # nothing to do for 3 yet
+    else:
+        print(n)
+
+def calculate_tax():
+    pass              # body to be written later
+
+calculate_tax()
+print(&quot;Program completed&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-26">
+<div class="kicker">Program 6.26 <span class="muted">· 26 of 38 in this chapter</span></div>
+<h2>Program to use break with a while loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_26.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_26.py"><pre class="code"><code><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Loop stopped"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1
+2
+Loop stopped</pre>
+<h3>How it works</h3><p>• The loop starts from i = 1.</p><p>• When i becomes 3, the break statement is executed.</p><p>• The loop stops immediately, so 3, 4 and 5 are not printed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_26.py&quot;, &quot;argv&quot;: [&quot;program_6_26.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-26">program_6_26.py</label>
+<textarea id="ed-p6-26" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">i = 1
+while i &lt;= 5:
+    if i == 3:
+        break
+    print(i)
+    i = i + 1
+print(&quot;Loop stopped&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-27">
+<div class="kicker">Program 6.27 <span class="muted">· 27 of 38 in this chapter</span></div>
+<h2>Program to search for a number in a list using break.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_27.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_27.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">16</span><span class="p">]</span>
+<span class="n">target</span> <span class="o">=</span> <span class="mi">23</span>
+<span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Checking"</span><span class="p">,</span> <span class="n">num</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">num</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Found"</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+        <span class="k">break</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Search over"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Checking 15
+Checking 8
+Checking 42
+Checking 23
+Found 23
+Search over</pre>
+<h3>How it works</h3><p>The loop checks the numbers one by one. When num becomes 23, the target is found and break stops the loop; the remaining values 4 and 16 are not checked.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_27.py&quot;, &quot;argv&quot;: [&quot;program_6_27.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-27">program_6_27.py</label>
+<textarea id="ed-p6-27" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">numbers = [15, 8, 42, 23, 4, 16]
+target = 23
+for num in numbers:
+    print(&quot;Checking&quot;, num)
+    if num == target:
+        print(&quot;Found&quot;, target)
+        break
+print(&quot;Search over&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-28">
+<div class="kicker">Program 6.28 <span class="muted">· 28 of 38 in this chapter</span></div>
+<h2>Program to use continue with a while loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_28.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_28.py"><pre class="code"><code><span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1
+2
+4
+5</pre>
+<h3>How it works</h3><p>• The counter i is increased at the beginning of each iteration.</p><p>• When i becomes 3, the continue statement skips the print() statement.</p><p>• All other values are printed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_28.py&quot;, &quot;argv&quot;: [&quot;program_6_28.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-28">program_6_28.py</label>
+<textarea id="ed-p6-28" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">i = 0
+while i &lt; 5:
+    i = i + 1
+    if i == 3:
+        continue
+    print(i)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-29">
+<div class="kicker">Program 6.29 <span class="muted">· 29 of 38 in this chapter</span></div>
+<h2>Program to use continue with a for loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_29.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_29.py"><pre class="code"><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1
+2
+4
+5</pre>
+<h3>How it works</h3><p>• The loop runs from 1 to 5.</p><p>• When the value of i becomes 3, the continue statement is executed, and the number 3 is</p><p>skipped.</p><p>• All other numbers are printed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_29.py&quot;, &quot;argv&quot;: [&quot;program_6_29.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-29">program_6_29.py</label>
+<textarea id="ed-p6-29" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-30">
+<div class="kicker">Program 6.30 <span class="muted">· 30 of 38 in this chapter</span></div>
+<h2>Program to print the numbers from 1 to 5 using the while-else loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_30.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_30.py"><pre class="code"><code><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Loop completed normally"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1
+2
+3
+4
+5
+Loop completed normally</pre>
+<h3>How it works</h3><p>The loop ends because the condition i &lt;= 5 becomes false when i is 6. Since no break was executed, the else block runs.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_30.py&quot;, &quot;argv&quot;: [&quot;program_6_30.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-30">program_6_30.py</label>
+<textarea id="ed-p6-30" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1
+else:
+    print(&quot;Loop completed normally&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-31">
+<div class="kicker">Program 6.31 <span class="muted">· 31 of 38 in this chapter</span></div>
+<h2>Program to display each character of a string using the for-else loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_31.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_31.py"><pre class="code"><code><span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"BCA"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"All characters displayed"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">B
+C
+A
+All characters displayed</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_31.py&quot;, &quot;argv&quot;: [&quot;program_6_31.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-31">program_6_31.py</label>
+<textarea id="ed-p6-31" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">for ch in &quot;BCA&quot;:
+    print(ch)
+else:
+    print(&quot;All characters displayed&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-32">
+<div class="kicker">Program 6.32 <span class="muted">· 32 of 38 in this chapter</span></div>
+<h2>Program to check whether a number is prime using the for-else loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_32.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_32.py"><pre class="code"><code><span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">17</span><span class="p">,</span> <span class="mi">21</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">num</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">num</span> <span class="o">%</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s2">"is not prime; it is divisible by"</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="k">break</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s2">"is prime"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">17 is prime
+21 is not prime; it is divisible by 3</pre>
+<h3>How it works</h3><p>For 17, no number from 2 to 16 divides it, so the inner loop finishes normally and its else block prints that 17 is prime. For 21, the divisor 3 is found, break stops the inner loop, and the else block is skipped. The else clause thus removes the need for a separate flag variable to remember whether a divisor was found.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_32.py&quot;, &quot;argv&quot;: [&quot;program_6_32.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-32">program_6_32.py</label>
+<textarea id="ed-p6-32" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">for num in [17, 21]:
+    for i in range(2, num):
+        if num % i == 0:
+            print(num, &quot;is not prime; it is divisible by&quot;, i)
+            break
+    else:
+        print(num, &quot;is prime&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-33">
+<div class="kicker">Program 6.33 <span class="muted">· 33 of 38 in this chapter</span></div>
+<h2>Program to create lists using list comprehensions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_33.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_33.py"><pre class="code"><code><span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"aman"</span><span class="p">,</span> <span class="s2">"riya"</span><span class="p">,</span> <span class="s2">"karan"</span><span class="p">]</span>
+<span class="n">capital_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">capital_names</span><span class="p">)</span>
+
+<span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">80</span><span class="p">]</span>
+<span class="n">with_gst</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="o">*</span> <span class="mf">1.18</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">prices</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">with_gst</span><span class="p">)</span>
+
+<span class="n">lengths</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="s2">"Python is easy"</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[1, 4, 9, 16, 25]
+[&#x27;Aman&#x27;, &#x27;Riya&#x27;, &#x27;Karan&#x27;]
+[118.0, 295.0, 94.39999999999999]
+[6, 2, 4]</pre>
+<h3>How it works</h3><p>The first comprehension squares each number from 1 to 5. The second applies the title() method to each name. The third adds 18 per cent GST to each price; the last value shows the small rounding error of floating-point arithmetic. The fourth gives the length of each word of the sentence.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_33.py&quot;, &quot;argv&quot;: [&quot;program_6_33.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-33">program_6_33.py</label>
+<textarea id="ed-p6-33" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">squares = [n * n for n in range(1, 6)]
+print(squares)
+
+names = [&quot;aman&quot;, &quot;riya&quot;, &quot;karan&quot;]
+capital_names = [name.title() for name in names]
+print(capital_names)
+
+prices = [100, 250, 80]
+with_gst = [p * 1.18 for p in prices]
+print(with_gst)
+
+lengths = [len(word) for word in &quot;Python is easy&quot;.split()]
+print(lengths)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-34">
+<div class="kicker">Program 6.34 <span class="muted">· 34 of 38 in this chapter</span></div>
+<h2>Program to use conditions in list comprehensions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_34.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_34.py"><pre class="code"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+<span class="n">evens</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">numbers</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">evens</span><span class="p">)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">29</span><span class="p">]</span>
+<span class="n">passed</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">passed</span><span class="p">)</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Pass"</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">40</span> <span class="k">else</span> <span class="s2">"Fail"</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+<span class="n">vowels</span> <span class="o">=</span> <span class="p">[</span><span class="n">ch</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"Education"</span> <span class="k">if</span> <span class="n">ch</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="s2">"aeiou"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vowels</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[24, 42, 60]
+[72, 88, 40]
+[&#x27;Pass&#x27;, &#x27;Fail&#x27;, &#x27;Pass&#x27;, &#x27;Pass&#x27;, &#x27;Fail&#x27;]
+[&#x27;E&#x27;, &#x27;u&#x27;, &#x27;a&#x27;, &#x27;i&#x27;, &#x27;o&#x27;]</pre>
+<h3>How it works</h3><p>In the first two comprehensions, the if clause filters the items, so the new lists are shorter than the original lists. In the third comprehension, the conditional expression is placed before for, so every mark gives either &quot;Pass&quot; or &quot;Fail&quot; and the new list has the same length as marks.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_34.py&quot;, &quot;argv&quot;: [&quot;program_6_34.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-34">program_6_34.py</label>
+<textarea id="ed-p6-34" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">numbers = [11, 24, 35, 42, 57, 60]
+evens = [n for n in numbers if n % 2 == 0]
+print(evens)
+marks = [72, 35, 88, 40, 29]
+passed = [m for m in marks if m &gt;= 40]
+print(passed)
+
+result = [&quot;Pass&quot; if m &gt;= 40 else &quot;Fail&quot; for m in marks]
+print(result)
+
+vowels = [ch for ch in &quot;Education&quot; if ch.lower() in &quot;aeiou&quot;]
+print(vowels)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-35">
+<div class="kicker">Program 6.35 <span class="muted">· 35 of 38 in this chapter</span></div>
+<h2>Program to use nested comprehensions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_35.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_35.py"><pre class="code"><code><span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
+
+<span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]]</span>
+<span class="n">flat</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span>
+
+<span class="n">table</span> <span class="o">=</span> <span class="p">[[</span><span class="n">i</span> <span class="o">*</span> <span class="n">j</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+
+<span class="n">transpose</span> <span class="o">=</span> <span class="p">[[</span><span class="n">row</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">transpose</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[(1, &#x27;a&#x27;), (1, &#x27;b&#x27;), (2, &#x27;a&#x27;), (2, &#x27;b&#x27;)]
+[1, 2, 3, 4, 5, 6, 7, 8, 9]
+[[1, 2, 3], [2, 4, 6], [3, 6, 9]]
+[[1, 4, 7], [2, 5, 8], [3, 6, 9]]</pre>
+<h3>How it works</h3><p>In pairs, x is taken from the outer loop and y from the inner loop, so every value of x is combined with every value of y. flat takes each row and then each item of that row, giving a single list. In table, the inner comprehension builds one row for each value of i, producing a nested list. transpose builds column c of the matrix as a new row.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_35.py&quot;, &quot;argv&quot;: [&quot;program_6_35.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-35">program_6_35.py</label>
+<textarea id="ed-p6-35" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">pairs = [(x, y) for x in [1, 2] for y in [&quot;a&quot;, &quot;b&quot;]]
+print(pairs)
+
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+flat = [item for row in matrix for item in row]
+print(flat)
+
+table = [[i * j for j in range(1, 4)] for i in range(1, 4)]
+print(table)
+
+transpose = [[row[c] for row in matrix] for c in range(3)]
+print(transpose)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-36">
+<div class="kicker">Program 6.36 <span class="muted">· 36 of 38 in this chapter</span></div>
+<h2>Program to use set and dictionary comprehensions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_36.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_36.py"><pre class="code"><code><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"avocado"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">,</span> <span class="s2">"blueberry"</span><span class="p">]</span>
+<span class="n">first_letters</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">first_letters</span><span class="p">))</span>
+
+<span class="n">remainders</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span> <span class="o">%</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">remainders</span><span class="p">)</span>
+
+<span class="n">squares</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Aman"</span><span class="p">:</span> <span class="mi">72</span><span class="p">,</span> <span class="s2">"Riya"</span><span class="p">:</span> <span class="mi">35</span><span class="p">,</span> <span class="s2">"Karan"</span><span class="p">:</span> <span class="mi">88</span><span class="p">}</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Pass"</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">40</span> <span class="k">else</span> <span class="s2">"Fail"</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+<span class="n">toppers</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">m</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">70</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">toppers</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
+{0, 1, 2}
+{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+{&#x27;Aman&#x27;: &#x27;Pass&#x27;, &#x27;Riya&#x27;: &#x27;Fail&#x27;, &#x27;Karan&#x27;: &#x27;Pass&#x27;}
+{&#x27;Aman&#x27;: 72, &#x27;Karan&#x27;: 88}</pre>
+<h3>How it works</h3><p>The five words begin with only three different letters, so the set comprehension gives three values. The remainders of 0 to 9 divided by 3 are only 0, 1 and 2. In the dictionary comprehensions, each number is mapped to its square, each student is mapped to a result, and only the students with 70 or more marks are kept in toppers.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_36.py&quot;, &quot;argv&quot;: [&quot;program_6_36.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-36">program_6_36.py</label>
+<textarea id="ed-p6-36" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">words = [&quot;apple&quot;, &quot;banana&quot;, &quot;avocado&quot;, &quot;cherry&quot;, &quot;blueberry&quot;]
+first_letters = {w[0] for w in words}
+print(sorted(first_letters))
+
+remainders = {n % 3 for n in range(10)}
+print(remainders)
+
+squares = {n: n * n for n in range(1, 6)}
+print(squares)
+
+marks = {&quot;Aman&quot;: 72, &quot;Riya&quot;: 35, &quot;Karan&quot;: 88}
+result = {name: (&quot;Pass&quot; if m &gt;= 40 else &quot;Fail&quot;) for name, m in marks.items()}
+print(result)
+
+toppers = {name: m for name, m in marks.items() if m &gt;= 70}
+print(toppers)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-37">
+<div class="kicker">Program 6.37 <span class="muted">· 37 of 38 in this chapter</span></div>
+<h2>Program to show lazy evaluation in a generator expression.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_37.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_37.py"><pre class="code"><code><span class="n">squares</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">squares</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">squares</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">squares</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">squares</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">&lt;generator object &lt;genexpr&gt; at 0x7f3a2c1b2a40&gt;
+1
+4
+9 16 25
+[]
+55</pre><p class="vary"><b>Note:</b> The memory address after &quot;at&quot; is different on every run. The output above is the one printed in the book.</p>
+<h3>How it works</h3><p>Printing the generator shows only a generator object; the memory address shown after at differs on every run. The first two calls to next() produce 1 and 4. The for loop then continues from where the generator stopped and produces 9, 16 and 25. The generator is now exhausted, so list(squares) gives an empty list. In the last line, a new generator expression is passed directly to sum(), which adds the five squares to give 55.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_37.py&quot;, &quot;argv&quot;: [&quot;program_6_37.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-37">program_6_37.py</label>
+<textarea id="ed-p6-37" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">squares = (n * n for n in range(1, 6))
+print(squares)
+print(next(squares))
+print(next(squares))
+for value in squares:
+    print(value, end=&quot; &quot;)
+print()
+print(list(squares))
+print(sum(n * n for n in range(1, 6)))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p6-38">
+<div class="kicker">Program 6.38 <span class="muted">· 38 of 38 in this chapter</span></div>
+<h2>Program to compare the memory used by a list comprehension and a generator expression.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_6_38.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_6_38.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">numbers_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100000</span><span class="p">)]</span>
+<span class="n">numbers_gen</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">numbers_list</span><span class="p">)</span> <span class="o">==</span> <span class="nb">sum</span><span class="p">(</span><span class="n">numbers_gen</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">numbers_list</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">100000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">numbers_gen</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">500</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numbers_list</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+True
+True
+5</pre>
+<h3>How it works</h3><p>Both forms give the same total. The function sys.getsizeof() returns the memory size of an object in bytes. The list containing 100000 numbers occupies several hundred thousand bytes, while the generator occupies only a few hundred bytes, whatever the number of values. The exact sizes depend on the Python version, so the program only compares them. The last line shows that a list supports indexing; a generator does not, and numbers_gen[5] would raise a</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_6_38.py&quot;, &quot;argv&quot;: [&quot;program_6_38.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p6-38">program_6_38.py</label>
+<textarea id="ed-p6-38" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">import sys
+
+numbers_list = [n for n in range(100000)]
+numbers_gen = (n for n in range(100000))
+print(sum(numbers_list) == sum(numbers_gen))
+print(sys.getsizeof(numbers_list) &gt; 100000)
+print(sys.getsizeof(numbers_gen) &lt; 500)
+print(numbers_list[5])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Forgetting the colon.</b> Every if, elif, else, for and while header ends with a colon.</li><li><b>Wrong indentation.</b> Statements in the same block must be indented by the same amount; a stray space gives an IndentationError.</li><li><b>Infinite while loop.</b> Change the loop variable inside the loop, for example count = count + 1, so the condition becomes false.</li><li><b>Expecting range(1, 10) to include 10.</b> The stop value is excluded. Use range(1, 11) for 1 to 10.</li><li><b>Thinking the loop else runs after break.</b> The else block of a loop runs only when the loop finishes without break.</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. What is the difference between break and continue?</summary><p>break leaves the loop at once; continue skips the rest of the current iteration and moves to the next one.</p></details><details class="qa"><summary>Q2. What is pass used for?</summary><p>It is a do-nothing statement used where Python needs a statement syntactically, such as an empty function or block.</p></details><details class="qa"><summary>Q3. What is a conditional expression?</summary><p>A one-line if-else: result = &#x27;Pass&#x27; if marks &gt;= 40 else &#x27;Fail&#x27;.</p></details><details class="qa"><summary>Q4. What is a list comprehension?</summary><p>A compact way to build a list: [n * n for n in range(5) if n % 2 == 0].</p></details><details class="qa"><summary>Q5. How is a generator expression different from a list comprehension?</summary><p>It uses () and produces values lazily, one at a time, instead of building the whole list in memory.</p></details><details class="qa"><summary>Q6. When does the else of a for loop run?</summary><p>When the loop ends normally, without a break statement.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch05.html">&larr; Chapter 5: Dictionaries</a><a class="pn nx" href="ch07.html">Chapter 7: Functions, Generators and Recursion &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

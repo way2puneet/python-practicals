@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7: Functions, Generators and Recursion | Python Practicals</title>
+<meta name="description" content="Chapter 7 programs of Programming with Python: Functions, Generators and Recursion.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 7 of 11</div>
+<h1>Functions, Generators and Recursion</h1>
+<p class="lead">Defining and calling functions, return values, every kind of argument, scope rules, lambda functions, closures, decorators, recursion and generator functions.</p>
+<p class="stats"><b>34</b> programs &middot; <b>34</b> run in your browser</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p7-1"><span class="n">7.1</span> define and call a function</a></li><li><a href="#p7-2"><span class="n">7.2</span> call a function several times with different values</a></li><li><a href="#p7-3"><span class="n">7.3</span> return a single value from a function</a></li><li><a href="#p7-4"><span class="n">7.4</span> return multiple values from a function</a></li><li><a href="#p7-5"><span class="n">7.5</span> show that a function without return gives None</a></li><li><a href="#p7-6"><span class="n">7.6</span> use early return in a function</a></li><li><a href="#p7-7"><span class="n">7.7</span> show formal and actual parameters</a></li><li><a href="#p7-8"><span class="n">7.8</span> use positional arguments</a></li><li><a href="#p7-9"><span class="n">7.9</span> use default arguments</a></li><li><a href="#p7-10"><span class="n">7.10</span> use keyword arguments</a></li><li><a href="#p7-11"><span class="n">7.11</span> use arbitrary positional arguments</a></li><li><a href="#p7-12"><span class="n">7.12</span> use arbitrary keyword arguments</a></li><li><a href="#p7-13"><span class="n">7.13</span> combine different kinds of parameters</a></li><li><a href="#p7-14"><span class="n">7.14</span> demonstrate the LEGB rule</a></li><li><a href="#p7-15"><span class="n">7.15</span> show local and global variables</a></li><li><a href="#p7-16"><span class="n">7.16</span> show the need for the global statement</a></li><li><a href="#p7-17"><span class="n">7.17</span> use the nonlocal statement</a></li><li><a href="#p7-18"><span class="n">7.18</span> create and use lambda functions</a></li><li><a href="#p7-19"><span class="n">7.19</span> use lambda functions with sorted(), max(), map() and filter()</a></li><li><a href="#p7-20"><span class="n">7.20</span> create a closure</a></li><li><a href="#p7-21"><span class="n">7.21</span> keep a running count using a closure</a></li><li><a href="#p7-22"><span class="n">7.22</span> create functions using a function factory</a></li><li><a href="#p7-23"><span class="n">7.23</span> treat functions as first-class objects</a></li><li><a href="#p7-24"><span class="n">7.24</span> create higher-order functions</a></li><li><a href="#p7-25"><span class="n">7.25</span> define a decorator and apply it manually and with the @ symbol</a></li><li><a href="#p7-26"><span class="n">7.26</span> use a decorator with functions that take arguments and return values</a></li><li><a href="#p7-27"><span class="n">7.27</span> validate input using a decorator</a></li><li><a href="#p7-28"><span class="n">7.28</span> find the factorial of a number using recursion</a></li><li><a href="#p7-29"><span class="n">7.29</span> show the error caused by a missing base case</a></li><li><a href="#p7-30"><span class="n">7.30</span> find the sum of digits and the power of a number using recursion</a></li><li><a href="#p7-31"><span class="n">7.31</span> trace the recursive calculation of the Fibonacci numbers</a></li><li><a href="#p7-32"><span class="n">7.32</span> show how yield pauses and resumes a generator function</a></li><li><a href="#p7-33"><span class="n">7.33</span> generate the Fibonacci series using a generator function</a></li><li><a href="#p7-34"><span class="n">7.34</span> produce values lazily from an infinite generator</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5.</p>
+</section>
+<article class="prog" id="p7-1">
+<div class="kicker">Program 7.1 <span class="muted">· 1 of 34 in this chapter</span></div>
+<h2>Program to define and call a function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_1.py"><pre class="code"><code><span class="c1"># Creating the function</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_numbers</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""This function adds two numbers."""</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="mi">11</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="mi">22</span>
+    <span class="n">sum_result</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+    <span class="k">return</span> <span class="n">sum_result</span>
+
+<span class="c1"># Calling the function</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">add_numbers</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Result :"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add_numbers</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Result : 33
+This function adds two numbers.</pre>
+<h3>How it works</h3><p>When add_numbers() is called, control moves into the function, the two numbers are added, and the value 33 is returned to the calling statement, where it is stored in result. The docstring of a function is stored in its attribute __doc__, which is printed in the last line.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_1.py&quot;, &quot;argv&quot;: [&quot;program_7_1.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-1">program_7_1.py</label>
+<textarea id="ed-p7-1" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13"># Creating the function
+def add_numbers():
+    &quot;&quot;&quot;This function adds two numbers.&quot;&quot;&quot;
+    a = 11
+    b = 22
+    sum_result = a + b
+    return sum_result
+
+# Calling the function
+result = add_numbers()
+print(&quot;Result :&quot;, result)
+print(add_numbers.__doc__)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-2">
+<div class="kicker">Program 7.2 <span class="muted">· 2 of 34 in this chapter</span></div>
+<h2>Program to call a function several times with different values.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_2.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello,"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="n">greet</span><span class="p">(</span><span class="s2">"Aman"</span><span class="p">)</span>
+<span class="n">greet</span><span class="p">(</span><span class="s2">"Riya"</span><span class="p">)</span>
+<span class="n">greet</span><span class="p">(</span><span class="s2">"Karan"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Hello, Aman
+Hello, Riya
+Hello, Karan</pre>
+<h3>How it works</h3><p>The function is defined once and called three times. In each call, a different name is passed, so the same code produces a different greeting.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_2.py&quot;, &quot;argv&quot;: [&quot;program_7_2.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-2">program_7_2.py</label>
+<textarea id="ed-p7-2" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">def greet(name):
+    print(&quot;Hello,&quot;, name)
+
+greet(&quot;Aman&quot;)
+greet(&quot;Riya&quot;)
+greet(&quot;Karan&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-3">
+<div class="kicker">Program 7.3 <span class="muted">· 3 of 34 in this chapter</span></div>
+<h2>Program to return a single value from a function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_3.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span>
+
+<span class="n">squared_num</span> <span class="o">=</span> <span class="n">square</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Square:"</span><span class="p">,</span> <span class="n">squared_num</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of squares:"</span><span class="p">,</span> <span class="n">square</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="n">square</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Square: 36
+Sum of squares: 25</pre>
+<h3>How it works</h3><p>The square() function calculates the square of the input number x and returns the result using the return statement. The returned value is stored in the variable squared_num. In the last line, the returned values 9 and 16 are used directly in an expression.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_3.py&quot;, &quot;argv&quot;: [&quot;program_7_3.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-3">program_7_3.py</label>
+<textarea id="ed-p7-3" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">def square(x):
+    return x * x
+
+squared_num = square(6)
+print(&quot;Square:&quot;, squared_num)
+print(&quot;Sum of squares:&quot;, square(3) + square(4))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-4">
+<div class="kicker">Program 7.4 <span class="muted">· 4 of 34 in this chapter</span></div>
+<h2>Program to return multiple values from a function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_4.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_4.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">get_full_name</span><span class="p">():</span>
+    <span class="n">first_name</span> <span class="o">=</span> <span class="s2">"Puneet"</span>
+    <span class="n">last_name</span> <span class="o">=</span> <span class="s2">"Kumar"</span>
+    <span class="k">return</span> <span class="n">first_name</span><span class="p">,</span> <span class="n">last_name</span>
+<span class="n">name</span> <span class="o">=</span> <span class="n">get_full_name</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">min_max_avg</span><span class="p">(</span><span class="n">numbers</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">numbers</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">numbers</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+
+<span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">average</span> <span class="o">=</span> <span class="n">min_max_avg</span><span class="p">([</span><span class="mi">45</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">90</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lowest:"</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="s2">"Highest:"</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="s2">"Average:"</span><span class="p">,</span> <span class="n">average</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">(&#x27;Puneet&#x27;, &#x27;Kumar&#x27;)
+Lowest: 45 Highest: 90 Average: 68.75</pre>
+<h3>How it works</h3><p>The get_full_name() function returns two values as a tuple, which is stored in the variable name. The min_max_avg() function returns three values, which are unpacked directly into the variables low, high and average.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_4.py&quot;, &quot;argv&quot;: [&quot;program_7_4.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-4">program_7_4.py</label>
+<textarea id="ed-p7-4" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">def get_full_name():
+    first_name = &quot;Puneet&quot;
+    last_name = &quot;Kumar&quot;
+    return first_name, last_name
+name = get_full_name()
+print(name)
+
+def min_max_avg(numbers):
+    return min(numbers), max(numbers), sum(numbers) / len(numbers)
+
+low, high, average = min_max_avg([45, 78, 62, 90])
+print(&quot;Lowest:&quot;, low, &quot;Highest:&quot;, high, &quot;Average:&quot;, average)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-5">
+<div class="kicker">Program 7.5 <span class="muted">· 5 of 34 in this chapter</span></div>
+<h2>Program to show that a function without return gives None.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_5.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_5.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello!"</span><span class="p">)</span>
+
+<span class="n">greeting</span> <span class="o">=</span> <span class="n">greet</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greeting</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Hello!
+None</pre>
+<h3>How it works</h3><p>The greet() function prints a message but does not have a return statement, so it implicitly returns None. The returned value (None) is stored in the greeting variable, and printing greeting outputs None.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_5.py&quot;, &quot;argv&quot;: [&quot;program_7_5.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-5">program_7_5.py</label>
+<textarea id="ed-p7-5" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">def greet():
+    print(&quot;Hello!&quot;)
+
+greeting = greet()
+print(greeting)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-6">
+<div class="kicker">Program 7.6 <span class="muted">· 6 of 34 in this chapter</span></div>
+<h2>Program to use early return in a function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_6.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_6.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Error: Division by zero"</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">divide</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">divide</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">5.0
+Error: Division by zero</pre>
+<h3>How it works</h3><p>The divide() function checks whether the divisor b is zero. If it is, the function returns an error message immediately, and the last statement is not reached. Otherwise, it returns the result of the division operation.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_6.py&quot;, &quot;argv&quot;: [&quot;program_7_6.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-6">program_7_6.py</label>
+<textarea id="ed-p7-6" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">def divide(a, b):
+    if b == 0:
+        return &quot;Error: Division by zero&quot;
+    return a / b
+
+print(divide(10, 2))
+print(divide(5, 0))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-7">
+<div class="kicker">Program 7.7 <span class="muted">· 7 of 34 in this chapter</span></div>
+<h2>Program to show formal and actual parameters.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_7.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_7.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">display</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>          <span class="c1"># name and age are formal parameters</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Name:"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Age:"</span><span class="p">,</span> <span class="n">age</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>              <span class="c1"># "Aman" and 20 are actual parameters</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Name: Aman
+Age: 20</pre>
+<h3>How it works</h3><p>name and age are formal parameters because they are written in the function definition. &quot;Aman&quot; and 20 are actual parameters because they are supplied when the function is called. When the function is called, name receives &quot;Aman&quot; and age receives 20.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_7.py&quot;, &quot;argv&quot;: [&quot;program_7_7.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-7">program_7_7.py</label>
+<textarea id="ed-p7-7" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">def display(name, age):          # name and age are formal parameters
+    print(&quot;Name:&quot;, name)
+    print(&quot;Age:&quot;, age)
+
+display(&quot;Aman&quot;, 20)              # &quot;Aman&quot; and 20 are actual parameters</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-8">
+<div class="kicker">Program 7.8 <span class="muted">· 8 of 34 in this chapter</span></div>
+<h2>Program to use positional arguments.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_8.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_8.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">show_details</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="s2">"years old."</span><span class="p">)</span>
+
+<span class="n">show_details</span><span class="p">(</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="n">show_details</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="s2">"Aman"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman is 25 years old.
+25 is Aman years old.</pre>
+<h3>How it works</h3><p>In the first call, &quot;Aman&quot; is passed as the first positional argument and 25 as the second, so</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_8.py&quot;, &quot;argv&quot;: [&quot;program_7_8.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-8">program_7_8.py</label>
+<textarea id="ed-p7-8" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">def show_details(name, age):
+    print(name, &quot;is&quot;, age, &quot;years old.&quot;)
+
+show_details(&quot;Aman&quot;, 25)
+show_details(25, &quot;Aman&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-9">
+<div class="kicker">Program 7.9 <span class="muted">· 9 of 34 in this chapter</span></div>
+<h2>Program to use default arguments.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_9.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">show_details</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Patiala"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+
+<span class="n">show_details</span><span class="p">(</span><span class="s2">"Aman"</span><span class="p">)</span>
+<span class="n">show_details</span><span class="p">(</span><span class="s2">"Riya"</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span>
+<span class="n">show_details</span><span class="p">(</span><span class="s2">"Karan"</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="s2">"Ludhiana"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman 25 Patiala
+Riya 21 Patiala
+Karan 19 Ludhiana</pre>
+<h3>How it works</h3><p>In the first call, only name is given, so age defaults to 25 and city defaults to &quot;Patiala&quot;. In the second call, the age 21 overrides its default value. In the third call, both default values are overridden.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_9.py&quot;, &quot;argv&quot;: [&quot;program_7_9.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-9">program_7_9.py</label>
+<textarea id="ed-p7-9" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">def show_details(name, age=25, city=&quot;Patiala&quot;):
+    print(name, age, city)
+
+show_details(&quot;Aman&quot;)
+show_details(&quot;Riya&quot;, 21)
+show_details(&quot;Karan&quot;, 19, &quot;Ludhiana&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-10">
+<div class="kicker">Program 7.10 <span class="muted">· 10 of 34 in this chapter</span></div>
+<h2>Program to use keyword arguments.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_10.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">show_details</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Patiala"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+
+
+<span class="n">show_details</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+<span class="n">show_details</span><span class="p">(</span><span class="n">age</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Aman"</span><span class="p">)</span>
+<span class="n">show_details</span><span class="p">(</span><span class="s2">"Riya"</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Amritsar"</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="mi">21</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Aman 25 Patiala
+Aman 25 Patiala
+Riya 21 Amritsar</pre>
+<h3>How it works</h3><p>In the first two calls, &quot;Aman&quot; is passed as the value for the parameter name and 25 as the value for the parameter age. The order of the arguments in the call does not matter because they are specified by their parameter names. In the third call, &quot;Riya&quot; is a positional argument for name, followed by two keyword arguments. A call such as show_details(name=&quot;Riya&quot;, 21) would be a</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_10.py&quot;, &quot;argv&quot;: [&quot;program_7_10.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-10">program_7_10.py</label>
+<textarea id="ed-p7-10" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">def show_details(name, age, city=&quot;Patiala&quot;):
+    print(name, age, city)
+
+
+show_details(name=&quot;Aman&quot;, age=25)
+show_details(age=25, name=&quot;Aman&quot;)
+show_details(&quot;Riya&quot;, city=&quot;Amritsar&quot;, age=21)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-11">
+<div class="kicker">Program 7.11 <span class="muted">· 11 of 34 in this chapter</span></div>
+<h2>Program to use arbitrary positional arguments.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_11.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">print_numbers</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">args</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">num</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Total:"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+
+<span class="n">print_numbers</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">print_numbers</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
+<span class="n">print_numbers</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">(10, 20) &lt;class &#x27;tuple&#x27;&gt;
+Total: 30
+(5, 15, 25, 35) &lt;class &#x27;tuple&#x27;&gt;
+Total: 80
+() &lt;class &#x27;tuple&#x27;&gt;
+Total: 0</pre>
+<h3>How it works</h3><p>The function print_numbers() is defined with the single parameter *args. The * syntax allows the function to accept any number of positional arguments, including none. The arguments are collected into a tuple named args, which is then processed with a loop.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_11.py&quot;, &quot;argv&quot;: [&quot;program_7_11.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-11">program_7_11.py</label>
+<textarea id="ed-p7-11" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">def print_numbers(*args):
+    print(args, type(args))
+    total = 0
+    for num in args:
+        total = total + num
+    print(&quot;Total:&quot;, total)
+
+print_numbers(10, 20)
+print_numbers(5, 15, 25, 35)
+print_numbers()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-12">
+<div class="kicker">Program 7.12 <span class="muted">· 12 of 34 in this chapter</span></div>
+<h2>Program to use arbitrary keyword arguments.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_12.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_12.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">my_function</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+<span class="n">my_function</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">course</span><span class="o">=</span><span class="s2">"BCA"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">&lt;class &#x27;dict&#x27;&gt;
+name : Aman
+age : 20
+course : BCA</pre>
+<h3>How it works</h3><p>The use of **kwargs in the function definition allows my_function() to accept any number of keyword arguments. The arguments are collected into the kwargs dictionary, where the keys are the argument names and the values are the corresponding argument values.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_12.py&quot;, &quot;argv&quot;: [&quot;program_7_12.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-12">program_7_12.py</label>
+<textarea id="ed-p7-12" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">def my_function(**kwargs):
+    print(type(kwargs))
+    for key, value in kwargs.items():
+        print(key, &quot;:&quot;, value)
+
+my_function(name=&quot;Aman&quot;, age=20, course=&quot;BCA&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-13">
+<div class="kicker">Program 7.13 <span class="muted">· 13 of 34 in this chapter</span></div>
+<h2>Program to combine different kinds of parameters.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_13.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_13.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">order</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="o">*</span><span class="n">items</span><span class="p">,</span> <span class="n">discount</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">details</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Customer:"</span><span class="p">,</span> <span class="n">customer</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Items:"</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Discount:"</span><span class="p">,</span> <span class="n">discount</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Details:"</span><span class="p">,</span> <span class="n">details</span><span class="p">)</span>
+
+<span class="n">order</span><span class="p">(</span><span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"Pen"</span><span class="p">,</span> <span class="s2">"Notebook"</span><span class="p">,</span> <span class="n">discount</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Mohali"</span><span class="p">,</span> <span class="n">paid</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Customer: Riya
+Items: (&#x27;Pen&#x27;, &#x27;Notebook&#x27;)
+Discount: 10
+Details: {&#x27;city&#x27;: &#x27;Mohali&#x27;, &#x27;paid&#x27;: True}</pre>
+<h3>How it works</h3><p>The first argument goes to customer. The remaining positional arguments are collected in the tuple items. discount is given by name. The remaining keyword arguments, city and paid, are collected in the dictionary details.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_13.py&quot;, &quot;argv&quot;: [&quot;program_7_13.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-13">program_7_13.py</label>
+<textarea id="ed-p7-13" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">def order(customer, *items, discount=0, **details):
+    print(&quot;Customer:&quot;, customer)
+    print(&quot;Items:&quot;, items)
+    print(&quot;Discount:&quot;, discount)
+    print(&quot;Details:&quot;, details)
+
+order(&quot;Riya&quot;, &quot;Pen&quot;, &quot;Notebook&quot;, discount=10, city=&quot;Mohali&quot;, paid=True)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-14">
+<div class="kicker">Program 7.14 <span class="muted">· 14 of 34 in this chapter</span></div>
+<h2>Program to demonstrate the LEGB rule.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_14.py"><pre class="code"><code><span class="n">x</span> <span class="o">=</span> <span class="s2">"global x"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">outer</span><span class="p">():</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="s2">"enclosing x"</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inner</span><span class="p">():</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="s2">"local x"</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">inner</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">outer</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="s2">"LEGB"</span><span class="p">))</span>         <span class="c1"># len is found in the built-in scope</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">local x
+enclosing x
+global x
+4</pre>
+<h3>How it works</h3><p>Inside inner(), the name x is found in the local scope, so &quot;local x&quot; is printed. Inside outer(), the local x of outer() is used, which is the enclosing scope for inner(). At the top level, the global x is used. The name len is not defined anywhere in the program, so Python finds it in the built-in scope.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_14.py&quot;, &quot;argv&quot;: [&quot;program_7_14.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-14">program_7_14.py</label>
+<textarea id="ed-p7-14" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">x = &quot;global x&quot;
+
+def outer():
+    x = &quot;enclosing x&quot;
+    def inner():
+        x = &quot;local x&quot;
+        print(x)
+    inner()
+    print(x)
+
+outer()
+print(x)
+print(len(&quot;LEGB&quot;))         # len is found in the built-in scope</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-15">
+<div class="kicker">Program 7.15 <span class="muted">· 15 of 34 in this chapter</span></div>
+<h2>Program to show local and global variables.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_15.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_15.py"><pre class="code"><code><span class="n">count</span> <span class="o">=</span> <span class="mi">10</span>                    <span class="c1"># global variable</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">():</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="s2">"Inside function"</span>   <span class="c1"># local variable</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+
+<span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Outside function"</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Inside function 10
+Outside function 10
+NameError: name &#x27;message&#x27; is not defined</pre>
+<h3>How it works</h3><p>count is a global variable, so it can be read both inside and outside the function. message is a local variable of show(); it exists only while the function runs. Trying to print it outside the function raises a NameError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_15.py&quot;, &quot;argv&quot;: [&quot;program_7_15.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-15">program_7_15.py</label>
+<textarea id="ed-p7-15" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">count = 10                    # global variable
+
+def show():
+    message = &quot;Inside function&quot;   # local variable
+    print(message, count)
+
+show()
+print(&quot;Outside function&quot;, count)
+print(message)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-16">
+<div class="kicker">Program 7.16 <span class="muted">· 16 of 34 in this chapter</span></div>
+<h2>Program to show the need for the global statement.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_16.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_16.py"><pre class="code"><code><span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">without_global</span><span class="p">():</span>
+    <span class="n">counter</span> <span class="o">=</span> <span class="mi">5</span>            <span class="c1"># creates a new local variable</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Inside:"</span><span class="p">,</span> <span class="n">counter</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">with_global</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">counter</span>
+    <span class="n">counter</span> <span class="o">=</span> <span class="n">counter</span> <span class="o">+</span> <span class="mi">1</span>  <span class="c1"># changes the global variable</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Inside:"</span><span class="p">,</span> <span class="n">counter</span><span class="p">)</span>
+
+<span class="n">without_global</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Outside:"</span><span class="p">,</span> <span class="n">counter</span><span class="p">)</span>
+<span class="n">with_global</span><span class="p">()</span>
+<span class="n">with_global</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Outside:"</span><span class="p">,</span> <span class="n">counter</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Inside: 5
+Outside: 0
+Inside: 1
+Inside: 2
+Outside: 2</pre>
+<h3>How it works</h3><p>In without_global(), the assignment creates a local variable counter, so the global counter remains 0. In with_global(), the statement global counter makes the function use the global variable, so each call increases it by 1. If global counter were removed from with_global(), the statement counter = counter + 1 would raise an UnboundLocalError, because Python would treat counter as a local variable that has no value yet.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_16.py&quot;, &quot;argv&quot;: [&quot;program_7_16.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-16">program_7_16.py</label>
+<textarea id="ed-p7-16" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">counter = 0
+
+def without_global():
+    counter = 5            # creates a new local variable
+    print(&quot;Inside:&quot;, counter)
+
+def with_global():
+    global counter
+    counter = counter + 1  # changes the global variable
+    print(&quot;Inside:&quot;, counter)
+
+without_global()
+print(&quot;Outside:&quot;, counter)
+with_global()
+with_global()
+print(&quot;Outside:&quot;, counter)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-17">
+<div class="kicker">Program 7.17 <span class="muted">· 17 of 34 in this chapter</span></div>
+<h2>Program to use the nonlocal statement.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_17.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_17.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">outer</span><span class="p">():</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">():</span>
+        <span class="k">nonlocal</span> <span class="n">count</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">increment</span><span class="p">()</span>
+    <span class="n">increment</span><span class="p">()</span>
+    <span class="n">increment</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Count:"</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+
+<span class="n">outer</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Count: 3</pre>
+<h3>How it works</h3><p>count is a local variable of outer() and an enclosing variable for increment(). Because of nonlocal count, each call to increment() changes the count of outer(). After three calls, the value is 3.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_17.py&quot;, &quot;argv&quot;: [&quot;program_7_17.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-17">program_7_17.py</label>
+<textarea id="ed-p7-17" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">def outer():
+    count = 0
+    def increment():
+        nonlocal count
+        count = count + 1
+    increment()
+    increment()
+    increment()
+    print(&quot;Count:&quot;, count)
+
+outer()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-18">
+<div class="kicker">Program 7.18 <span class="muted">· 18 of 34 in this chapter</span></div>
+<h2>Program to create and use lambda functions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_18.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_18.py"><pre class="code"><code><span class="n">square</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">square</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+
+<span class="n">add</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">marks</span><span class="p">:</span> <span class="s2">"Pass"</span> <span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span> <span class="k">else</span> <span class="s2">"Fail"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">(</span><span class="mi">65</span><span class="p">),</span> <span class="n">result</span><span class="p">(</span><span class="mi">32</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">((</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">25
+30
+Pass Fail
+24</pre>
+<h3>How it works</h3><p>In the first example, the anonymous function calculates the square of a number. Here, square is a variable that stores a reference to the lambda function. In the second example, the function accepts two numbers and returns their sum. The third lambda function uses a conditional expression as its single expression. In the last line, a lambda function is created and called immediately without storing it in a variable.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_18.py&quot;, &quot;argv&quot;: [&quot;program_7_18.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-18">program_7_18.py</label>
+<textarea id="ed-p7-18" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">square = lambda x: x * x
+print(square(5))
+
+add = lambda a, b: a + b
+print(add(10, 20))
+
+result = lambda marks: &quot;Pass&quot; if marks &gt;= 40 else &quot;Fail&quot;
+print(result(65), result(32))
+
+print((lambda x, y: x * y)(4, 6))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-19">
+<div class="kicker">Program 7.19 <span class="muted">· 19 of 34 in this chapter</span></div>
+<h2>Program to use lambda functions with sorted(), max(), map() and filter().</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_19.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_19.py"><pre class="code"><code><span class="n">students</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Aman"</span><span class="p">,</span> <span class="mi">72</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Riya"</span><span class="p">,</span> <span class="mi">91</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Karan"</span><span class="p">,</span> <span class="mi">65</span><span class="p">)]</span>
+<span class="n">by_marks</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+
+<span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+<span class="n">doubled</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">numbers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doubled</span><span class="p">)</span>
+<span class="n">evens</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">numbers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">evens</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[(&#x27;Karan&#x27;, 65), (&#x27;Aman&#x27;, 72), (&#x27;Riya&#x27;, 91)]
+(&#x27;Riya&#x27;, 91)
+[2, 4, 6, 8, 10, 12]
+[2, 4, 6]</pre>
+<h3>How it works</h3><p>The key function lambda s: s[1] returns the marks of a student, so sorted() arranges the students by marks and max() finds the student with the highest marks. map() doubles every number, and filter() keeps only the even numbers.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_19.py&quot;, &quot;argv&quot;: [&quot;program_7_19.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-19">program_7_19.py</label>
+<textarea id="ed-p7-19" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">students = [(&quot;Aman&quot;, 72), (&quot;Riya&quot;, 91), (&quot;Karan&quot;, 65)]
+by_marks = sorted(students, key=lambda s: s[1])
+print(by_marks)
+print(max(students, key=lambda s: s[1]))
+
+numbers = [1, 2, 3, 4, 5, 6]
+doubled = list(map(lambda n: n * 2, numbers))
+print(doubled)
+evens = list(filter(lambda n: n % 2 == 0, numbers))
+print(evens)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-20">
+<div class="kicker">Program 7.20 <span class="muted">· 20 of 34 in this chapter</span></div>
+<h2>Program to create a closure.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_20.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_20.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">outer</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inner</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">inner</span>
+
+<span class="n">greet</span> <span class="o">=</span> <span class="n">outer</span><span class="p">(</span><span class="s2">"Good Morning"</span><span class="p">)</span>
+<span class="n">farewell</span> <span class="o">=</span> <span class="n">outer</span><span class="p">(</span><span class="s2">"Good Night"</span><span class="p">)</span>
+<span class="n">greet</span><span class="p">()</span>
+<span class="n">farewell</span><span class="p">()</span>
+<span class="n">greet</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="o">.</span><span class="vm">__closure__</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">cell_contents</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Good Morning
+Good Night
+Good Morning
+Good Morning</pre>
+<h3>How it works</h3><p>When outer(&quot;Good Morning&quot;) is called, it creates the function inner(), which uses the variable message, and returns it without calling it. The variable greet now refers to this inner function. Although outer() has finished, greet() still prints &quot;Good Morning&quot;, because the closure has remembered the value of message. The second call to outer() creates a separate closure that remembers &quot;Good Night&quot;. The remembered value is stored in the attribute __closure__ of the function, as the last line shows.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_20.py&quot;, &quot;argv&quot;: [&quot;program_7_20.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-20">program_7_20.py</label>
+<textarea id="ed-p7-20" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">def outer(message):
+    def inner():
+        print(message)
+    return inner
+
+greet = outer(&quot;Good Morning&quot;)
+farewell = outer(&quot;Good Night&quot;)
+greet()
+farewell()
+greet()
+print(greet.__closure__[0].cell_contents)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-21">
+<div class="kicker">Program 7.21 <span class="muted">· 21 of 34 in this chapter</span></div>
+<h2>Program to keep a running count using a closure.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_21.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_21.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">make_counter</span><span class="p">():</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">counter</span><span class="p">():</span>
+        <span class="k">nonlocal</span> <span class="n">count</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">count</span>
+    <span class="k">return</span> <span class="n">counter</span>
+
+<span class="n">visitor</span> <span class="o">=</span> <span class="n">make_counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">visitor</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">visitor</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">visitor</span><span class="p">())</span>
+
+<span class="n">other</span> <span class="o">=</span> <span class="n">make_counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">other</span><span class="p">())</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1
+2
+3
+1</pre>
+<h3>How it works</h3><p>Each call to visitor() increases the remembered count by 1 and returns it, so the values 1, 2 and 3 are printed. other is a new closure created by a second call to make_counter(), so it has its own count, starting again from 1. The two counters do not affect each other.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_21.py&quot;, &quot;argv&quot;: [&quot;program_7_21.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-21">program_7_21.py</label>
+<textarea id="ed-p7-21" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">def make_counter():
+    count = 0
+    def counter():
+        nonlocal count
+        count = count + 1
+        return count
+    return counter
+
+visitor = make_counter()
+print(visitor())
+print(visitor())
+print(visitor())
+
+other = make_counter()
+print(other())</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-22">
+<div class="kicker">Program 7.22 <span class="muted">· 22 of 34 in this chapter</span></div>
+<h2>Program to create functions using a function factory.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_22.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_22.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">make_multiplier</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">multiply</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">multiply</span>
+
+<span class="n">double</span> <span class="o">=</span> <span class="n">make_multiplier</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">triple</span> <span class="o">=</span> <span class="n">make_multiplier</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">triple</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_gst_calculator</span><span class="p">(</span><span class="n">rate</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">amount</span> <span class="o">+</span> <span class="n">amount</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">/</span> <span class="mi">100</span>
+    <span class="k">return</span> <span class="n">calculate</span>
+
+<span class="n">gst_5</span> <span class="o">=</span> <span class="n">make_gst_calculator</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">gst_18</span> <span class="o">=</span> <span class="n">make_gst_calculator</span><span class="p">(</span><span class="mi">18</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gst_5</span><span class="p">(</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gst_18</span><span class="p">(</span><span class="mi">1000</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">20
+30
+1050.0
+1180.0</pre>
+<h3>How it works</h3><p>make_multiplier() is a function factory. double remembers n = 2 and triple remembers n = 3, so the same code gives different results. Similarly, make_gst_calculator() produces one function for 5 per cent GST and another for 18 per cent GST: ₹1000 plus 5 per cent is ₹1050, and ₹1000 plus 18 per cent is ₹1180.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_22.py&quot;, &quot;argv&quot;: [&quot;program_7_22.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-22">program_7_22.py</label>
+<textarea id="ed-p7-22" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="20">def make_multiplier(n):
+    def multiply(x):
+        return x * n
+    return multiply
+
+double = make_multiplier(2)
+triple = make_multiplier(3)
+print(double(10))
+print(triple(10))
+
+def make_gst_calculator(rate):
+    def calculate(amount):
+        return amount + amount * rate / 100
+    return calculate
+
+gst_5 = make_gst_calculator(5)
+gst_18 = make_gst_calculator(18)
+print(gst_5(1000))
+print(gst_18(1000))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-23">
+<div class="kicker">Program 7.23 <span class="muted">· 23 of 34 in this chapter</span></div>
+<h2>Program to treat functions as first-class objects.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_23.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_23.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">shout</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">whisper</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="n">speak</span> <span class="o">=</span> <span class="n">shout</span>                      <span class="c1"># assigning a function to a variable</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">speak</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">))</span>
+
+<span class="n">actions</span> <span class="o">=</span> <span class="p">[</span><span class="n">shout</span><span class="p">,</span> <span class="n">whisper</span><span class="p">]</span>         <span class="c1"># storing functions in a list</span>
+<span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="n">actions</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">action</span><span class="p">(</span><span class="s2">"Python"</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">shout</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">speak</span> <span class="ow">is</span> <span class="n">shout</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">HELLO
+PYTHON
+python
+&lt;class &#x27;function&#x27;&gt;
+True</pre>
+<h3>How it works</h3><p>The statement speak = shout does not call shout(); it makes speak refer to the same function object, so speak(&quot;Hello&quot;) works like shout(&quot;Hello&quot;). The two functions are stored in a list and called one by one in a loop. type() shows that a function is an object of the class function.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_23.py&quot;, &quot;argv&quot;: [&quot;program_7_23.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-23">program_7_23.py</label>
+<textarea id="ed-p7-23" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">def shout(text):
+    return text.upper()
+
+def whisper(text):
+    return text.lower()
+
+speak = shout                      # assigning a function to a variable
+print(speak(&quot;Hello&quot;))
+
+actions = [shout, whisper]         # storing functions in a list
+for action in actions:
+    print(action(&quot;Python&quot;))
+
+print(type(shout))
+print(speak is shout)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-24">
+<div class="kicker">Program 7.24 <span class="muted">· 24 of 34 in this chapter</span></div>
+<h2>Program to create higher-order functions.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_24.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_24.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_to_all</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">apply_to_all</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">apply_to_all</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Punjab"</span><span class="p">,</span> <span class="s2">"Goa"</span><span class="p">,</span> <span class="s2">"Kerala"</span><span class="p">]))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">choose_operation</span><span class="p">(</span><span class="n">op</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"+"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+    <span class="k">return</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span>
+
+<span class="n">operation</span> <span class="o">=</span> <span class="n">choose_operation</span><span class="p">(</span><span class="s2">"+"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">operation</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[1, 4, 9, 16]
+[6, 3, 6]
+22</pre>
+<h3>How it works</h3><p>apply_to_all() is a higher-order function because it receives a function func and calls it for each value. It works with the user-defined function square() and with the built-in function len(). choose_operation() is also a higher-order function because it returns a function; here it returns the addition function, which gives 22.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_24.py&quot;, &quot;argv&quot;: [&quot;program_7_24.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-24">program_7_24.py</label>
+<textarea id="ed-p7-24" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="19">def apply_to_all(func, values):
+    result = []
+    for v in values:
+        result.append(func(v))
+    return result
+
+def square(n):
+    return n * n
+
+print(apply_to_all(square, [1, 2, 3, 4]))
+print(apply_to_all(len, [&quot;Punjab&quot;, &quot;Goa&quot;, &quot;Kerala&quot;]))
+def choose_operation(op):
+    if op == &quot;+&quot;:
+        return lambda a, b: a + b
+    return lambda a, b: a - b
+
+operation = choose_operation(&quot;+&quot;)
+print(operation(15, 7))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-25">
+<div class="kicker">Program 7.25 <span class="muted">· 25 of 34 in this chapter</span></div>
+<h2>Program to define a decorator and apply it manually and with the @ symbol.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_25.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_25.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">show_border</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"*"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+        <span class="n">func</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"*"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome to Python"</span><span class="p">)</span>
+
+<span class="n">greet</span> <span class="o">=</span> <span class="n">show_border</span><span class="p">(</span><span class="n">greet</span><span class="p">)</span>      <span class="c1"># applying the decorator manually</span>
+<span class="n">greet</span><span class="p">()</span>
+
+<span class="nd">@show_border</span>                    <span class="c1"># applying the decorator with @</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">notice</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Exams start Monday"</span><span class="p">)</span>
+
+<span class="n">notice</span><span class="p">()</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">********************
+Welcome to Python
+********************
+********************
+Exams start Monday
+********************</pre>
+<h3>How it works</h3><p>show_border() receives a function and returns wrapper(), which prints a border, calls the original function, and prints another border. After greet = show_border(greet), the name greet refers to the wrapper, so calling greet() prints the message between two borders. The line @show_border above notice() does the same work automatically. The code of greet() and notice() itself is not changed.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_25.py&quot;, &quot;argv&quot;: [&quot;program_7_25.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-25">program_7_25.py</label>
+<textarea id="ed-p7-25" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="19">def show_border(func):
+    def wrapper():
+        print(&quot;*&quot; * 20)
+        func()
+        print(&quot;*&quot; * 20)
+    return wrapper
+
+def greet():
+    print(&quot;Welcome to Python&quot;)
+
+greet = show_border(greet)      # applying the decorator manually
+greet()
+
+@show_border                    # applying the decorator with @
+def notice():
+    print(&quot;Exams start Monday&quot;)
+
+notice()</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-26">
+<div class="kicker">Program 7.26 <span class="muted">· 26 of 34 in this chapter</span></div>
+<h2>Program to use a decorator with functions that take arguments and return values.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_26.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_26.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">log_call</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Calling"</span><span class="p">,</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"with"</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="nd">@log_call</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+
+<span class="nd">@log_call</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">base</span> <span class="o">**</span> <span class="n">exp</span>
+
+<span class="n">total</span> <span class="o">=</span> <span class="n">add</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="n">value</span> <span class="o">=</span> <span class="n">power</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Final values:"</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Calling add with (15, 25) {}
+add returned 40
+Calling power with (3,) {&#x27;exp&#x27;: 4}
+power returned 81
+Final values: 40 81</pre>
+<h3>How it works</h3><p>The same decorator log_call is applied to two different functions. The wrapper receives the arguments in args and kwargs, prints them, calls the original function with the same arguments, prints the result and returns it. Because the wrapper returns result, the decorated functions still give their values, 40 and 81, to the caller. func.__name__ gives the name of the original function.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_26.py&quot;, &quot;argv&quot;: [&quot;program_7_26.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-26">program_7_26.py</label>
+<textarea id="ed-p7-26" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="20">def log_call(func):
+    def wrapper(*args, **kwargs):
+        print(&quot;Calling&quot;, func.__name__, &quot;with&quot;, args, kwargs)
+        result = func(*args, **kwargs)
+        print(func.__name__, &quot;returned&quot;, result)
+        return result
+    return wrapper
+
+@log_call
+def add(a, b):
+    return a + b
+
+@log_call
+def power(base, exp=2):
+    return base ** exp
+
+total = add(15, 25)
+value = power(3, exp=4)
+print(&quot;Final values:&quot;, total, value)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-27">
+<div class="kicker">Program 7.27 <span class="muted">· 27 of 34 in this chapter</span></div>
+<h2>Program to validate input using a decorator.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_27.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_27.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">positive_only</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Error: negative value"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"not allowed"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="nd">@positive_only</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">square_root</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">**</span> <span class="mf">0.5</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">square_root</span><span class="p">(</span><span class="mi">49</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">square_root</span><span class="p">(</span><span class="o">-</span><span class="mi">9</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">7.0
+Error: negative value -9 not allowed
+None</pre>
+<h3>How it works</h3><p>For 49, the wrapper finds the value valid and calls square_root(), which returns 7.0. For -9, the wrapper prints an error and returns None without calling the original function. The validation is written once in the decorator and can be added to any function with one line.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_27.py&quot;, &quot;argv&quot;: [&quot;program_7_27.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-27">program_7_27.py</label>
+<textarea id="ed-p7-27" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">def positive_only(func):
+    def wrapper(n):
+        if n &lt; 0:
+            print(&quot;Error: negative value&quot;, n, &quot;not allowed&quot;)
+            return None
+        return func(n)
+    return wrapper
+
+@positive_only
+def square_root(n):
+    return n ** 0.5
+
+print(square_root(49))
+print(square_root(-9))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-28">
+<div class="kicker">Program 7.28 <span class="muted">· 28 of 34 in this chapter</span></div>
+<h2>Program to find the factorial of a number using recursion.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_28.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_28.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>                         <span class="c1"># base case</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>        <span class="c1"># recursive case</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial of 5 is"</span><span class="p">,</span> <span class="n">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial of 0 is"</span><span class="p">,</span> <span class="n">factorial</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Factorial of 5 is 120
+Factorial of 0 is 1</pre>
+<h3>How it works</h3><p>factorial(5) cannot be answered directly, so it calls factorial(4), which calls factorial(3), and so on, until factorial(1) reaches the base case and returns 1. The pending multiplications are then completed in reverse order: 2 × 1 = 2, 3 × 2 = 6, 4 × 6 = 24 and 5 × 24 = 120.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_28.py&quot;, &quot;argv&quot;: [&quot;program_7_28.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-28">program_7_28.py</label>
+<textarea id="ed-p7-28" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">def factorial(n):
+    if n &lt;= 1:                         # base case
+        return 1
+    return n * factorial(n - 1)        # recursive case
+
+print(&quot;Factorial of 5 is&quot;, factorial(5))
+print(&quot;Factorial of 0 is&quot;, factorial(0))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-29">
+<div class="kicker">Program 7.29 <span class="muted">· 29 of 34 in this chapter</span></div>
+<h2>Program to show the error caused by a missing base case.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_29.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_29.py"><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Recursion limit:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrecursionlimit</span><span class="p">())</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">countdown</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+    <span class="n">countdown</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>          <span class="c1"># no base case</span>
+
+<span class="n">countdown</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Recursion limit: 1000
+3 2 1 0 -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -12 -13 -14 -15 -16 -17 -18 -19 -20 -21 -22 -23 -24 -25 -26 -27 -28 -29 -30 - ... -984 -985 -986 -987 -988 -989 -990 -991 -992 -993 -994 -995 
+RecursionError: maximum recursion depth exceeded</pre>
+<h3>How it works</h3><p>countdown() always calls itself and has no base case, so the values keep decreasing past zero; the output is shortened here with .... When the number of frames reaches the limit, Python raises a RecursionError. Adding the base case if n == 0: return at the beginning of the function would stop the recursion at 0.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_29.py&quot;, &quot;argv&quot;: [&quot;program_7_29.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-29">program_7_29.py</label>
+<textarea id="ed-p7-29" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">import sys
+print(&quot;Recursion limit:&quot;, sys.getrecursionlimit())
+def countdown(n):
+    print(n, end=&quot; &quot;)
+    countdown(n - 1)          # no base case
+
+countdown(3)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-30">
+<div class="kicker">Program 7.30 <span class="muted">· 30 of 34 in this chapter</span></div>
+<h2>Program to find the sum of digits and the power of a number using recursion.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_30.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_30.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">digit_sum</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">digit_sum</span><span class="p">(</span><span class="n">n</span> <span class="o">//</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">exp</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">base</span> <span class="o">*</span> <span class="n">power</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of digits of 4528:"</span><span class="p">,</span> <span class="n">digit_sum</span><span class="p">(</span><span class="mi">4528</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2 raised to 10:"</span><span class="p">,</span> <span class="n">power</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Sum of digits of 4528: 19
+2 raised to 10: 1024</pre>
+<h3>How it works</h3><p>digit_sum(4528) adds 8 to digit_sum(452), which adds 2 to digit_sum(45), and so on, until digit_sum(0) returns 0; the total is 8 + 2 + 5 + 4 = 19. power(2, 10) multiplies 2 by power(2, 9) and continues until power(2, 0) returns 1.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_30.py&quot;, &quot;argv&quot;: [&quot;program_7_30.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-30">program_7_30.py</label>
+<textarea id="ed-p7-30" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">def digit_sum(n):
+    if n == 0:
+        return 0
+    return n % 10 + digit_sum(n // 10)
+
+def power(base, exp):
+    if exp == 0:
+        return 1
+    return base * power(base, exp - 1)
+print(&quot;Sum of digits of 4528:&quot;, digit_sum(4528))
+print(&quot;2 raised to 10:&quot;, power(2, 10))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-31">
+<div class="kicker">Program 7.31 <span class="muted">· 31 of 34 in this chapter</span></div>
+<h2>Program to trace the recursive calculation of the Fibonacci numbers.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_31.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_31.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="n">indent</span> <span class="o">=</span> <span class="s2">"    "</span> <span class="o">*</span> <span class="n">depth</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">indent</span> <span class="o">+</span> <span class="s2">"fib("</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="s2">") called"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">n</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">indent</span> <span class="o">+</span> <span class="s2">"fib("</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="s2">") returns "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Answer:"</span><span class="p">,</span> <span class="n">fib</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">fib(3) called
+    fib(2) called
+        fib(1) called
+        fib(1) returns 1
+        fib(0) called
+        fib(0) returns 0
+    fib(2) returns 1
+    fib(1) called
+    fib(1) returns 1
+fib(3) returns 2
+Answer: 2</pre>
+<h3>How it works</h3><p>The Fibonacci sequence is 0, 1, 1, 2, 3, 5, …, where each number is the sum of the previous two; fib(0) is 0 and fib(1) is 1. The extra parameter depth is used only to indent the messages so that each level of recursion is visible. fib(3) calls fib(2) and fib(1); fib(2) in turn calls fib(1) and fib(0), which are base cases. The results are added as the calls return: fib(2) returns 1 + 0 = 1, and fib(3) returns 1 + 1 = 2. The trace also shows that fib(1) is calculated twice; this repeated work makes this simple recursive version slow for large values of n.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_31.py&quot;, &quot;argv&quot;: [&quot;program_7_31.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-31">program_7_31.py</label>
+<textarea id="ed-p7-31" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">def fib(n, depth=0):
+    indent = &quot;    &quot; * depth
+    print(indent + &quot;fib(&quot; + str(n) + &quot;) called&quot;)
+    if n &lt;= 1:
+        result = n
+    else:
+        result = fib(n - 1, depth + 1) + fib(n - 2, depth + 1)
+    print(indent + &quot;fib(&quot; + str(n) + &quot;) returns &quot; + str(result))
+    return result
+
+print(&quot;Answer:&quot;, fib(3))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-32">
+<div class="kicker">Program 7.32 <span class="muted">· 32 of 34 in this chapter</span></div>
+<h2>Program to show how yield pauses and resumes a generator function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_32.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_32.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">simple_generator</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Starting"</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Resumed after first yield"</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="mi">2</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Resumed after second yield"</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="mi">3</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Finished"</span><span class="p">)</span>
+
+<span class="n">gen</span> <span class="o">=</span> <span class="n">simple_generator</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">gen</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">&lt;class &#x27;generator&#x27;&gt;
+Starting
+1
+Resumed after first yield
+2
+Resumed after second yield
+3
+Finished</pre>
+<h3>How it works</h3><p>Calling simple_generator() only creates the generator object; &quot;Starting&quot; is not printed at that time. The first next(gen) runs the body up to the first yield and returns 1. Each later next() resumes from where the function paused. After the third value, the for loop requests another value; the function prints &quot;Finished&quot; and ends, so the loop receives no value and stops. Calling next(gen) at this point would raise the exception StopIteration, which a for loop handles automatically.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_32.py&quot;, &quot;argv&quot;: [&quot;program_7_32.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-32">program_7_32.py</label>
+<textarea id="ed-p7-32" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">def simple_generator():
+    print(&quot;Starting&quot;)
+    yield 1
+    print(&quot;Resumed after first yield&quot;)
+    yield 2
+    print(&quot;Resumed after second yield&quot;)
+    yield 3
+    print(&quot;Finished&quot;)
+
+gen = simple_generator()
+print(type(gen))
+print(next(gen))
+print(next(gen))
+for value in gen:
+    print(value)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-33">
+<div class="kicker">Program 7.33 <span class="muted">· 33 of 34 in this chapter</span></div>
+<h2>Program to generate the Fibonacci series using a generator function.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_33.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_33.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">fibonacci</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">a</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+
+<span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="n">fibonacci</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">fibonacci</span><span class="p">(</span><span class="mi">6</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">fibonacci</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">0 1 1 2 3 5 8 13 21 34 
+[0, 1, 1, 2, 3, 5]
+88</pre>
+<h3>How it works</h3><p>The variables a and b form the iteration state. Each time yield a gives a value, the generator pauses; when resumed, it calculates the next pair of numbers and continues the loop. A new generator object is created by each call to fibonacci(), so the series can be used in a for loop, converted into a list, or passed to sum(). The sum of the first ten Fibonacci numbers is 88.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_33.py&quot;, &quot;argv&quot;: [&quot;program_7_33.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-33">program_7_33.py</label>
+<textarea id="ed-p7-33" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">def fibonacci(count):
+    a, b = 0, 1
+    for _ in range(count):
+        yield a
+        a, b = b, a + b
+
+for number in fibonacci(10):
+    print(number, end=&quot; &quot;)
+print()
+print(list(fibonacci(6)))
+print(sum(fibonacci(10)))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p7-34">
+<div class="kicker">Program 7.34 <span class="muted">· 34 of 34 in this chapter</span></div>
+<h2>Program to produce values lazily from an infinite generator.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_7_34.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_7_34.py"><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">even_numbers</span><span class="p">():</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">n</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">2</span>
+
+<span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">even_numbers</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_marks</span><span class="p">(</span><span class="n">marks</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  processing"</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">m</span> <span class="o">*</span> <span class="mf">1.1</span>
+
+<span class="n">scaled</span> <span class="o">=</span> <span class="n">read_marks</span><span class="p">([</span><span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">70</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Generator created"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">scaled</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">0 2 4 6 8 10 
+Generator created
+  processing 50
+55.00000000000001</pre>
+<h3>How it works</h3><p>even_numbers() contains an infinite loop, but it is safe because each value is produced only when the for loop asks for it; the break stops the loop after 10. In the second part, &quot;Generator created&quot; is printed before any mark is processed, which shows that no work is done until a value is requested. next(scaled) processes only the first mark; 60 and 70 are not processed at all. The value 55.00000000000001 shows the small rounding error of floating-point arithmetic.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_7_34.py&quot;, &quot;argv&quot;: [&quot;program_7_34.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p7-34">program_7_34.py</label>
+<textarea id="ed-p7-34" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="21">def even_numbers():
+    n = 0
+    while True:
+        yield n
+        n = n + 2
+
+for value in even_numbers():
+    if value &gt; 10:
+        break
+    print(value, end=&quot; &quot;)
+print()
+
+def read_marks(marks):
+    for m in marks:
+        print(&quot;  processing&quot;, m)
+        yield m * 1.1
+
+scaled = read_marks([50, 60, 70])
+print(&quot;Generator created&quot;)
+print(next(scaled))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Calling a function before defining it.</b> Python runs top to bottom, so the def must come before the first call.</li><li><b>Using a mutable default argument.</b> def add(x, items=[]) shares one list across calls. Use items=None and create the list inside.</li><li><b>Changing a global without global.</b> Assigning to a global name inside a function creates a new local variable unless global is declared.</li><li><b>Recursion without a base case.</b> Every recursive function needs a condition that stops the calls; otherwise RecursionError is raised.</li><li><b>Printing instead of returning.</b> A function without return gives None, so total = add(2, 3) stores None if add() only prints.</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. What is the difference between a parameter and an argument?</summary><p>A parameter is the name in the function definition; an argument is the value passed in the call.</p></details><details class="qa"><summary>Q2. What do *args and **kwargs collect?</summary><p>*args collects extra positional arguments into a tuple; **kwargs collects extra keyword arguments into a dictionary.</p></details><details class="qa"><summary>Q3. Explain the LEGB rule.</summary><p>Python looks up a name in the Local, Enclosing, Global and Built-in scopes, in that order.</p></details><details class="qa"><summary>Q4. What is a closure?</summary><p>An inner function that remembers the variables of its enclosing function even after that function has returned.</p></details><details class="qa"><summary>Q5. What is a decorator?</summary><p>A function that takes a function and returns a new function that adds behaviour, applied with @name.</p></details><details class="qa"><summary>Q6. How is yield different from return?</summary><p>return ends the function; yield gives a value and pauses the function, keeping its state for the next call.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch06.html">&larr; Chapter 6: Control Structures and Comprehensions</a><a class="pn nx" href="ch08.html">Chapter 8: Modules, Packages and pip &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

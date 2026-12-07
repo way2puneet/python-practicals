@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: Strings | Python Practicals</title>
+<meta name="description" content="Chapter 3 programs of Programming with Python: Strings.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23305f8c'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffd54a' font-family='monospace' font-weight='700'%3Epy%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo">py</span><span>Python Practicals</span></a>
+<nav><a href="index.html">Programs</a><a href="setup.html">Setup</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="top">
+<div class="kicker">Chapter 3 of 11</div>
+<h1>Strings</h1>
+<p class="lead">Creating, indexing, slicing and traversing strings, string operations and methods, three styles of formatting, and escape sequences.</p>
+<p class="stats"><b>29</b> programs &middot; <b>29</b> run in your browser</p>
+<details class="toc"><summary>All programs in this chapter</summary><ol><li><a href="#p3-1"><span class="n">3.1</span> display strings written with different quotes</a></li><li><a href="#p3-2"><span class="n">3.2</span> create single-line strings</a></li><li><a href="#p3-3"><span class="n">3.3</span> create multiline strings</a></li><li><a href="#p3-4"><span class="n">3.4</span> compare a normal string and a raw string</a></li><li><a href="#p3-5"><span class="n">3.5</span> access characters of a string by indexing</a></li><li><a href="#p3-6"><span class="n">3.6</span> slice a string</a></li><li><a href="#p3-7"><span class="n">3.7</span> slice a string using negative indices</a></li><li><a href="#p3-8"><span class="n">3.8</span> traverse a string using a for loop</a></li><li><a href="#p3-9"><span class="n">3.9</span> traverse a string using a while loop</a></li><li><a href="#p3-10"><span class="n">3.10</span> count the vowels in a string</a></li><li><a href="#p3-11"><span class="n">3.11</span> show that strings are immutable</a></li><li><a href="#p3-12"><span class="n">3.12</span> concatenate strings</a></li><li><a href="#p3-13"><span class="n">3.13</span> repeat a string</a></li><li><a href="#p3-14"><span class="n">3.14</span> compare strings</a></li><li><a href="#p3-15"><span class="n">3.15</span> use membership operators with strings</a></li><li><a href="#p3-16"><span class="n">3.16</span> use case-conversion methods</a></li><li><a href="#p3-17"><span class="n">3.17</span> remove extra spaces from a string</a></li><li><a href="#p3-18"><span class="n">3.18</span> use built-in functions with strings</a></li><li><a href="#p3-19"><span class="n">3.19</span> use searching methods</a></li><li><a href="#p3-20"><span class="n">3.20</span> use testing methods</a></li><li><a href="#p3-21"><span class="n">3.21</span> split strings</a></li><li><a href="#p3-22"><span class="n">3.22</span> join strings</a></li><li><a href="#p3-23"><span class="n">3.23</span> replace text in a string</a></li><li><a href="#p3-24"><span class="n">3.24</span> format strings using percent formatting</a></li><li><a href="#p3-25"><span class="n">3.25</span> format strings using the format() method</a></li><li><a href="#p3-26"><span class="n">3.26</span> format strings using f-strings</a></li><li><a href="#p3-27"><span class="n">3.27</span> format numbers with precision and type codes</a></li><li><a href="#p3-28"><span class="n">3.28</span> print a formatted mark sheet using width and alignment</a></li><li><a href="#p3-29"><span class="n">3.29</span> use escape sequences</a></li></ol></details>
+<p class="local"><b>Running locally:</b> Save the code in your Python folder (for example <code>C:\PythonPrograms</code>) with the file name shown on the code tab, then type <code>python file_name.py</code> in the terminal, or open it in IDLE and press F5.</p>
+</section>
+<article class="prog" id="p3-1">
+<div class="kicker">Program 3.1 <span class="muted">· 1 of 29 in this chapter</span></div>
+<h2>Program to display strings written with different quotes.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_1.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_1.py"><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="s1">'Python'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'''Python'''</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"""Python"""</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Python
+Python
+Python
+Python</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_1.py&quot;, &quot;argv&quot;: [&quot;program_3_1.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-1">program_3_1.py</label>
+<textarea id="ed-p3-1" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">print(&#x27;Python&#x27;)
+print(&quot;Python&quot;)
+print(&#x27;&#x27;&#x27;Python&#x27;&#x27;&#x27;)
+print(&quot;&quot;&quot;Python&quot;&quot;&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-2">
+<div class="kicker">Program 3.2 <span class="muted">· 2 of 29 in this chapter</span></div>
+<h2>Program to create single-line strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_2.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_2.py"><pre class="code"><code><span class="n">city</span> <span class="o">=</span> <span class="s1">'Ludhiana'</span>
+<span class="n">message</span> <span class="o">=</span> <span class="s2">"Welcome to Punjab"</span>
+<span class="n">sentence</span> <span class="o">=</span> <span class="s2">"It's a sunny day"</span>
+<span class="n">quote</span> <span class="o">=</span> <span class="s1">'He said "Hello"'</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">city</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sentence</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">quote</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Ludhiana
+Welcome to Punjab
+It&#x27;s a sunny day
+He said &quot;Hello&quot;</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_2.py&quot;, &quot;argv&quot;: [&quot;program_3_2.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-2">program_3_2.py</label>
+<textarea id="ed-p3-2" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">city = &#x27;Ludhiana&#x27;
+message = &quot;Welcome to Punjab&quot;
+sentence = &quot;It&#x27;s a sunny day&quot;
+quote = &#x27;He said &quot;Hello&quot;&#x27;
+print(city)
+print(message)
+print(sentence)
+print(quote)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-3">
+<div class="kicker">Program 3.3 <span class="muted">· 3 of 29 in this chapter</span></div>
+<h2>Program to create multiline strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_3.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_3.py"><pre class="code"><code><span class="n">address</span> <span class="o">=</span> <span class="s2">"""Government College for Girls,</span>
+<span class="s2">Ludhiana,</span>
+<span class="s2">Punjab"""</span>
+
+<span class="n">poem</span> <span class="o">=</span> <span class="s1">'''Twinkle, twinkle, little star,</span>
+<span class="s1">How I wonder what you are.'''</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">address</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">poem</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Government College for Girls,
+Ludhiana,
+Punjab
+Twinkle, twinkle, little star,
+How I wonder what you are.</pre>
+<h3>How it works</h3><p>The line breaks typed inside the triple quotes become part of the string, so each string is displayed on several lines exactly as it was written.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_3.py&quot;, &quot;argv&quot;: [&quot;program_3_3.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-3">program_3_3.py</label>
+<textarea id="ed-p3-3" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">address = &quot;&quot;&quot;Government College for Girls,
+Ludhiana,
+Punjab&quot;&quot;&quot;
+
+poem = &#x27;&#x27;&#x27;Twinkle, twinkle, little star,
+How I wonder what you are.&#x27;&#x27;&#x27;
+
+print(address)
+print(poem)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-4">
+<div class="kicker">Program 3.4 <span class="muted">· 4 of 29 in this chapter</span></div>
+<h2>Program to compare a normal string and a raw string.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_4.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_4.py"><pre class="code"><code><span class="n">path1</span> <span class="o">=</span> <span class="s2">"C:</span><span class="se">\n</span><span class="s2">ew</span><span class="se">\t</span><span class="s2">est"</span>
+<span class="n">path2</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\new\test"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">path1</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">path2</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">C:
+ew	est
+C:\new\test
+9 11</pre>
+<h3>How it works</h3><p>In path1, \n is read as a newline and \t as a tab, so the path is broken across two lines and contains a tab; its length is 9 characters. In the raw string path2, the backslashes are kept as they are, so the path is displayed correctly and its length is 11 characters.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_4.py&quot;, &quot;argv&quot;: [&quot;program_3_4.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-4">program_3_4.py</label>
+<textarea id="ed-p3-4" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">path1 = &quot;C:\new\test&quot;
+path2 = r&quot;C:\new\test&quot;
+print(path1)
+print(path2)
+print(len(path1), len(path2))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-5">
+<div class="kicker">Program 3.5 <span class="muted">· 5 of 29 in this chapter</span></div>
+<h2>Program to access characters of a string by indexing.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_5.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_5.py"><pre class="code"><code><span class="n">word</span> <span class="o">=</span> <span class="s2">"PYTHON"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">P
+H
+N
+H
+N</pre>
+<h3>How it works</h3><p>word[0] gives the first character and word[3] gives the fourth character. word[-1] gives the last character, and word[-3] gives the third character from the end. Since the length of the string is 6, word[len(word) - 1] is word[5], which is also the last character. Using an index beyond the length, such as word[6], raises an IndexError.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_5.py&quot;, &quot;argv&quot;: [&quot;program_3_5.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-5">program_3_5.py</label>
+<textarea id="ed-p3-5" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">word = &quot;PYTHON&quot;
+print(word[0])
+print(word[3])
+print(word[-1])
+print(word[-3])
+print(word[len(word) - 1])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-6">
+<div class="kicker">Program 3.6 <span class="muted">· 6 of 29 in this chapter</span></div>
+<h2>Program to slice a string.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_6.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_6.py"><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"Hello, World!"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="mi">7</span><span class="p">:</span><span class="mi">12</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="mi">7</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Hello
+World
+Hello
+World!
+Hlo ol!
+!dlroW ,olleH</pre>
+<h3>How it works</h3><p>text[0:5] gives the characters at indexes 0 to 4. text[7:12] gives &quot;World&quot;. Omitting the start index begins the slice at the beginning, and omitting the end index continues it to the end. text[::2] selects every second character, and text[::-1] gives the string in reverse order.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_6.py&quot;, &quot;argv&quot;: [&quot;program_3_6.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-6">program_3_6.py</label>
+<textarea id="ed-p3-6" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">text = &quot;Hello, World!&quot;
+print(text[0:5])
+print(text[7:12])
+print(text[:5])
+print(text[7:])
+print(text[::2])
+print(text[::-1])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-7">
+<div class="kicker">Program 3.7 <span class="muted">· 7 of 29 in this chapter</span></div>
+<h2>Program to slice a string using negative indices.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_7.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_7.py"><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"Hello, World!"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="o">-</span><span class="mi">6</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="o">-</span><span class="mi">6</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[:</span><span class="o">-</span><span class="mi">8</span><span class="p">])</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">World!
+World
+Hello</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_7.py&quot;, &quot;argv&quot;: [&quot;program_3_7.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-7">program_3_7.py</label>
+<textarea id="ed-p3-7" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">text = &quot;Hello, World!&quot;
+print(text[-6:])
+print(text[-6:-1])
+print(text[:-8])</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-8">
+<div class="kicker">Program 3.8 <span class="muted">· 8 of 29 in this chapter</span></div>
+<h2>Program to traverse a string using a for loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_8.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_8.py"><pre class="code"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"Python"</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">P
+y
+t
+h
+o
+n</pre>
+<h3>How it works</h3><p>• The loop picks one character at a time from the string.</p><p>• Each character is printed on a new line.</p><p>• The loop automatically stops at the last character.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_8.py&quot;, &quot;argv&quot;: [&quot;program_3_8.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-8">program_3_8.py</label>
+<textarea id="ed-p3-8" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">name = &quot;Python&quot;
+for ch in name:
+    print(ch)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-9">
+<div class="kicker">Program 3.9 <span class="muted">· 9 of 29 in this chapter</span></div>
+<h2>Program to traverse a string using a while loop.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_9.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_9.py"><pre class="code"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"Python"</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">P
+y
+t
+h
+o
+n</pre>
+<h3>How it works</h3><p>• i represents the index position.</p><p>• len(name) gives the length of the string.</p><p>• Characters are accessed using their index values, and the loop stops when i becomes</p><p>equal to the length of the string.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_9.py&quot;, &quot;argv&quot;: [&quot;program_3_9.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-9">program_3_9.py</label>
+<textarea id="ed-p3-9" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">name = &quot;Python&quot;
+i = 0
+while i &lt; len(name):
+    print(name[i])
+    i = i + 1</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-10">
+<div class="kicker">Program 3.10 <span class="muted">· 10 of 29 in this chapter</span></div>
+<h2>Program to count the vowels in a string.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_10.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_10.py"><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"Education"</span>
+<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"aeiouAEIOU"</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of vowels:"</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Number of vowels: 5</pre>
+<h3>How it works</h3><p>During traversal, each character is checked with the membership operator. The characters E, u, a, i and o are vowels, so the count becomes 5.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_10.py&quot;, &quot;argv&quot;: [&quot;program_3_10.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-10">program_3_10.py</label>
+<textarea id="ed-p3-10" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">text = &quot;Education&quot;
+count = 0
+for ch in text:
+    if ch in &quot;aeiouAEIOU&quot;:
+        count = count + 1
+print(&quot;Number of vowels:&quot;, count)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-11">
+<div class="kicker">Program 3.11 <span class="muted">· 11 of 29 in this chapter</span></div>
+<h2>Program to show that strings are immutable.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_11.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_11.py"><pre class="code"><code><span class="n">word</span> <span class="o">=</span> <span class="s2">"cat"</span>
+<span class="n">new_word</span> <span class="o">=</span> <span class="s2">"b"</span> <span class="o">+</span> <span class="n">word</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">new_word</span><span class="p">)</span>
+<span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"b"</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">cat
+bat
+TypeError: &#x27;str&#x27; object does not support item assignment</pre>
+<h3>How it works</h3><p>The expression &quot;b&quot; + word[1:] creates a new string &quot;bat&quot;, while the original string &quot;cat&quot; stays unchanged. The last statement tries to change the first character of word directly, so Python stops with a TypeError. For the same reason, string methods such as upper() never change the original string; they return a new string.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_11.py&quot;, &quot;argv&quot;: [&quot;program_3_11.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-11">program_3_11.py</label>
+<textarea id="ed-p3-11" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">word = &quot;cat&quot;
+new_word = &quot;b&quot; + word[1:]
+print(word)
+print(new_word)
+word[0] = &quot;b&quot;</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-12">
+<div class="kicker">Program 3.12 <span class="muted">· 12 of 29 in this chapter</span></div>
+<h2>Program to concatenate strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_12.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_12.py"><pre class="code"><code><span class="n">first</span> <span class="o">=</span> <span class="s2">"Puneet"</span>
+<span class="n">last</span> <span class="o">=</span> <span class="s2">"Kumar"</span>
+<span class="n">full_name</span> <span class="o">=</span> <span class="n">first</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">last</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">full_name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll No: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="mi">21</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Puneet Kumar
+Roll No: 21</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_12.py&quot;, &quot;argv&quot;: [&quot;program_3_12.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-12">program_3_12.py</label>
+<textarea id="ed-p3-12" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">first = &quot;Puneet&quot;
+last = &quot;Kumar&quot;
+full_name = first + &quot; &quot; + last
+print(full_name)
+print(&quot;Roll No: &quot; + str(21))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-13">
+<div class="kicker">Program 3.13 <span class="muted">· 13 of 29 in this chapter</span></div>
+<h2>Program to repeat a string.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_13.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_13.py"><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Ha"</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="s2">"ab"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">HaHaHa
+--------------------
+ababab</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_13.py&quot;, &quot;argv&quot;: [&quot;program_3_13.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-13">program_3_13.py</label>
+<textarea id="ed-p3-13" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">print(&quot;Ha&quot; * 3)
+print(&quot;-&quot; * 20)
+print(3 * &quot;ab&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-14">
+<div class="kicker">Program 3.14 <span class="muted">· 14 of 29 in this chapter</span></div>
+<h2>Program to compare strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_14.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_14.py"><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"apple"</span> <span class="o">==</span> <span class="s2">"apple"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"apple"</span> <span class="o">!=</span> <span class="s2">"Apple"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"apple"</span> <span class="o">&lt;</span> <span class="s2">"banana"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Zebra"</span> <span class="o">&lt;</span> <span class="s2">"apple"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cat"</span> <span class="o">&gt;</span> <span class="s2">"car"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+True
+True
+True
+True</pre>
+<h3>How it works</h3><p>&quot;apple&quot; and &quot;Apple&quot; differ in the first character, so they are not equal. In &quot;cat&quot; &gt; &quot;car&quot;, the first two characters are the same, and the third characters are compared: &#x27;t&#x27; has a greater value than &#x27;r&#x27;.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_14.py&quot;, &quot;argv&quot;: [&quot;program_3_14.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-14">program_3_14.py</label>
+<textarea id="ed-p3-14" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">print(&quot;apple&quot; == &quot;apple&quot;)
+print(&quot;apple&quot; != &quot;Apple&quot;)
+print(&quot;apple&quot; &lt; &quot;banana&quot;)
+print(&quot;Zebra&quot; &lt; &quot;apple&quot;)
+print(&quot;cat&quot; &gt; &quot;car&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-15">
+<div class="kicker">Program 3.15 <span class="muted">· 15 of 29 in this chapter</span></div>
+<h2>Program to use membership operators with strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_15.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_15.py"><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"Programming in Python"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Java"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gram"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"java"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">text</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+False
+True
+True</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_15.py&quot;, &quot;argv&quot;: [&quot;program_3_15.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-15">program_3_15.py</label>
+<textarea id="ed-p3-15" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">text = &quot;Programming in Python&quot;
+print(&quot;Python&quot; in text)
+print(&quot;Java&quot; in text)
+print(&quot;gram&quot; in text)
+print(&quot;java&quot; not in text)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-16">
+<div class="kicker">Program 3.16 <span class="muted">· 16 of 29 in this chapter</span></div>
+<h2>Program to use case-conversion methods.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_16.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_16.py"><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"python PROGRAMMING is Fun"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">capitalize</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">title</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">swapcase</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">python programming is fun
+PYTHON PROGRAMMING IS FUN
+Python programming is fun
+Python Programming Is Fun
+PYTHON programming IS fUN
+python PROGRAMMING is Fun</pre>
+<h3>How it works</h3><p>Each method returns a new string. The last line shows that the original string text remains unchanged.</p><p>1. strip(): This method removes unwanted spaces from both the left and right sides of a</p><p>string.</p><p>2. lstrip(): This method removes spaces only from the left side of a string.</p><p>3. rstrip(): This method removes spaces only from the right side of a string.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_16.py&quot;, &quot;argv&quot;: [&quot;program_3_16.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-16">program_3_16.py</label>
+<textarea id="ed-p3-16" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">text = &quot;python PROGRAMMING is Fun&quot;
+print(text.lower())
+print(text.upper())
+print(text.capitalize())
+print(text.title())
+print(text.swapcase())
+print(text)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-17">
+<div class="kicker">Program 3.17 <span class="muted">· 17 of 29 in this chapter</span></div>
+<h2>Program to remove extra spaces from a string.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_17.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_17.py"><pre class="code"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"   Aman Kumar   "</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"["</span> <span class="o">+</span> <span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"]"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"["</span> <span class="o">+</span> <span class="n">name</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"]"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"["</span> <span class="o">+</span> <span class="n">name</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"]"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[Aman Kumar]
+[Aman Kumar   ]
+[   Aman Kumar]</pre>
+<h3>How it works</h3><p>The square brackets are added only to show where each string begins and ends. The spaces between the two words are not removed, because these methods remove spaces only at the ends of the string.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_17.py&quot;, &quot;argv&quot;: [&quot;program_3_17.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-17">program_3_17.py</label>
+<textarea id="ed-p3-17" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">name = &quot;   Aman Kumar   &quot;
+print(&quot;[&quot; + name.strip() + &quot;]&quot;)
+print(&quot;[&quot; + name.lstrip() + &quot;]&quot;)
+print(&quot;[&quot; + name.rstrip() + &quot;]&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-18">
+<div class="kicker">Program 3.18 <span class="muted">· 18 of 29 in this chapter</span></div>
+<h2>Program to use built-in functions with strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_18.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_18.py"><pre class="code"><code><span class="n">word</span> <span class="o">=</span> <span class="s2">"python"</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="s2">"Hello World"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="s2">"A"</span><span class="p">),</span> <span class="nb">ord</span><span class="p">(</span><span class="s2">"a"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">66</span><span class="p">),</span> <span class="nb">chr</span><span class="p">(</span><span class="mi">98</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="mf">3.5</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"0"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">11
+y
+h
+[&#x27;h&#x27;, &#x27;n&#x27;, &#x27;o&#x27;, &#x27;p&#x27;, &#x27;t&#x27;, &#x27;y&#x27;]
+65 97
+B b
+3.50</pre>
+<h3>How it works</h3><p>&quot;Hello World&quot; has 11 characters including the space. Among the letters of &quot;python&quot;, &#x27;y&#x27; has the highest value and &#x27;h&#x27; the lowest. sorted() returns the letters in alphabetical order as a list. The Unicode value of &#x27;A&#x27; is 65 and that of &#x27;a&#x27; is 97, and chr() converts 66 and 98 back to &#x27;B&#x27; and &#x27;b&#x27;.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_18.py&quot;, &quot;argv&quot;: [&quot;program_3_18.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-18">program_3_18.py</label>
+<textarea id="ed-p3-18" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">word = &quot;python&quot;
+print(len(&quot;Hello World&quot;))
+print(max(word))
+print(min(word))
+print(sorted(word))
+print(ord(&quot;A&quot;), ord(&quot;a&quot;))
+print(chr(66), chr(98))
+print(str(3.5) + &quot;0&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-19">
+<div class="kicker">Program 3.19 <span class="muted">· 19 of 29 in this chapter</span></div>
+<h2>Program to use searching methods.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_19.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_19.py"><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"banana and mango"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"an"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s2">"an"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"apple"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"mango"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"a"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"an"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">1
+12
+-1
+11
+5
+4</pre>
+<h3>How it works</h3><p>The substring &quot;an&quot; first appears at index 1 and last appears at index 12, in the word &quot;mango&quot;. &quot;apple&quot; is not present, so find() returns -1. &quot;mango&quot; begins at index 11. The letter &#x27;a&#x27; appears five times, and the substring &quot;an&quot; appears four times: twice in &quot;banana&quot;, once in &quot;and&quot; and once in &quot;mango&quot;.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_19.py&quot;, &quot;argv&quot;: [&quot;program_3_19.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-19">program_3_19.py</label>
+<textarea id="ed-p3-19" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">text = &quot;banana and mango&quot;
+print(text.find(&quot;an&quot;))
+print(text.rfind(&quot;an&quot;))
+print(text.find(&quot;apple&quot;))
+print(text.index(&quot;mango&quot;))
+print(text.count(&quot;a&quot;))
+print(text.count(&quot;an&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-20">
+<div class="kicker">Program 3.20 <span class="muted">· 20 of 29 in this chapter</span></div>
+<h2>Program to use testing methods.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_20.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_20.py"><pre class="code"><code><span class="n">filename</span> <span class="o">=</span> <span class="s2">"report.pdf"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">filename</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"rep"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".docx"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python"</span><span class="o">.</span><span class="n">isalpha</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python3"</span><span class="o">.</span><span class="n">isalpha</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2025"</span><span class="o">.</span><span class="n">isdigit</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Room101"</span><span class="o">.</span><span class="n">isalnum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"   "</span><span class="o">.</span><span class="n">isspace</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"BCA"</span><span class="o">.</span><span class="n">isupper</span><span class="p">(),</span> <span class="s2">"bca"</span><span class="o">.</span><span class="n">islower</span><span class="p">())</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">True
+False
+True
+False
+True
+True
+True
+True True</pre>
+<h3>How it works</h3><p>&quot;Python3&quot; contains the digit 3, so isalpha() returns False, while &quot;Room101&quot; contains only letters and digits, so isalnum() returns True. Testing methods are commonly used to validate input, for example to check that a mobile number contains only digits.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_20.py&quot;, &quot;argv&quot;: [&quot;program_3_20.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-20">program_3_20.py</label>
+<textarea id="ed-p3-20" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">filename = &quot;report.pdf&quot;
+print(filename.startswith(&quot;rep&quot;))
+print(filename.endswith(&quot;.docx&quot;))
+print(&quot;Python&quot;.isalpha())
+print(&quot;Python3&quot;.isalpha())
+print(&quot;2025&quot;.isdigit())
+print(&quot;Room101&quot;.isalnum())
+print(&quot;   &quot;.isspace())
+print(&quot;BCA&quot;.isupper(), &quot;bca&quot;.islower())</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-21">
+<div class="kicker">Program 3.21 <span class="muted">· 21 of 29 in this chapter</span></div>
+<h2>Program to split strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_21.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_21.py"><pre class="code"><code><span class="n">sentence</span> <span class="o">=</span> <span class="s2">"Python is easy to learn"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sentence</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+
+<span class="n">record</span> <span class="o">=</span> <span class="s2">"Aman,BCA,85"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">))</span>
+
+<span class="n">date</span> <span class="o">=</span> <span class="s2">"15-08-2025"</span>
+<span class="n">day</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">year</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a b c d"</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">[&#x27;Python&#x27;, &#x27;is&#x27;, &#x27;easy&#x27;, &#x27;to&#x27;, &#x27;learn&#x27;]
+[&#x27;Aman&#x27;, &#x27;BCA&#x27;, &#x27;85&#x27;]
+15 08 2025
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c d&#x27;]</pre>
+<h3>How it works</h3><p>The first split() uses spaces and gives five words. The second uses a comma and separates the fields of a record. In the third case, the three parts of the date are stored directly in three variables. In the last case, the argument 2 limits the number of splits to two, so &quot;c d&quot; remains together.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_21.py&quot;, &quot;argv&quot;: [&quot;program_3_21.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-21">program_3_21.py</label>
+<textarea id="ed-p3-21" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">sentence = &quot;Python is easy to learn&quot;
+print(sentence.split())
+
+record = &quot;Aman,BCA,85&quot;
+print(record.split(&quot;,&quot;))
+
+date = &quot;15-08-2025&quot;
+day, month, year = date.split(&quot;-&quot;)
+print(day, month, year)
+print(&quot;a b c d&quot;.split(&quot; &quot;, 2))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-22">
+<div class="kicker">Program 3.22 <span class="muted">· 22 of 29 in this chapter</span></div>
+<h2>Program to join strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_22.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_22.py"><pre class="code"><code><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="s2">"easy"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">"15"</span><span class="p">,</span> <span class="s2">"08"</span><span class="p">,</span> <span class="s2">"2025"</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">"P"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="s2">"h"</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"ABC"</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Python is easy
+15-08-2025
+Python
+A, B, C</pre>
+<h3>How it works</h3><p>All the items being joined must be strings. Joining a list that contains numbers raises a</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_22.py&quot;, &quot;argv&quot;: [&quot;program_3_22.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-22">program_3_22.py</label>
+<textarea id="ed-p3-22" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">words = [&quot;Python&quot;, &quot;is&quot;, &quot;easy&quot;]
+print(&quot; &quot;.join(words))
+print(&quot;-&quot;.join([&quot;15&quot;, &quot;08&quot;, &quot;2025&quot;]))
+print(&quot;&quot;.join([&quot;P&quot;, &quot;y&quot;, &quot;t&quot;, &quot;h&quot;, &quot;o&quot;, &quot;n&quot;]))
+print(&quot;, &quot;.join(&quot;ABC&quot;))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-23">
+<div class="kicker">Program 3.23 <span class="muted">· 23 of 29 in this chapter</span></div>
+<h2>Program to replace text in a string.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_23.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_23.py"><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"I like Java. Java is useful."</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Java"</span><span class="p">,</span> <span class="s2">"Python"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Java"</span><span class="p">,</span> <span class="s2">"Python"</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2025-08-15"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">I like Python. Python is useful.
+I like Python. Java is useful.
+2025/08/15
+I like Java. Java is useful.</pre>
+<h3>How it works</h3><p>In the first call, both occurrences of &quot;Java&quot; are replaced. In the second call, the count 1 limits the replacement to the first occurrence. The last line shows that the original string remains unchanged.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_23.py&quot;, &quot;argv&quot;: [&quot;program_3_23.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-23">program_3_23.py</label>
+<textarea id="ed-p3-23" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">text = &quot;I like Java. Java is useful.&quot;
+print(text.replace(&quot;Java&quot;, &quot;Python&quot;))
+print(text.replace(&quot;Java&quot;, &quot;Python&quot;, 1))
+print(&quot;2025-08-15&quot;.replace(&quot;-&quot;, &quot;/&quot;))
+print(text)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-24">
+<div class="kicker">Program 3.24 <span class="muted">· 24 of 29 in this chapter</span></div>
+<h2>Program to format strings using percent formatting.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_24.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_24.py"><pre class="code"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"Riya"</span>
+<span class="n">age</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">percent</span> <span class="o">=</span> <span class="mf">86.456</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> is </span><span class="si">%d</span><span class="s2"> years old."</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage: </span><span class="si">%f</span><span class="s2">"</span> <span class="o">%</span> <span class="n">percent</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage: </span><span class="si">%.2f</span><span class="s2">"</span> <span class="o">%</span> <span class="n">percent</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Name: Riya
+Riya is 20 years old.
+Percentage: 86.456000
+Percentage: 86.46</pre>
+
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_24.py&quot;, &quot;argv&quot;: [&quot;program_3_24.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-24">program_3_24.py</label>
+<textarea id="ed-p3-24" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">name = &quot;Riya&quot;
+age = 20
+percent = 86.456
+print(&quot;Name: %s&quot; % name)
+print(&quot;%s is %d years old.&quot; % (name, age))
+print(&quot;Percentage: %f&quot; % percent)
+print(&quot;Percentage: %.2f&quot; % percent)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-25">
+<div class="kicker">Program 3.25 <span class="muted">· 25 of 29 in this chapter</span></div>
+<h2>Program to format strings using the format() method.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_25.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_25.py"><pre class="code"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"Riya"</span>
+<span class="n">age</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">{}</span><span class="s2"> is </span><span class="si">{}</span><span class="s2"> years old."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">{1}</span><span class="s2"> is </span><span class="si">{0}</span><span class="s2"> years old."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">age</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">{n}</span><span class="s2"> studies </span><span class="si">{c}</span><span class="s2">."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="s2">"Riya"</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"BCA"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total: </span><span class="si">{:.2f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="mf">1250.5</span><span class="p">))</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Riya is 20 years old.
+Riya is 20 years old.
+Riya studies BCA.
+Total: 1250.50</pre>
+<h3>How it works</h3><p>In the second statement, {1} takes the second value and {0} takes the first value. In the third statement, the placeholders are filled by name. In the last statement, :.2f inside the braces shows the number with two decimal places.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_25.py&quot;, &quot;argv&quot;: [&quot;program_3_25.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-25">program_3_25.py</label>
+<textarea id="ed-p3-25" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">name = &quot;Riya&quot;
+age = 20
+print(&quot;{} is {} years old.&quot;.format(name, age))
+print(&quot;{1} is {0} years old.&quot;.format(age, name))
+print(&quot;{n} studies {c}.&quot;.format(n=&quot;Riya&quot;, c=&quot;BCA&quot;))
+print(&quot;Total: {:.2f}&quot;.format(1250.5))</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-26">
+<div class="kicker">Program 3.26 <span class="muted">· 26 of 29 in this chapter</span></div>
+<h2>Program to format strings using f-strings.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_26.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_26.py"><pre class="code"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"Riya"</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">92</span><span class="p">]</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mf">49.5</span>
+<span class="n">qty</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Student: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total marks: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Amount payable: </span><span class="si">{</span><span class="n">price</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">qty</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2"> scored </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span><span class="si">}</span><span class="s2"> in her best subject."</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Student: Riya
+Total marks: 255
+Amount payable: 148.5
+RIYA scored 92 in her best subject.</pre>
+<h3>How it works</h3><p>The braces of an f-string can contain any expression, such as a function call sum(marks), a calculation price * qty or a method call name.upper(). The value of each expression is converted to text and placed in the string.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_26.py&quot;, &quot;argv&quot;: [&quot;program_3_26.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-26">program_3_26.py</label>
+<textarea id="ed-p3-26" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">name = &quot;Riya&quot;
+marks = [78, 85, 92]
+price = 49.5
+qty = 3
+print(f&quot;Student: {name}&quot;)
+print(f&quot;Total marks: {sum(marks)}&quot;)
+print(f&quot;Amount payable: {price * qty}&quot;)
+print(f&quot;{name.upper()} scored {max(marks)} in her best subject.&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-27">
+<div class="kicker">Program 3.27 <span class="muted">· 27 of 29 in this chapter</span></div>
+<h2>Program to format numbers with precision and type codes.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_27.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_27.py"><pre class="code"><code><span class="n">pi</span> <span class="o">=</span> <span class="mf">3.14159265</span>
+<span class="n">amount</span> <span class="o">=</span> <span class="mi">1250000</span>
+<span class="n">fraction</span> <span class="o">=</span> <span class="mf">0.8567</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pi</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pi</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">amount</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">amount</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fraction</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">amount</span><span class="si">:</span><span class="s2">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mi">10</span><span class="si">:</span><span class="s2">b</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="mi">255</span><span class="si">:</span><span class="s2">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">3.14
+3.1416
+1,250,000
+1,250,000.00
+85.7%
+1.250000e+06
+1010 ff</pre>
+<h3>How it works</h3><p>.2f shows two decimal places and .4f shows four, rounding the last digit. The comma inserts thousands separators. .1% multiplies the value by 100 and shows it as a percentage with one decimal place. e shows the number in exponent form, while b and x show 10 in binary and 255 in hexadecimal.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_27.py&quot;, &quot;argv&quot;: [&quot;program_3_27.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-27">program_3_27.py</label>
+<textarea id="ed-p3-27" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">pi = 3.14159265
+amount = 1250000
+fraction = 0.8567
+print(f&quot;{pi:.2f}&quot;)
+print(f&quot;{pi:.4f}&quot;)
+print(f&quot;{amount:,}&quot;)
+print(f&quot;{amount:,.2f}&quot;)
+print(f&quot;{fraction:.1%}&quot;)
+print(f&quot;{amount:e}&quot;)
+print(f&quot;{10:b} {255:x}&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-28">
+<div class="kicker">Program 3.28 <span class="muted">· 28 of 29 in this chapter</span></div>
+<h2>Program to print a formatted mark sheet using width and alignment.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_28.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_28.py"><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Name'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="s1">'Subject'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="s1">'Marks'</span><span class="si">:</span><span class="s2">&gt;6</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Aman'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="s1">'Maths'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="mi">85</span><span class="si">:</span><span class="s2">&gt;6</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Riya'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="s1">'Python'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="mi">92</span><span class="si">:</span><span class="s2">&gt;6</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'RESULT'</span><span class="si">:</span><span class="s2">*^26</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mi">7</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">Name      Subject    Marks
+Aman      Maths         85
+Riya      Python        92
+**********RESULT**********
+007</pre>
+<h3>How it works</h3><p>&lt;10 left-aligns each text value in a space of 10 characters, and &gt;6 right-aligns the marks in a space of 6 characters, so the values form straight columns. *^26 centres the word &quot;RESULT&quot; in 26 characters and fills the empty space with *. 03d displays the integer 7 in a width of 3, filled with leading zeros.</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_28.py&quot;, &quot;argv&quot;: [&quot;program_3_28.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-28">program_3_28.py</label>
+<textarea id="ed-p3-28" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">print(f&quot;{&#x27;Name&#x27;:&lt;10}{&#x27;Subject&#x27;:&lt;10}{&#x27;Marks&#x27;:&gt;6}&quot;)
+print(f&quot;{&#x27;Aman&#x27;:&lt;10}{&#x27;Maths&#x27;:&lt;10}{85:&gt;6}&quot;)
+print(f&quot;{&#x27;Riya&#x27;:&lt;10}{&#x27;Python&#x27;:&lt;10}{92:&gt;6}&quot;)
+print(f&quot;{&#x27;RESULT&#x27;:*^26}&quot;)
+print(f&quot;{7:03d}&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<article class="prog" id="p3-29">
+<div class="kicker">Program 3.29 <span class="muted">· 29 of 29 in this chapter</span></div>
+<h2>Program to use escape sequences.</h2>
+<div class="chips"><span class="chip ok">Runs in your browser</span></div>
+<h3>Code</h3>
+<div class="codebox">
+<div class="codebar"><div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-k="0" aria-selected="true">program_3_29.py</button></div>
+<div class="acts"><button type="button" class="btn sm copy">Copy</button><button type="button" class="btn sm dl">Download</button></div></div>
+<div class="pane" data-k="0" data-name="program_3_29.py"><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="s1">'It</span><span class="se">\'</span><span class="s1">s Python'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"She said, </span><span class="se">\"</span><span class="s2">Good Morning</span><span class="se">\"</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"C:</span><span class="se">\\</span><span class="s2">Users</span><span class="se">\\</span><span class="s2">Student"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Line 1</span><span class="se">\n</span><span class="s2">Line 2"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name</span><span class="se">\t</span><span class="s2">Marks"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Aman</span><span class="se">\t</span><span class="s2">85"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\x41\101</span><span class="s2"> and </span><span class="se">\u20B9</span><span class="s2">500"</span><span class="p">)</span></code></pre></div>
+</div>
+<h3>Output</h3>
+<pre class="term">It&#x27;s Python
+She said, &quot;Good Morning&quot;
+C:\Users\Student
+Line 1
+Line 2
+Name	Marks
+Aman	85
+AA and ₹500</pre>
+<h3>How it works</h3><p>\&#x27; and \&quot; place quotation marks inside strings enclosed by the same kind of quote. \\ displays a single backslash. \n moves &quot;Line 2&quot; to a new line, and \t places a tab between the values so that they line up in columns. \x41 and \101 both represent the letter A, and \u20B9 represents the rupee symbol. To print backslashes without escape processing, a raw string can be used instead.</p><p>FLASHBACK</p><p>• A string is an ordered, immutable sequence of Unicode characters belonging to the class</p>
+<details class="try" data-run='{&quot;file&quot;: &quot;program_3_29.py&quot;, &quot;argv&quot;: [&quot;program_3_29.py&quot;], &quot;files&quot;: {}}'>
+<summary>Run it yourself <span class="muted">(edit the code and press Run)</span></summary>
+<div class="tryin">
+<label class="lbl" for="ed-p3-29">program_3_29.py</label>
+<textarea id="ed-p3-29" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">print(&#x27;It\&#x27;s Python&#x27;)
+print(&quot;She said, \&quot;Good Morning\&quot;&quot;)
+print(&quot;C:\\Users\\Student&quot;)
+print(&quot;Line 1\nLine 2&quot;)
+print(&quot;Name\tMarks&quot;)
+print(&quot;Aman\t85&quot;)
+print(&quot;\x41\101 and \u20B9500&quot;)</textarea>
+
+<div class="runbar"><button type="button" class="btn run">&#9654; Run</button><button type="button" class="btn ghost reset">Reset code</button><span class="status muted"></span></div>
+<pre class="term result" hidden></pre>
+</div>
+</details>
+<p class="totop"><a href="#top">Back to top</a></p>
+</article>
+<section class="endmatter">
+<h2>Common mistakes</h2>
+<ul class="mist"><li><b>Trying to change one character.</b> Strings are immutable, so word[0] = &#x27;b&#x27; raises a TypeError. Build a new string: &#x27;b&#x27; + word[1:].</li><li><b>Forgetting that methods return a new string.</b> text.upper() does not change text. Store the result: text = text.upper().</li><li><b>Writing Windows paths without a raw string.</b> &#x27;C:\new\table&#x27; contains \n and \t. Use r&#x27;C:\new\table&#x27;.</li><li><b>Joining a list that contains numbers.</b> &#x27;, &#x27;.join([1, 2]) raises a TypeError. Convert each item: &#x27;, &#x27;.join(map(str, nums)).</li><li><b>Expecting find() to raise an error.</b> find() returns -1 when the substring is missing; index() raises a ValueError.</li></ul>
+<h2>Viva questions</h2>
+<details class="qa"><summary>Q1. Why are strings called immutable?</summary><p>Their characters cannot be changed after creation; every change creates a new string object.</p></details><details class="qa"><summary>Q2. What is the difference between find() and index()?</summary><p>Both return the first position of a substring, but find() returns -1 if it is absent while index() raises ValueError.</p></details><details class="qa"><summary>Q3. What is an f-string?</summary><p>A string prefixed with f in which expressions inside {} are evaluated and inserted, e.g. f&#x27;{name} is {age}&#x27;.</p></details><details class="qa"><summary>Q4. What does &#x27;{:&gt;8.2f}&#x27;.format(3.14159) produce?</summary><p>&#x27;    3.14&#x27; - right-aligned in a width of 8 with two decimal places.</p></details><details class="qa"><summary>Q5. What is a raw string?</summary><p>A string prefixed with r in which backslashes are kept as ordinary characters.</p></details><details class="qa"><summary>Q6. How are strings compared?</summary><p>Character by character using their Unicode values, so &#x27;Apple&#x27; &lt; &#x27;apple&#x27; is True.</p></details>
+</section>
+<nav class="prevnext"><a class="pn" href="ch02.html">&larr; Chapter 2: Data Types, Operators, Input and Output</a><a class="pn nx" href="ch04.html">Chapter 4: Lists, Tuples and Sets &rarr;</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Programming with Python</em> by Dr. Puneet Kumar and Dr. Rupali Dhir.</p>
+</div></footer>
+<script>window.PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
